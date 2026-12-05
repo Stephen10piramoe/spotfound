@@ -12,5 +12,8 @@
     "build:frontend": "npm run build --workspace=frontend",
     "build:backend": "npm run build --workspace=backend",
     "build": "npm run build:frontend && npm run build:backend"
+  },
+  "allowScripts": {
+    "argon2@0.45.2": true
   }
 }
