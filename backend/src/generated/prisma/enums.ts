@@ -9,7 +9,11 @@
 * 🟢 You can import this file directly.
 */
 
+export const AccountStatus = {
+  PENDING: 'PENDING',
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  DEACTIVATED: 'DEACTIVATED'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type AccountStatus = (typeof AccountStatus)[keyof typeof AccountStatus]

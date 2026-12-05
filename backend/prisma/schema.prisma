@@ -7,3 +7,50 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+enum AccountStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+model User {
+  id              String        @id @default(cuid()) @db.VarChar(30)
+  firstName       String        @db.VarChar(100)
+  lastName        String        @db.VarChar(100)
+  email           String?       @unique @db.VarChar(191)
+  phone           String?       @unique @db.VarChar(20)
+  passwordHash    String        @db.VarChar(255)
+  status          AccountStatus @default(PENDING)
+  emailVerified   Boolean       @default(false)
+  phoneVerified   Boolean       @default(false)
+  createdAt       DateTime      @default(now()) @db.DateTime(3)
+  updatedAt       DateTime      @updatedAt @db.DateTime(3)
+
+  roles           UserRole[]
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Role {
+  id          Int        @id @default(autoincrement())
+  name        String     @unique @db.VarChar(50)
+  description String?    @db.VarChar(255)
+  createdAt   DateTime   @default(now()) @db.DateTime(3)
+
+  users       UserRole[]
+}
+
+model UserRole {
+  userId     String   @db.VarChar(30)
+  roleId     Int
+  assignedAt DateTime @default(now()) @db.DateTime(3)
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+}
