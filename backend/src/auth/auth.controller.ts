@@ -12,6 +12,9 @@ import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
+import { RolesGuard } from './guards/roles.guard';
+import { Roles } from './decorators/roles.decorator';
+import { Role } from './roles/role.enum';
 
 interface AuthenticatedRequest {
   user: {
@@ -40,5 +43,15 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   async getProfile(@Req() request: AuthenticatedRequest) {
     return this.authService.getProfile(request.user.sub);
+  }
+
+  @Get('landlord-test')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LANDLORD)
+  getLandlordTest() {
+    return {
+      message: 'Landlord access granted.',
+      role: Role.LANDLORD,
+    };
   }
 }

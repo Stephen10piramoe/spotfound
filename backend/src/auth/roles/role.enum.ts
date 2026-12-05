@@ -1,0 +1,5 @@
+export enum Role {
+  ADMINISTRATOR = 'ADMINISTRATOR',
+  LANDLORD = 'LANDLORD',
+  TENANT = 'TENANT',
+}
