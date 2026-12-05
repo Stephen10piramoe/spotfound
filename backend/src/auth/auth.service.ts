@@ -191,4 +191,47 @@ export class AuthService {
       },
     };
   }
+  async getProfile(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        email: true,
+        phone: true,
+        status: true,
+        emailVerified: true,
+        phoneVerified: true,
+        createdAt: true,
+        roles: {
+          select: {
+            role: {
+              select: {
+                name: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!user) {
+      throw new UnauthorizedException('User account no longer exists.');
+    }
+
+    if (
+      user.status === 'SUSPENDED' ||
+      user.status === 'DEACTIVATED'
+    ) {
+      throw new UnauthorizedException(
+        'This account is not currently permitted to access the platform.',
+      );
+    }
+
+    return {
+      ...user,
+      roles: user.roles.map((userRole) => userRole.role.name),
+    };
+  }
 }
