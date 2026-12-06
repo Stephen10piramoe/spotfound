@@ -1,4 +1,4 @@
-﻿import {
+import {
   Body,
   Controller,
   Get,
@@ -27,23 +27,20 @@ interface AuthenticatedRequest {
 }
 
 @Controller('properties')
-@UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(Role.LANDLORD)
 export class PropertiesController {
   constructor(
     private readonly propertiesService: PropertiesService,
   ) {}
 
-  @Post()
-  @HttpCode(HttpStatus.CREATED)
-  async create(
-    @Req() request: AuthenticatedRequest,
-    @Body() dto: CreatePropertyDto,
-  ) {
-    return this.propertiesService.create(request.user.sub, dto);
+  @Get()
+  @HttpCode(HttpStatus.OK)
+  async findPublishedProperties() {
+    return this.propertiesService.findPublishedProperties();
   }
 
   @Get('my-properties')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LANDLORD)
   @HttpCode(HttpStatus.OK)
   async findMyProperties(
     @Req() request: AuthenticatedRequest,
@@ -53,7 +50,30 @@ export class PropertiesController {
     );
   }
 
+  @Get(':id')
+  @HttpCode(HttpStatus.OK)
+  async findPublishedProperty(
+    @Param('id') propertyId: string,
+  ) {
+    return this.propertiesService.findPublishedProperty(
+      propertyId,
+    );
+  }
+
+  @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LANDLORD)
+  @HttpCode(HttpStatus.CREATED)
+  async create(
+    @Req() request: AuthenticatedRequest,
+    @Body() dto: CreatePropertyDto,
+  ) {
+    return this.propertiesService.create(request.user.sub, dto);
+  }
+
   @Patch(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LANDLORD)
   @HttpCode(HttpStatus.OK)
   async update(
     @Req() request: AuthenticatedRequest,
@@ -68,6 +88,8 @@ export class PropertiesController {
   }
 
   @Post(':id/submit')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LANDLORD)
   @HttpCode(HttpStatus.OK)
   async submitForReview(
     @Req() request: AuthenticatedRequest,

@@ -51,6 +51,135 @@ export class PropertiesService {
     });
   }
 
+
+  async findPublishedProperties() {
+    return this.prisma.property.findMany({
+      where: {
+        status: 'PUBLISHED',
+      },
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        propertyType: true,
+        rentalAmount: true,
+        currency: true,
+        rentalPeriod: true,
+        bedrooms: true,
+        bathrooms: true,
+        toilets: true,
+        furnished: true,
+        areaSqm: true,
+        addressLine: true,
+        latitude: true,
+        longitude: true,
+        availableFrom: true,
+        publishedAt: true,
+        createdAt: true,
+        location: {
+          select: {
+            id: true,
+            name: true,
+            type: true,
+            parentId: true,
+          },
+        },
+        images: {
+          select: {
+            id: true,
+            imageUrl: true,
+            altText: true,
+            displayOrder: true,
+            isPrimary: true,
+          },
+          orderBy: {
+            displayOrder: 'asc',
+          },
+        },
+        amenities: {
+          select: {
+            amenity: {
+              select: {
+                id: true,
+                name: true,
+                description: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: {
+        publishedAt: 'desc',
+      },
+      take: 20,
+    });
+  }
+
+  async findPublishedProperty(propertyId: string) {
+    const property = await this.prisma.property.findFirst({
+      where: {
+        id: propertyId,
+        status: 'PUBLISHED',
+      },
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        propertyType: true,
+        rentalAmount: true,
+        currency: true,
+        rentalPeriod: true,
+        bedrooms: true,
+        bathrooms: true,
+        toilets: true,
+        furnished: true,
+        areaSqm: true,
+        addressLine: true,
+        latitude: true,
+        longitude: true,
+        availableFrom: true,
+        publishedAt: true,
+        createdAt: true,
+        location: {
+          select: {
+            id: true,
+            name: true,
+            type: true,
+            parentId: true,
+          },
+        },
+        images: {
+          select: {
+            id: true,
+            imageUrl: true,
+            altText: true,
+            displayOrder: true,
+            isPrimary: true,
+          },
+          orderBy: {
+            displayOrder: 'asc',
+          },
+        },
+        amenities: {
+          select: {
+            amenity: {
+              select: {
+                id: true,
+                name: true,
+                description: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!property) {
+      throw new NotFoundException('Published property not found.');
+    }
+
+    return property;
+  }
   async findMyProperties(landlordId: string) {
     return this.prisma.property.findMany({
       where: {
