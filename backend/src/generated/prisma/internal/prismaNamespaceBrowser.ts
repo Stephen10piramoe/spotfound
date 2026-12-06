@@ -53,7 +53,13 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Role: 'Role',
-  UserRole: 'UserRole'
+  UserRole: 'UserRole',
+  Location: 'Location',
+  Property: 'Property',
+  PropertyImage: 'PropertyImage',
+  Amenity: 'Amenity',
+  PropertyAmenity: 'PropertyAmenity',
+  PropertyReview: 'PropertyReview'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -108,6 +114,91 @@ export const UserRoleScalarFieldEnum = {
 export type UserRoleScalarFieldEnum = (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum]
 
 
+export const LocationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  type: 'type',
+  parentId: 'parentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
+
+
+export const PropertyScalarFieldEnum = {
+  id: 'id',
+  landlordId: 'landlordId',
+  locationId: 'locationId',
+  title: 'title',
+  description: 'description',
+  propertyType: 'propertyType',
+  status: 'status',
+  rentalAmount: 'rentalAmount',
+  currency: 'currency',
+  rentalPeriod: 'rentalPeriod',
+  bedrooms: 'bedrooms',
+  bathrooms: 'bathrooms',
+  toilets: 'toilets',
+  furnished: 'furnished',
+  areaSqm: 'areaSqm',
+  addressLine: 'addressLine',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  availableFrom: 'availableFrom',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PropertyScalarFieldEnum = (typeof PropertyScalarFieldEnum)[keyof typeof PropertyScalarFieldEnum]
+
+
+export const PropertyImageScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  imageUrl: 'imageUrl',
+  storageKey: 'storageKey',
+  altText: 'altText',
+  displayOrder: 'displayOrder',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt'
+} as const
+
+export type PropertyImageScalarFieldEnum = (typeof PropertyImageScalarFieldEnum)[keyof typeof PropertyImageScalarFieldEnum]
+
+
+export const AmenityScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  createdAt: 'createdAt'
+} as const
+
+export type AmenityScalarFieldEnum = (typeof AmenityScalarFieldEnum)[keyof typeof AmenityScalarFieldEnum]
+
+
+export const PropertyAmenityScalarFieldEnum = {
+  propertyId: 'propertyId',
+  amenityId: 'amenityId',
+  createdAt: 'createdAt'
+} as const
+
+export type PropertyAmenityScalarFieldEnum = (typeof PropertyAmenityScalarFieldEnum)[keyof typeof PropertyAmenityScalarFieldEnum]
+
+
+export const PropertyReviewScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  reviewerId: 'reviewerId',
+  decision: 'decision',
+  comments: 'comments',
+  reviewedAt: 'reviewedAt'
+} as const
+
+export type PropertyReviewScalarFieldEnum = (typeof PropertyReviewScalarFieldEnum)[keyof typeof PropertyReviewScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -149,4 +240,64 @@ export const UserRoleOrderByRelevanceFieldEnum = {
 } as const
 
 export type UserRoleOrderByRelevanceFieldEnum = (typeof UserRoleOrderByRelevanceFieldEnum)[keyof typeof UserRoleOrderByRelevanceFieldEnum]
+
+
+export const LocationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  parentId: 'parentId'
+} as const
+
+export type LocationOrderByRelevanceFieldEnum = (typeof LocationOrderByRelevanceFieldEnum)[keyof typeof LocationOrderByRelevanceFieldEnum]
+
+
+export const PropertyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  landlordId: 'landlordId',
+  locationId: 'locationId',
+  title: 'title',
+  description: 'description',
+  currency: 'currency',
+  addressLine: 'addressLine'
+} as const
+
+export type PropertyOrderByRelevanceFieldEnum = (typeof PropertyOrderByRelevanceFieldEnum)[keyof typeof PropertyOrderByRelevanceFieldEnum]
+
+
+export const PropertyImageOrderByRelevanceFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  imageUrl: 'imageUrl',
+  storageKey: 'storageKey',
+  altText: 'altText'
+} as const
+
+export type PropertyImageOrderByRelevanceFieldEnum = (typeof PropertyImageOrderByRelevanceFieldEnum)[keyof typeof PropertyImageOrderByRelevanceFieldEnum]
+
+
+export const AmenityOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description'
+} as const
+
+export type AmenityOrderByRelevanceFieldEnum = (typeof AmenityOrderByRelevanceFieldEnum)[keyof typeof AmenityOrderByRelevanceFieldEnum]
+
+
+export const PropertyAmenityOrderByRelevanceFieldEnum = {
+  propertyId: 'propertyId',
+  amenityId: 'amenityId'
+} as const
+
+export type PropertyAmenityOrderByRelevanceFieldEnum = (typeof PropertyAmenityOrderByRelevanceFieldEnum)[keyof typeof PropertyAmenityOrderByRelevanceFieldEnum]
+
+
+export const PropertyReviewOrderByRelevanceFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  reviewerId: 'reviewerId',
+  comments: 'comments'
+} as const
+
+export type PropertyReviewOrderByRelevanceFieldEnum = (typeof PropertyReviewOrderByRelevanceFieldEnum)[keyof typeof PropertyReviewOrderByRelevanceFieldEnum]
 

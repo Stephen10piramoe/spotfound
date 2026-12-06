@@ -15,6 +15,46 @@ enum AccountStatus {
   DEACTIVATED
 }
 
+enum LocationType {
+  REGION
+  DISTRICT
+  CITY
+  MUNICIPALITY
+  TOWN
+  NEIGHBOURHOOD
+}
+
+enum PropertyType {
+  ROOM
+  SELF_CONTAINED
+  APARTMENT
+  HOUSE
+  FURNISHED_APARTMENT
+  HOSTEL
+  COMMERCIAL
+}
+
+enum PropertyStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  REJECTED
+  RENTED
+  ARCHIVED
+}
+
+enum RentalPeriod {
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum PropertyReviewDecision {
+  APPROVED
+  REJECTED
+}
+
 model User {
   id              String        @id @default(cuid()) @db.VarChar(30)
   firstName       String        @db.VarChar(100)
@@ -29,6 +69,8 @@ model User {
   updatedAt       DateTime      @updatedAt @db.DateTime(3)
 
   roles           UserRole[]
+  properties      Property[]        @relation("LandlordProperties")
+  propertyReviews PropertyReview[]  @relation("PropertyReviewers")
 
   @@index([status])
   @@index([createdAt])
@@ -53,4 +95,118 @@ model UserRole {
 
   @@id([userId, roleId])
   @@index([roleId])
+}
+
+model Location {
+  id        String       @id @default(cuid()) @db.VarChar(30)
+  name      String       @db.VarChar(150)
+  type      LocationType
+  parentId  String?      @db.VarChar(30)
+  createdAt DateTime     @default(now()) @db.DateTime(3)
+  updatedAt DateTime     @updatedAt @db.DateTime(3)
+
+  parent    Location?   @relation("LocationHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children  Location[]  @relation("LocationHierarchy")
+  properties Property[]
+
+  @@unique([parentId, name])
+  @@index([type])
+  @@index([parentId])
+}
+
+model Property {
+  id             String         @id @default(cuid()) @db.VarChar(30)
+  landlordId     String         @db.VarChar(30)
+  locationId     String         @db.VarChar(30)
+
+  title          String         @db.VarChar(191)
+  description    String @db.Text
+  propertyType   PropertyType
+  status         PropertyStatus @default(DRAFT)
+
+  rentalAmount   Decimal        @db.Decimal(12, 2)
+  currency       String         @default("UGX") @db.VarChar(3)
+  rentalPeriod   RentalPeriod   @default(MONTHLY)
+
+  bedrooms       Int            @default(0)
+  bathrooms      Int            @default(0)
+  toilets        Int            @default(0)
+  furnished      Boolean        @default(false)
+  areaSqm        Decimal?       @db.Decimal(10, 2)
+
+  addressLine    String?        @db.VarChar(255)
+  latitude       Decimal?       @db.Decimal(10, 7)
+  longitude      Decimal?       @db.Decimal(10, 7)
+
+  availableFrom  DateTime?      @db.DateTime(3)
+  publishedAt    DateTime?      @db.DateTime(3)
+
+  createdAt      DateTime       @default(now()) @db.DateTime(3)
+  updatedAt      DateTime       @updatedAt @db.DateTime(3)
+
+  landlord       User           @relation("LandlordProperties", fields: [landlordId], references: [id], onDelete: Restrict)
+  location       Location       @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  images         PropertyImage[]
+  amenities      PropertyAmenity[]
+  reviews        PropertyReview[]
+
+  @@index([landlordId])
+  @@index([locationId])
+  @@index([propertyType])
+  @@index([status])
+  @@index([rentalAmount])
+  @@index([createdAt])
+}
+
+model PropertyImage {
+  id           String   @id @default(cuid()) @db.VarChar(30)
+  propertyId   String   @db.VarChar(30)
+  imageUrl     String   @db.VarChar(2048)
+  storageKey   String?  @db.VarChar(512)
+  altText      String?  @db.VarChar(255)
+  displayOrder Int      @default(0)
+  isPrimary    Boolean  @default(false)
+  createdAt    DateTime @default(now()) @db.DateTime(3)
+
+  property     Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId])
+  @@index([propertyId, displayOrder])
+}
+
+model Amenity {
+  id          String            @id @default(cuid()) @db.VarChar(30)
+  name        String            @unique @db.VarChar(100)
+  description String?           @db.VarChar(255)
+  createdAt   DateTime          @default(now()) @db.DateTime(3)
+
+  properties  PropertyAmenity[]
+}
+
+model PropertyAmenity {
+  propertyId String   @db.VarChar(30)
+  amenityId  String   @db.VarChar(30)
+  createdAt  DateTime @default(now()) @db.DateTime(3)
+
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  amenity    Amenity  @relation(fields: [amenityId], references: [id], onDelete: Cascade)
+
+  @@id([propertyId, amenityId])
+  @@index([amenityId])
+}
+
+model PropertyReview {
+  id          String                 @id @default(cuid()) @db.VarChar(30)
+  propertyId  String                 @db.VarChar(30)
+  reviewerId  String                 @db.VarChar(30)
+  decision    PropertyReviewDecision
+  comments    String? @db.Text
+  reviewedAt  DateTime               @default(now()) @db.DateTime(3)
+
+  property    Property               @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  reviewer    User                   @relation("PropertyReviewers", fields: [reviewerId], references: [id], onDelete: Restrict)
+
+  @@index([propertyId])
+  @@index([reviewerId])
+  @@index([reviewedAt])
 }

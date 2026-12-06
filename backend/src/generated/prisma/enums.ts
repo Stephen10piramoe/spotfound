@@ -17,3 +17,58 @@ export const AccountStatus = {
 } as const
 
 export type AccountStatus = (typeof AccountStatus)[keyof typeof AccountStatus]
+
+
+export const LocationType = {
+  REGION: 'REGION',
+  DISTRICT: 'DISTRICT',
+  CITY: 'CITY',
+  MUNICIPALITY: 'MUNICIPALITY',
+  TOWN: 'TOWN',
+  NEIGHBOURHOOD: 'NEIGHBOURHOOD'
+} as const
+
+export type LocationType = (typeof LocationType)[keyof typeof LocationType]
+
+
+export const PropertyType = {
+  ROOM: 'ROOM',
+  SELF_CONTAINED: 'SELF_CONTAINED',
+  APARTMENT: 'APARTMENT',
+  HOUSE: 'HOUSE',
+  FURNISHED_APARTMENT: 'FURNISHED_APARTMENT',
+  HOSTEL: 'HOSTEL',
+  COMMERCIAL: 'COMMERCIAL'
+} as const
+
+export type PropertyType = (typeof PropertyType)[keyof typeof PropertyType]
+
+
+export const PropertyStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  PUBLISHED: 'PUBLISHED',
+  REJECTED: 'REJECTED',
+  RENTED: 'RENTED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type PropertyStatus = (typeof PropertyStatus)[keyof typeof PropertyStatus]
+
+
+export const RentalPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY'
+} as const
+
+export type RentalPeriod = (typeof RentalPeriod)[keyof typeof RentalPeriod]
+
+
+export const PropertyReviewDecision = {
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type PropertyReviewDecision = (typeof PropertyReviewDecision)[keyof typeof PropertyReviewDecision]
