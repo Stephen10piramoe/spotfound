@@ -8,10 +8,15 @@ import { PrismaService } from '../database/prisma.service';
 import { CreatePropertyDto } from './dto/create-property.dto';
 import { UpdatePropertyDto } from './dto/update-property.dto';
 import { SearchPropertiesDto } from './dto/search-properties.dto';
+import { CreatePropertyImageDto } from './dto/create-property-image.dto';
+import { CloudinaryService } from '../cloudinary/cloudinary.service';
 
 @Injectable()
 export class PropertiesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cloudinaryService: CloudinaryService,
+  ) {}
 
   async create(landlordId: string, dto: CreatePropertyDto) {
     const location = await this.prisma.location.findUnique({
@@ -414,6 +419,87 @@ export class PropertiesService {
     });
   }
 
+  private async getEditableProperty(
+    landlordId: string,
+    propertyId: string,
+  ) {
+    const property = await this.prisma.property.findUnique({
+      where: {
+        id: propertyId,
+      },
+      select: {
+        id: true,
+        landlordId: true,
+        status: true,
+      },
+    });
+
+    if (!property) {
+      throw new NotFoundException('Property not found.');
+    }
+
+    if (property.landlordId !== landlordId) {
+      throw new ForbiddenException(
+        'You cannot manage images for a property that does not belong to you.',
+      );
+    }
+
+    if (!['DRAFT', 'REJECTED'].includes(property.status)) {
+      throw new BadRequestException(
+        'Images can only be managed for draft or rejected properties.',
+      );
+    }
+
+    return property;
+  }
+
+  async createPropertyImageUploadSignature(
+    landlordId: string,
+    propertyId: string,
+  ) {
+    await this.getEditableProperty(landlordId, propertyId);
+
+    return this.cloudinaryService.createPropertyImageUploadSignature(
+      propertyId,
+    );
+  }
+
+  async registerPropertyImage(
+    landlordId: string,
+    propertyId: string,
+    dto: CreatePropertyImageDto,
+  ) {
+    await this.getEditableProperty(landlordId, propertyId);
+
+    const imageCount = await this.prisma.propertyImage.count({
+      where: {
+        propertyId,
+      },
+    });
+
+    if (imageCount >= 10) {
+      throw new BadRequestException(
+        'A property cannot have more than 10 images.',
+      );
+    }
+
+    const verifiedImage =
+      await this.cloudinaryService.verifyPropertyImage(
+        propertyId,
+        dto.publicId,
+      );
+
+    return this.prisma.propertyImage.create({
+      data: {
+        propertyId,
+        imageUrl: verifiedImage.imageUrl,
+        storageKey: verifiedImage.publicId,
+        altText: dto.altText?.trim(),
+        displayOrder: imageCount,
+        isPrimary: imageCount === 0,
+      },
+    });
+  }
   async submitForReview(landlordId: string, propertyId: string) {
     const property = await this.prisma.property.findUnique({
       where: {

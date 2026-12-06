@@ -8,7 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
-import type * as runtime from "@prisma/client/runtime/client"
+import type * as runtime from "@prisma/client/runtime/library"
 import type * as $Enums from "../enums.js"
 import type * as Prisma from "../internal/prismaNamespace.js"
 
@@ -144,7 +144,7 @@ export type PropertyAmenityGroupByOutputType = {
   _max: PropertyAmenityMaxAggregateOutputType | null
 }
 
-export type GetPropertyAmenityGroupByPayload<T extends PropertyAmenityGroupByArgs> = Prisma.PrismaPromise<
+type GetPropertyAmenityGroupByPayload<T extends PropertyAmenityGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<PropertyAmenityGroupByOutputType, T['by']> &
       {
@@ -1097,11 +1097,6 @@ export type PropertyAmenityFindManyArgs<ExtArgs extends runtime.Types.Extensions
    * Skip the first `n` PropertyAmenities.
    */
   skip?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
-   * Filter by unique combinations of PropertyAmenities.
-   */
   distinct?: Prisma.PropertyAmenityScalarFieldEnum | Prisma.PropertyAmenityScalarFieldEnum[]
 }
 

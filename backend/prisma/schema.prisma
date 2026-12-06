@@ -3,11 +3,11 @@ generator client {
   output       = "../src/generated/prisma"
   moduleFormat = "cjs"
 }
-
 datasource db {
-  provider = "mysql"
+  provider          = "mysql"
+  url               = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
 }
-
 enum AccountStatus {
   PENDING
   ACTIVE

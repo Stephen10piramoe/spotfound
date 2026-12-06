@@ -1,10 +1,11 @@
 ﻿import { Module } from '@nestjs/common';
 import { AuthModule } from '../auth/auth.module';
+import { CloudinaryModule } from '../cloudinary/cloudinary.module';
 import { PropertiesController } from './properties.controller';
 import { PropertiesService } from './properties.service';
 
 @Module({
-  imports: [AuthModule],
+  imports: [AuthModule, CloudinaryModule],
   controllers: [PropertiesController],
   providers: [PropertiesService],
 })

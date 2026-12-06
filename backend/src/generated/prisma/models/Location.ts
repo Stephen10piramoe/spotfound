@@ -8,7 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
-import type * as runtime from "@prisma/client/runtime/client"
+import type * as runtime from "@prisma/client/runtime/library"
 import type * as $Enums from "../enums.js"
 import type * as Prisma from "../internal/prismaNamespace.js"
 
@@ -29,6 +29,8 @@ export type LocationMinAggregateOutputType = {
   name: string | null
   type: $Enums.LocationType | null
   parentId: string | null
+  sourceDatasetId: string | null
+  ubosCode: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -38,6 +40,8 @@ export type LocationMaxAggregateOutputType = {
   name: string | null
   type: $Enums.LocationType | null
   parentId: string | null
+  sourceDatasetId: string | null
+  ubosCode: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,6 +51,8 @@ export type LocationCountAggregateOutputType = {
   name: number
   type: number
   parentId: number
+  sourceDatasetId: number
+  ubosCode: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -58,6 +64,8 @@ export type LocationMinAggregateInputType = {
   name?: true
   type?: true
   parentId?: true
+  sourceDatasetId?: true
+  ubosCode?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -67,6 +75,8 @@ export type LocationMaxAggregateInputType = {
   name?: true
   type?: true
   parentId?: true
+  sourceDatasetId?: true
+  ubosCode?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,6 +86,8 @@ export type LocationCountAggregateInputType = {
   name?: true
   type?: true
   parentId?: true
+  sourceDatasetId?: true
+  ubosCode?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -158,6 +170,8 @@ export type LocationGroupByOutputType = {
   name: string
   type: $Enums.LocationType
   parentId: string | null
+  sourceDatasetId: string | null
+  ubosCode: string | null
   createdAt: Date
   updatedAt: Date
   _count: LocationCountAggregateOutputType | null
@@ -165,7 +179,7 @@ export type LocationGroupByOutputType = {
   _max: LocationMaxAggregateOutputType | null
 }
 
-export type GetLocationGroupByPayload<T extends LocationGroupByArgs> = Prisma.PrismaPromise<
+type GetLocationGroupByPayload<T extends LocationGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<LocationGroupByOutputType, T['by']> &
       {
@@ -188,6 +202,8 @@ export type LocationWhereInput = {
   name?: Prisma.StringFilter<"Location"> | string
   type?: Prisma.EnumLocationTypeFilter<"Location"> | $Enums.LocationType
   parentId?: Prisma.StringNullableFilter<"Location"> | string | null
+  sourceDatasetId?: Prisma.StringNullableFilter<"Location"> | string | null
+  ubosCode?: Prisma.StringNullableFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   parent?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
@@ -200,6 +216,8 @@ export type LocationOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   parentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceDatasetId?: Prisma.SortOrderInput | Prisma.SortOrder
+  ubosCode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   parent?: Prisma.LocationOrderByWithRelationInput
@@ -210,6 +228,8 @@ export type LocationOrderByWithRelationInput = {
 
 export type LocationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  sourceDatasetId?: string
+  ubosCode?: string
   parentId_name?: Prisma.LocationParentIdNameCompoundUniqueInput
   AND?: Prisma.LocationWhereInput | Prisma.LocationWhereInput[]
   OR?: Prisma.LocationWhereInput[]
@@ -222,13 +242,15 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   parent?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   children?: Prisma.LocationListRelationFilter
   properties?: Prisma.PropertyListRelationFilter
-}, "id" | "parentId_name">
+}, "id" | "sourceDatasetId" | "ubosCode" | "parentId_name">
 
 export type LocationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   parentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceDatasetId?: Prisma.SortOrderInput | Prisma.SortOrder
+  ubosCode?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.LocationCountOrderByAggregateInput
@@ -244,6 +266,8 @@ export type LocationScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Location"> | string
   type?: Prisma.EnumLocationTypeWithAggregatesFilter<"Location"> | $Enums.LocationType
   parentId?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
+  sourceDatasetId?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
+  ubosCode?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Location"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Location"> | Date | string
 }
@@ -252,6 +276,8 @@ export type LocationCreateInput = {
   id?: string
   name: string
   type: $Enums.LocationType
+  sourceDatasetId?: string | null
+  ubosCode?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parent?: Prisma.LocationCreateNestedOneWithoutChildrenInput
@@ -264,6 +290,8 @@ export type LocationUncheckedCreateInput = {
   name: string
   type: $Enums.LocationType
   parentId?: string | null
+  sourceDatasetId?: string | null
+  ubosCode?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.LocationUncheckedCreateNestedManyWithoutParentInput
@@ -274,6 +302,8 @@ export type LocationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  sourceDatasetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ubosCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parent?: Prisma.LocationUpdateOneWithoutChildrenNestedInput
@@ -286,6 +316,8 @@ export type LocationUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceDatasetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ubosCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.LocationUncheckedUpdateManyWithoutParentNestedInput
@@ -297,6 +329,8 @@ export type LocationCreateManyInput = {
   name: string
   type: $Enums.LocationType
   parentId?: string | null
+  sourceDatasetId?: string | null
+  ubosCode?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -305,6 +339,8 @@ export type LocationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  sourceDatasetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ubosCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -314,6 +350,8 @@ export type LocationUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceDatasetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ubosCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -349,6 +387,8 @@ export type LocationCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   parentId?: Prisma.SortOrder
+  sourceDatasetId?: Prisma.SortOrder
+  ubosCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -358,6 +398,8 @@ export type LocationMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   parentId?: Prisma.SortOrder
+  sourceDatasetId?: Prisma.SortOrder
+  ubosCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -367,6 +409,8 @@ export type LocationMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   parentId?: Prisma.SortOrder
+  sourceDatasetId?: Prisma.SortOrder
+  ubosCode?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -456,6 +500,8 @@ export type LocationCreateWithoutChildrenInput = {
   id?: string
   name: string
   type: $Enums.LocationType
+  sourceDatasetId?: string | null
+  ubosCode?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parent?: Prisma.LocationCreateNestedOneWithoutChildrenInput
@@ -467,6 +513,8 @@ export type LocationUncheckedCreateWithoutChildrenInput = {
   name: string
   type: $Enums.LocationType
   parentId?: string | null
+  sourceDatasetId?: string | null
+  ubosCode?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLocationInput
@@ -481,6 +529,8 @@ export type LocationCreateWithoutParentInput = {
   id?: string
   name: string
   type: $Enums.LocationType
+  sourceDatasetId?: string | null
+  ubosCode?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.LocationCreateNestedManyWithoutParentInput
@@ -491,6 +541,8 @@ export type LocationUncheckedCreateWithoutParentInput = {
   id?: string
   name: string
   type: $Enums.LocationType
+  sourceDatasetId?: string | null
+  ubosCode?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.LocationUncheckedCreateNestedManyWithoutParentInput
@@ -522,6 +574,8 @@ export type LocationUpdateWithoutChildrenInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  sourceDatasetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ubosCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parent?: Prisma.LocationUpdateOneWithoutChildrenNestedInput
@@ -533,6 +587,8 @@ export type LocationUncheckedUpdateWithoutChildrenInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceDatasetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ubosCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   properties?: Prisma.PropertyUncheckedUpdateManyWithoutLocationNestedInput
@@ -562,6 +618,8 @@ export type LocationScalarWhereInput = {
   name?: Prisma.StringFilter<"Location"> | string
   type?: Prisma.EnumLocationTypeFilter<"Location"> | $Enums.LocationType
   parentId?: Prisma.StringNullableFilter<"Location"> | string | null
+  sourceDatasetId?: Prisma.StringNullableFilter<"Location"> | string | null
+  ubosCode?: Prisma.StringNullableFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
 }
@@ -570,6 +628,8 @@ export type LocationCreateWithoutPropertiesInput = {
   id?: string
   name: string
   type: $Enums.LocationType
+  sourceDatasetId?: string | null
+  ubosCode?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   parent?: Prisma.LocationCreateNestedOneWithoutChildrenInput
@@ -581,6 +641,8 @@ export type LocationUncheckedCreateWithoutPropertiesInput = {
   name: string
   type: $Enums.LocationType
   parentId?: string | null
+  sourceDatasetId?: string | null
+  ubosCode?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.LocationUncheckedCreateNestedManyWithoutParentInput
@@ -606,6 +668,8 @@ export type LocationUpdateWithoutPropertiesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  sourceDatasetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ubosCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parent?: Prisma.LocationUpdateOneWithoutChildrenNestedInput
@@ -617,6 +681,8 @@ export type LocationUncheckedUpdateWithoutPropertiesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
   parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceDatasetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ubosCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.LocationUncheckedUpdateManyWithoutParentNestedInput
@@ -626,6 +692,8 @@ export type LocationCreateManyParentInput = {
   id?: string
   name: string
   type: $Enums.LocationType
+  sourceDatasetId?: string | null
+  ubosCode?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -634,6 +702,8 @@ export type LocationUpdateWithoutParentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  sourceDatasetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ubosCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.LocationUpdateManyWithoutParentNestedInput
@@ -644,6 +714,8 @@ export type LocationUncheckedUpdateWithoutParentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  sourceDatasetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ubosCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.LocationUncheckedUpdateManyWithoutParentNestedInput
@@ -654,6 +726,8 @@ export type LocationUncheckedUpdateManyWithoutParentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumLocationTypeFieldUpdateOperationsInput | $Enums.LocationType
+  sourceDatasetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ubosCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -703,6 +777,8 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name?: boolean
   type?: boolean
   parentId?: boolean
+  sourceDatasetId?: boolean
+  ubosCode?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   parent?: boolean | Prisma.Location$parentArgs<ExtArgs>
@@ -718,11 +794,13 @@ export type LocationSelectScalar = {
   name?: boolean
   type?: boolean
   parentId?: boolean
+  sourceDatasetId?: boolean
+  ubosCode?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "type" | "parentId" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
+export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "type" | "parentId" | "sourceDatasetId" | "ubosCode" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
 export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   parent?: boolean | Prisma.Location$parentArgs<ExtArgs>
   children?: boolean | Prisma.Location$childrenArgs<ExtArgs>
@@ -742,6 +820,8 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     name: string
     type: $Enums.LocationType
     parentId: string | null
+    sourceDatasetId: string | null
+    ubosCode: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["location"]>
@@ -1120,6 +1200,8 @@ export interface LocationFieldRefs {
   readonly name: Prisma.FieldRef<"Location", 'String'>
   readonly type: Prisma.FieldRef<"Location", 'LocationType'>
   readonly parentId: Prisma.FieldRef<"Location", 'String'>
+  readonly sourceDatasetId: Prisma.FieldRef<"Location", 'String'>
+  readonly ubosCode: Prisma.FieldRef<"Location", 'String'>
   readonly createdAt: Prisma.FieldRef<"Location", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Location", 'DateTime'>
 }
@@ -1318,11 +1400,6 @@ export type LocationFindManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Skip the first `n` Locations.
    */
   skip?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
-   * Filter by unique combinations of Locations.
-   */
   distinct?: Prisma.LocationScalarFieldEnum | Prisma.LocationScalarFieldEnum[]
 }
 
