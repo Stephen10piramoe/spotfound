@@ -63,4 +63,14 @@ export class AdministrationController {
       dto.comments,
     );
   }
+
+  @Get('properties/:id/reviews')
+  @HttpCode(HttpStatus.OK)
+  async findPropertyReviewHistory(
+    @Param('id') propertyId: string,
+  ) {
+    return this.administrationService.findPropertyReviewHistory(
+      propertyId,
+    );
+  }
 }

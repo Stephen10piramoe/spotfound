@@ -129,4 +129,44 @@ export class AdministrationService {
       return updatedProperty;
     });
   }
+
+  async findPropertyReviewHistory(propertyId: string) {
+    const property = await this.prisma.property.findUnique({
+      where: {
+        id: propertyId,
+      },
+      select: {
+        id: true,
+        title: true,
+      },
+    });
+
+    if (!property) {
+      throw new NotFoundException('Property not found.');
+    }
+
+    const reviews = await this.prisma.propertyReview.findMany({
+      where: {
+        propertyId,
+      },
+      include: {
+        reviewer: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+      },
+      orderBy: {
+        reviewedAt: 'desc',
+      },
+    });
+
+    return {
+      property,
+      reviews,
+    };
+  }
 }
