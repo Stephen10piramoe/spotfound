@@ -1,69 +1,253 @@
-import Image from "next/image";
+﻿"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+import Link from "next/link";
+
+import { useAuth } from "@/features/authentication/context/AuthProvider";
+
+import LocationSelector from "@/features/locations/components/LocationSelector";
+
+import PropertyListings from "@/features/properties/components/PropertyListings";
+
+import type {
+  PropertySearchParams,
+  PropertyType,
+} from "@/features/properties/types/property.types";
+
+const PROPERTY_TYPES: {
+  value: PropertyType;
+  label: string;
+}[] = [
+  { value: "ROOM", label: "Room" },
+  { value: "SELF_CONTAINED", label: "Self-contained" },
+  { value: "APARTMENT", label: "Apartment" },
+  { value: "HOUSE", label: "House" },
+  { value: "FURNISHED_APARTMENT", label: "Furnished apartment" },
+  { value: "HOSTEL", label: "Hostel" },
+  { value: "COMMERCIAL", label: "Commercial" },
+];
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+  const router = useRouter();
+
+  const {
+    user,
+    isLoading,
+    isAuthenticated,
+    logout,
+  } = useAuth();
+
+  const [keyword, setKeyword] = useState("");
+  const [locationId, setLocationId] = useState("");
+  const [propertyType, setPropertyType] = useState("");
+
+  const [appliedFilters, setAppliedFilters] =
+    useState<PropertySearchParams>({
+      page: 1,
+      limit: 12,
+    });
+
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    setAppliedFilters({
+      keyword: keyword.trim() || undefined,
+      locationId: locationId || undefined,
+      propertyType: propertyType
+        ? (propertyType as PropertyType)
+        : undefined,
+      page: 1,
+      limit: 12,
+    });
+  }
+
+  async function handleLogout() {
+    try {
+      setLoggingOut(true);
+      await logout();
+      router.push("/login");
+      router.refresh();
+    } catch {
+      setLoggingOut(false);
+    }
+  }
+
+  if (isLoading) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-gray-50">
+        <p className="text-sm text-gray-500">
+          Checking your account...
+        </p>
+      </main>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-gray-50 px-6">
+        <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
+          <h1 className="text-3xl font-bold text-blue-800">
+            SpotFound
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="mt-3 text-gray-600">
+            Find rental homes and properties across Uganda.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+          <div className="mt-8 flex flex-col gap-3">
+            <Link
+              href="/login"
+              className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
+            >
+              Log in
+            </Link>
+
+            <Link
+              href="/register"
+              className="rounded-lg border border-gray-300 px-5 py-3 font-semibold text-gray-700 hover:bg-gray-50"
+            >
+              Create an account
+            </Link>
+          </div>
         </div>
       </main>
-    </div>
+    );
+  }
+
+  return (
+    <main className="min-h-screen bg-gray-50">
+      <header className="border-b border-gray-200 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <Link
+            href="/"
+            className="text-2xl font-extrabold tracking-tight text-blue-800"
+          >
+            SpotFound
+          </Link>
+
+          <div className="flex items-center gap-4">
+            <span className="hidden text-sm text-gray-600 sm:block">
+              Welcome, {user?.firstName}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              disabled={loggingOut}
+              className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {loggingOut ? "Logging out..." : "Log out"}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section className="bg-blue-900 px-6 py-16 text-white">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-blue-200">
+            Your next home starts here
+          </p>
+
+          <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight md:text-5xl">
+            Find a place that feels like home.
+          </h1>
+
+          <p className="mt-5 max-w-2xl text-base leading-7 text-blue-100">
+            Explore rooms, apartments, houses and other rental
+            properties across Uganda. Connect directly with
+            property owners through SpotFound.
+          </p>
+        </div>
+      </section>
+
+      <section className="relative z-10 mx-auto -mt-8 max-w-7xl px-6">
+        <form
+          onSubmit={handleSearch}
+          className="grid gap-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-lg md:grid-cols-2 lg:grid-cols-4"
+        >
+          <div>
+            <label
+              htmlFor="property-keyword"
+              className="mb-2 block text-sm font-semibold text-gray-700"
+            >
+              Search properties
+            </label>
+
+            <input
+              id="property-keyword"
+              type="search"
+              value={keyword}
+              onChange={(event) => setKeyword(event.target.value)}
+              placeholder="Enter a property name..."
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="property-type"
+              className="mb-2 block text-sm font-semibold text-gray-700"
+            >
+              Property type
+            </label>
+
+            <select
+              id="property-type"
+              value={propertyType}
+              onChange={(event) => setPropertyType(event.target.value)}
+              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="">All property types</option>
+
+              {PROPERTY_TYPES.map((type) => (
+                <option key={type.value} value={type.value}>
+                  {type.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-2 block text-sm font-semibold text-gray-700">
+              Location
+            </label>
+
+            <LocationSelector
+              value={locationId}
+              onChange={setLocationId}
+            />
+          </div>
+
+          <div className="flex items-end">
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800"
+            >
+              Search properties
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16">
+        <PropertyListings filters={appliedFilters} />
+      </section>
+
+      <footer className="border-t border-gray-200 bg-white px-6 py-8">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 text-sm text-gray-500 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} SpotFound. All rights reserved.
+          </p>
+
+          <p>
+            A NAPIRIA rental marketplace initiative.
+          </p>
+        </div>
+      </footer>
+    </main>
   );
 }
