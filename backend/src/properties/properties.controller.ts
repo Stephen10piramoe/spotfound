@@ -7,12 +7,14 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
 import { PropertiesService } from './properties.service';
 import { CreatePropertyDto } from './dto/create-property.dto';
 import { UpdatePropertyDto } from './dto/update-property.dto';
+import { SearchPropertiesDto } from './dto/search-properties.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -34,8 +36,10 @@ export class PropertiesController {
 
   @Get()
   @HttpCode(HttpStatus.OK)
-  async findPublishedProperties() {
-    return this.propertiesService.findPublishedProperties();
+  async findPublishedProperties(
+    @Query() query: SearchPropertiesDto,
+  ) {
+    return this.propertiesService.searchPublishedProperties(query);
   }
 
   @Get('my-properties')

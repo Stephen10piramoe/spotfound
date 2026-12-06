@@ -7,6 +7,7 @@ import {
 import { PrismaService } from '../database/prisma.service';
 import { CreatePropertyDto } from './dto/create-property.dto';
 import { UpdatePropertyDto } from './dto/update-property.dto';
+import { SearchPropertiesDto } from './dto/search-properties.dto';
 
 @Injectable()
 export class PropertiesService {
@@ -70,9 +71,6 @@ export class PropertiesService {
         toilets: true,
         furnished: true,
         areaSqm: true,
-        addressLine: true,
-        latitude: true,
-        longitude: true,
         availableFrom: true,
         publishedAt: true,
         createdAt: true,
@@ -115,6 +113,128 @@ export class PropertiesService {
     });
   }
 
+  async searchPublishedProperties(dto: SearchPropertiesDto) {
+    const page = dto.page ?? 1;
+    const limit = dto.limit ?? 10;
+    const skip = (page - 1) * limit;
+
+    if (
+      dto.minRent !== undefined &&
+      dto.maxRent !== undefined &&
+      dto.minRent > dto.maxRent
+    ) {
+      throw new BadRequestException(
+        'Minimum rent cannot exceed maximum rent.',
+      );
+    }
+
+    const where = {
+      status: 'PUBLISHED' as const,
+      ...(dto.keyword
+        ? {
+            OR: [
+              {
+                title: {
+                  contains: dto.keyword.trim(),
+                },
+              },
+              {
+                description: {
+                  contains: dto.keyword.trim(),
+                },
+              },
+            ],
+          }
+        : {}),
+      ...(dto.locationId ? { locationId: dto.locationId } : {}),
+      ...(dto.propertyType ? { propertyType: dto.propertyType } : {}),
+      ...(dto.rentalPeriod ? { rentalPeriod: dto.rentalPeriod } : {}),
+      ...(dto.minBedrooms !== undefined
+        ? { bedrooms: { gte: dto.minBedrooms } }
+        : {}),
+      ...(dto.furnished !== undefined
+        ? { furnished: dto.furnished === 'true' }
+        : {}),
+      ...(dto.minRent !== undefined || dto.maxRent !== undefined
+        ? {
+            rentalAmount: {
+              ...(dto.minRent !== undefined ? { gte: dto.minRent } : {}),
+              ...(dto.maxRent !== undefined ? { lte: dto.maxRent } : {}),
+            },
+          }
+        : {}),
+    };
+
+    const [properties, total] = await this.prisma.$transaction([
+      this.prisma.property.findMany({
+        where,
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          propertyType: true,
+          rentalAmount: true,
+          currency: true,
+          rentalPeriod: true,
+          bedrooms: true,
+          bathrooms: true,
+          toilets: true,
+          furnished: true,
+          areaSqm: true,
+          availableFrom: true,
+          publishedAt: true,
+          createdAt: true,
+          location: {
+            select: {
+              id: true,
+              name: true,
+              type: true,
+              parentId: true,
+            },
+          },
+          images: {
+            select: {
+              id: true,
+              imageUrl: true,
+              altText: true,
+              displayOrder: true,
+              isPrimary: true,
+            },
+            orderBy: {
+              displayOrder: 'asc',
+            },
+          },
+          amenities: {
+            select: {
+              amenity: {
+                select: {
+                  id: true,
+                  name: true,
+                  description: true,
+                },
+              },
+            },
+          },
+        },
+        orderBy: {
+          publishedAt: 'desc',
+        },
+        skip,
+        take: limit,
+      }),
+      this.prisma.property.count({ where }),
+    ]);
+
+    return {
+      data: properties,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
+  }
   async findPublishedProperty(propertyId: string) {
     const property = await this.prisma.property.findFirst({
       where: {
@@ -134,9 +254,6 @@ export class PropertiesService {
         toilets: true,
         furnished: true,
         areaSqm: true,
-        addressLine: true,
-        latitude: true,
-        longitude: true,
         availableFrom: true,
         publishedAt: true,
         createdAt: true,
