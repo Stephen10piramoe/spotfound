@@ -1,0 +1,1418 @@
+[
+    {
+        "SourceID":  "2",
+        "Name":  "Kampala",
+        "LocationType":  "CITY",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "102",
+        "ISOCode":  "UG-102"
+    },
+    {
+        "SourceID":  "26",
+        "Name":  "Masaka City",
+        "LocationType":  "CITY",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "127",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "64",
+        "Name":  "Jinja City",
+        "LocationType":  "CITY",
+        "Region":  "EASTERN",
+        "UBOSCode":  "238",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "65",
+        "Name":  "Mbale City",
+        "LocationType":  "CITY",
+        "Region":  "EASTERN",
+        "UBOSCode":  "239",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "66",
+        "Name":  "Soroti City",
+        "LocationType":  "CITY",
+        "Region":  "EASTERN",
+        "UBOSCode":  "240",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "102",
+        "Name":  "Arua City",
+        "LocationType":  "CITY",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "338",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "103",
+        "Name":  "Gulu City",
+        "LocationType":  "CITY",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "339",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "106",
+        "Name":  "Lira City",
+        "LocationType":  "CITY",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "341",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "142",
+        "Name":  "Fort Portal City",
+        "LocationType":  "CITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "436",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "144",
+        "Name":  "Hoima City",
+        "LocationType":  "CITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "438",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "143",
+        "Name":  "Mbarara City",
+        "LocationType":  "CITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "437",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "16",
+        "Name":  "Buikwe",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "117",
+        "ISOCode":  "UG-117"
+    },
+    {
+        "SourceID":  "17",
+        "Name":  "Bukomansimbi",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "118",
+        "ISOCode":  "UG-118"
+    },
+    {
+        "SourceID":  "18",
+        "Name":  "Butambala",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "119",
+        "ISOCode":  "UG-119"
+    },
+    {
+        "SourceID":  "19",
+        "Name":  "Buvuma",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "120",
+        "ISOCode":  "UG-120"
+    },
+    {
+        "SourceID":  "20",
+        "Name":  "Gomba",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "121",
+        "ISOCode":  "UG-121"
+    },
+    {
+        "SourceID":  "1",
+        "Name":  "Kalangala",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "101",
+        "ISOCode":  "UG-101"
+    },
+    {
+        "SourceID":  "21",
+        "Name":  "Kalungu",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "122",
+        "ISOCode":  "UG-122"
+    },
+    {
+        "SourceID":  "25",
+        "Name":  "Kassanda",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "126",
+        "ISOCode":  "UG-126"
+    },
+    {
+        "SourceID":  "11",
+        "Name":  "Kayunga",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "112",
+        "ISOCode":  "UG-112"
+    },
+    {
+        "SourceID":  "3",
+        "Name":  "Kiboga",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "103",
+        "ISOCode":  "UG-103"
+    },
+    {
+        "SourceID":  "22",
+        "Name":  "Kyankwanzi",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "123",
+        "ISOCode":  "UG-123"
+    },
+    {
+        "SourceID":  "24",
+        "Name":  "Kyotera",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "125",
+        "ISOCode":  "UG-125"
+    },
+    {
+        "SourceID":  "145",
+        "Name":  "Luweero",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "104",
+        "ISOCode":  "UG-104"
+    },
+    {
+        "SourceID":  "23",
+        "Name":  "Lwengo",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "124",
+        "ISOCode":  "UG-124"
+    },
+    {
+        "SourceID":  "13",
+        "Name":  "Lyantonde",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "114",
+        "ISOCode":  "UG-114"
+    },
+    {
+        "SourceID":  "4",
+        "Name":  "Masaka",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "105",
+        "ISOCode":  "UG-105"
+    },
+    {
+        "SourceID":  "14",
+        "Name":  "Mityana",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "115",
+        "ISOCode":  "UG-115"
+    },
+    {
+        "SourceID":  "5",
+        "Name":  "Mpigi",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "106",
+        "ISOCode":  "UG-106"
+    },
+    {
+        "SourceID":  "6",
+        "Name":  "Mubende",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "107",
+        "ISOCode":  "UG-107"
+    },
+    {
+        "SourceID":  "7",
+        "Name":  "Mukono",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "108",
+        "ISOCode":  "UG-108"
+    },
+    {
+        "SourceID":  "15",
+        "Name":  "Nakaseke",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "116",
+        "ISOCode":  "UG-116"
+    },
+    {
+        "SourceID":  "8",
+        "Name":  "Nakasongola",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "109",
+        "ISOCode":  "UG-109"
+    },
+    {
+        "SourceID":  "9",
+        "Name":  "Rakai",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "110",
+        "ISOCode":  "UG-110"
+    },
+    {
+        "SourceID":  "10",
+        "Name":  "Ssembabule",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "111",
+        "ISOCode":  "UG-111"
+    },
+    {
+        "SourceID":  "12",
+        "Name":  "Wakiso",
+        "LocationType":  "DISTRICT",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "113",
+        "ISOCode":  "UG-113"
+    },
+    {
+        "SourceID":  "42",
+        "Name":  "Amuria",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "216",
+        "ISOCode":  "UG-216"
+    },
+    {
+        "SourceID":  "43",
+        "Name":  "Budaka",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "217",
+        "ISOCode":  "UG-217"
+    },
+    {
+        "SourceID":  "44",
+        "Name":  "Bududa",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "218",
+        "ISOCode":  "UG-218"
+    },
+    {
+        "SourceID":  "27",
+        "Name":  "Bugiri",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "201",
+        "ISOCode":  "UG-201"
+    },
+    {
+        "SourceID":  "61",
+        "Name":  "Bugweri",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "235",
+        "ISOCode":  "UG-235"
+    },
+    {
+        "SourceID":  "45",
+        "Name":  "Bukedea",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "219",
+        "ISOCode":  "UG-219"
+    },
+    {
+        "SourceID":  "46",
+        "Name":  "Bukwo",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "220",
+        "ISOCode":  "UG-220"
+    },
+    {
+        "SourceID":  "51",
+        "Name":  "Bulambuli",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "225",
+        "ISOCode":  "UG-225"
+    },
+    {
+        "SourceID":  "28",
+        "Name":  "Busia",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "202",
+        "ISOCode":  "UG-202"
+    },
+    {
+        "SourceID":  "47",
+        "Name":  "Butaleja",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "221",
+        "ISOCode":  "UG-221"
+    },
+    {
+        "SourceID":  "59",
+        "Name":  "Butebo",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "233",
+        "ISOCode":  "UG-233"
+    },
+    {
+        "SourceID":  "52",
+        "Name":  "Buyende",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "226",
+        "ISOCode":  "UG-226"
+    },
+    {
+        "SourceID":  "29",
+        "Name":  "Iganga",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "203",
+        "ISOCode":  "UG-203"
+    },
+    {
+        "SourceID":  "30",
+        "Name":  "Jinja",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "204",
+        "ISOCode":  "UG-204"
+    },
+    {
+        "SourceID":  "39",
+        "Name":  "Kaberamaido",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "213",
+        "ISOCode":  "UG-213"
+    },
+    {
+        "SourceID":  "63",
+        "Name":  "Kalaki",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "237",
+        "ISOCode":  "UG-237"
+    },
+    {
+        "SourceID":  "48",
+        "Name":  "Kaliro",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "222",
+        "ISOCode":  "UG-222"
+    },
+    {
+        "SourceID":  "31",
+        "Name":  "Kamuli",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "205",
+        "ISOCode":  "UG-205"
+    },
+    {
+        "SourceID":  "32",
+        "Name":  "Kapchorwa",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "206",
+        "ISOCode":  "UG-206"
+    },
+    {
+        "SourceID":  "62",
+        "Name":  "Kapelebyong",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "236",
+        "ISOCode":  "UG-236"
+    },
+    {
+        "SourceID":  "33",
+        "Name":  "Katakwi",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "207",
+        "ISOCode":  "UG-207"
+    },
+    {
+        "SourceID":  "53",
+        "Name":  "Kibuku",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "227",
+        "ISOCode":  "UG-227"
+    },
+    {
+        "SourceID":  "34",
+        "Name":  "Kumi",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "208",
+        "ISOCode":  "UG-208"
+    },
+    {
+        "SourceID":  "54",
+        "Name":  "Kween",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "228",
+        "ISOCode":  "UG-228"
+    },
+    {
+        "SourceID":  "55",
+        "Name":  "Luuka",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "229",
+        "ISOCode":  "UG-229"
+    },
+    {
+        "SourceID":  "49",
+        "Name":  "Manafwa",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "223",
+        "ISOCode":  "UG-223"
+    },
+    {
+        "SourceID":  "40",
+        "Name":  "Mayuge",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "214",
+        "ISOCode":  "UG-214"
+    },
+    {
+        "SourceID":  "35",
+        "Name":  "Mbale",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "209",
+        "ISOCode":  "UG-209"
+    },
+    {
+        "SourceID":  "56",
+        "Name":  "Namayingo",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "230",
+        "ISOCode":  "UG-230"
+    },
+    {
+        "SourceID":  "60",
+        "Name":  "Namisindwa",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "234",
+        "ISOCode":  "UG-234"
+    },
+    {
+        "SourceID":  "50",
+        "Name":  "Namutumba",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "224",
+        "ISOCode":  "UG-224"
+    },
+    {
+        "SourceID":  "57",
+        "Name":  "Ngora",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "231",
+        "ISOCode":  "UG-231"
+    },
+    {
+        "SourceID":  "36",
+        "Name":  "Pallisa",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "210",
+        "ISOCode":  "UG-210"
+    },
+    {
+        "SourceID":  "58",
+        "Name":  "Serere",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "232",
+        "ISOCode":  "UG-232"
+    },
+    {
+        "SourceID":  "41",
+        "Name":  "Sironko",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "215",
+        "ISOCode":  "UG-215"
+    },
+    {
+        "SourceID":  "37",
+        "Name":  "Soroti",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "211",
+        "ISOCode":  "UG-211"
+    },
+    {
+        "SourceID":  "38",
+        "Name":  "Tororo",
+        "LocationType":  "DISTRICT",
+        "Region":  "EASTERN",
+        "UBOSCode":  "212",
+        "ISOCode":  "UG-212"
+    },
+    {
+        "SourceID":  "79",
+        "Name":  "Abim",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "314",
+        "ISOCode":  "UG-314"
+    },
+    {
+        "SourceID":  "67",
+        "Name":  "Adjumani",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "301",
+        "ISOCode":  "UG-301"
+    },
+    {
+        "SourceID":  "87",
+        "Name":  "Agago",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "322",
+        "ISOCode":  "UG-322"
+    },
+    {
+        "SourceID":  "88",
+        "Name":  "Alebtong",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "323",
+        "ISOCode":  "UG-323"
+    },
+    {
+        "SourceID":  "80",
+        "Name":  "Amolatar",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "315",
+        "ISOCode":  "UG-315"
+    },
+    {
+        "SourceID":  "89",
+        "Name":  "Amudat",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "324",
+        "ISOCode":  "UG-324"
+    },
+    {
+        "SourceID":  "81",
+        "Name":  "Amuru",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "316",
+        "ISOCode":  "UG-316"
+    },
+    {
+        "SourceID":  "68",
+        "Name":  "Apac",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "302",
+        "ISOCode":  "UG-302"
+    },
+    {
+        "SourceID":  "104",
+        "Name":  "Arua",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "340",
+        "ISOCode":  "UG-303"
+    },
+    {
+        "SourceID":  "82",
+        "Name":  "Dokolo",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "317",
+        "ISOCode":  "UG-317"
+    },
+    {
+        "SourceID":  "69",
+        "Name":  "Gulu",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "304",
+        "ISOCode":  "UG-304"
+    },
+    {
+        "SourceID":  "83",
+        "Name":  "Kaabong",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "318",
+        "ISOCode":  "UG-318"
+    },
+    {
+        "SourceID":  "100",
+        "Name":  "Karenga",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "335",
+        "ISOCode":  "UG-335"
+    },
+    {
+        "SourceID":  "70",
+        "Name":  "Kitgum",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "305",
+        "ISOCode":  "UG-305"
+    },
+    {
+        "SourceID":  "84",
+        "Name":  "Koboko",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "319",
+        "ISOCode":  "UG-319"
+    },
+    {
+        "SourceID":  "90",
+        "Name":  "Kole",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "325",
+        "ISOCode":  "UG-325"
+    },
+    {
+        "SourceID":  "71",
+        "Name":  "Kotido",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "306",
+        "ISOCode":  "UG-306"
+    },
+    {
+        "SourceID":  "98",
+        "Name":  "Kwania",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "333",
+        "ISOCode":  "UG-333"
+    },
+    {
+        "SourceID":  "91",
+        "Name":  "Lamwo",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "326",
+        "ISOCode":  "UG-326"
+    },
+    {
+        "SourceID":  "72",
+        "Name":  "Lira",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "307",
+        "ISOCode":  "UG-307"
+    },
+    {
+        "SourceID":  "146",
+        "Name":  "Madi-Okollo",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "336",
+        "ISOCode":  "UG-336"
+    },
+    {
+        "SourceID":  "85",
+        "Name":  "Maracha",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "320",
+        "ISOCode":  "UG-320"
+    },
+    {
+        "SourceID":  "73",
+        "Name":  "Moroto",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "308",
+        "ISOCode":  "UG-308"
+    },
+    {
+        "SourceID":  "74",
+        "Name":  "Moyo",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "309",
+        "ISOCode":  "UG-309"
+    },
+    {
+        "SourceID":  "99",
+        "Name":  "Nabilatuk",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "334",
+        "ISOCode":  "UG-334"
+    },
+    {
+        "SourceID":  "76",
+        "Name":  "Nakapiripirit",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "311",
+        "ISOCode":  "UG-311"
+    },
+    {
+        "SourceID":  "92",
+        "Name":  "Napak",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "327",
+        "ISOCode":  "UG-327"
+    },
+    {
+        "SourceID":  "75",
+        "Name":  "Nebbi",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "310",
+        "ISOCode":  "UG-310"
+    },
+    {
+        "SourceID":  "93",
+        "Name":  "Nwoya",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "328",
+        "ISOCode":  "UG-328"
+    },
+    {
+        "SourceID":  "101",
+        "Name":  "Obongi",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "337",
+        "ISOCode":  "UG-337"
+    },
+    {
+        "SourceID":  "96",
+        "Name":  "Omoro",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "331",
+        "ISOCode":  "UG-331"
+    },
+    {
+        "SourceID":  "94",
+        "Name":  "Otuke",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "329",
+        "ISOCode":  "UG-329"
+    },
+    {
+        "SourceID":  "86",
+        "Name":  "Oyam",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "321",
+        "ISOCode":  "UG-321"
+    },
+    {
+        "SourceID":  "77",
+        "Name":  "Pader",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "312",
+        "ISOCode":  "UG-312"
+    },
+    {
+        "SourceID":  "97",
+        "Name":  "Pakwach",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "332",
+        "ISOCode":  "UG-332"
+    },
+    {
+        "SourceID":  "105",
+        "Name":  "Terego",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "342",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "78",
+        "Name":  "Yumbe",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "313",
+        "ISOCode":  "UG-313"
+    },
+    {
+        "SourceID":  "95",
+        "Name":  "Zombo",
+        "LocationType":  "DISTRICT",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "330",
+        "ISOCode":  "UG-330"
+    },
+    {
+        "SourceID":  "126",
+        "Name":  "Buhweju",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "420",
+        "ISOCode":  "UG-420"
+    },
+    {
+        "SourceID":  "122",
+        "Name":  "Buliisa",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "416",
+        "ISOCode":  "UG-416"
+    },
+    {
+        "SourceID":  "107",
+        "Name":  "Bundibugyo",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "401",
+        "ISOCode":  "UG-401"
+    },
+    {
+        "SourceID":  "137",
+        "Name":  "Bunyangabu",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "431",
+        "ISOCode":  "UG-430"
+    },
+    {
+        "SourceID":  "108",
+        "Name":  "Bushenyi",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "402",
+        "ISOCode":  "UG-402"
+    },
+    {
+        "SourceID":  "109",
+        "Name":  "Hoima",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "403",
+        "ISOCode":  "UG-403"
+    },
+    {
+        "SourceID":  "123",
+        "Name":  "Ibanda",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "417",
+        "ISOCode":  "UG-417"
+    },
+    {
+        "SourceID":  "124",
+        "Name":  "Isingiro",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "418",
+        "ISOCode":  "UG-418"
+    },
+    {
+        "SourceID":  "110",
+        "Name":  "Kabale",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "404",
+        "ISOCode":  "UG-404"
+    },
+    {
+        "SourceID":  "111",
+        "Name":  "Kabarole",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "405",
+        "ISOCode":  "UG-405"
+    },
+    {
+        "SourceID":  "133",
+        "Name":  "Kagadi",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "427",
+        "ISOCode":  "UG-427"
+    },
+    {
+        "SourceID":  "134",
+        "Name":  "Kakumiro",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "428",
+        "ISOCode":  "UG-428"
+    },
+    {
+        "SourceID":  "119",
+        "Name":  "Kamwenge",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "413",
+        "ISOCode":  "UG-413"
+    },
+    {
+        "SourceID":  "120",
+        "Name":  "Kanungu",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "414",
+        "ISOCode":  "UG-414"
+    },
+    {
+        "SourceID":  "112",
+        "Name":  "Kasese",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "406",
+        "ISOCode":  "UG-406"
+    },
+    {
+        "SourceID":  "139",
+        "Name":  "Kazo",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "433",
+        "ISOCode":  "UG-433"
+    },
+    {
+        "SourceID":  "113",
+        "Name":  "Kibaale",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "407",
+        "ISOCode":  "UG-407"
+    },
+    {
+        "SourceID":  "138",
+        "Name":  "Kikuube",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "432",
+        "ISOCode":  "UG-432"
+    },
+    {
+        "SourceID":  "125",
+        "Name":  "Kiruhura",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "419",
+        "ISOCode":  "UG-419"
+    },
+    {
+        "SourceID":  "127",
+        "Name":  "Kiryandongo",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "421",
+        "ISOCode":  "UG-421"
+    },
+    {
+        "SourceID":  "114",
+        "Name":  "Kisoro",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "408",
+        "ISOCode":  "UG-408"
+    },
+    {
+        "SourceID":  "140",
+        "Name":  "Kitagwenda",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "434",
+        "ISOCode":  "UG-434"
+    },
+    {
+        "SourceID":  "128",
+        "Name":  "Kyegegwa",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "422",
+        "ISOCode":  "UG-422"
+    },
+    {
+        "SourceID":  "121",
+        "Name":  "Kyenjojo",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "415",
+        "ISOCode":  "UG-415"
+    },
+    {
+        "SourceID":  "115",
+        "Name":  "Masindi",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "409",
+        "ISOCode":  "UG-409"
+    },
+    {
+        "SourceID":  "116",
+        "Name":  "Mbarara",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "410",
+        "ISOCode":  "UG-410"
+    },
+    {
+        "SourceID":  "129",
+        "Name":  "Mitooma",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "423",
+        "ISOCode":  "UG-423"
+    },
+    {
+        "SourceID":  "130",
+        "Name":  "Ntoroko",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "424",
+        "ISOCode":  "UG-424"
+    },
+    {
+        "SourceID":  "117",
+        "Name":  "Ntungamo",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "411",
+        "ISOCode":  "UG-411"
+    },
+    {
+        "SourceID":  "135",
+        "Name":  "Rubanda",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "429",
+        "ISOCode":  "UG-429"
+    },
+    {
+        "SourceID":  "131",
+        "Name":  "Rubirizi",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "425",
+        "ISOCode":  "UG-425"
+    },
+    {
+        "SourceID":  "136",
+        "Name":  "Rukiga",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "430",
+        "ISOCode":  "UG-431"
+    },
+    {
+        "SourceID":  "118",
+        "Name":  "Rukungiri",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "412",
+        "ISOCode":  "UG-412"
+    },
+    {
+        "SourceID":  "141",
+        "Name":  "Rwampara",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "435",
+        "ISOCode":  "UG-435"
+    },
+    {
+        "SourceID":  "132",
+        "Name":  "Sheema",
+        "LocationType":  "DISTRICT",
+        "Region":  "WESTERN",
+        "UBOSCode":  "426",
+        "ISOCode":  "UG-426"
+    },
+    {
+        "SourceID":  "175",
+        "Name":  "Entebbe Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "752",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "179",
+        "Name":  "Kira Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "781",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "192",
+        "Name":  "Lugazi Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "788",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "178",
+        "Name":  "Makindye-Ssabagabo-Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "780",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "190",
+        "Name":  "Mityana Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "783",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "191",
+        "Name":  "Mubende Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "786",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "193",
+        "Name":  "Mukono Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "772",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "188",
+        "Name":  "Nasana Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "779",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "187",
+        "Name":  "Njeru Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "CENTRAL",
+        "UBOSCode":  "792",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "163",
+        "Name":  "Bugiri Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "EASTERN",
+        "UBOSCode":  "23776",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "173",
+        "Name":  "Busia Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "EASTERN",
+        "UBOSCode":  "776",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "176",
+        "Name":  "Iganga Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "EASTERN",
+        "UBOSCode":  "773",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "186",
+        "Name":  "Kamuli Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "EASTERN",
+        "UBOSCode":  "789",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "183",
+        "Name":  "Kapchorwa Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "EASTERN",
+        "UBOSCode":  "790",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "174",
+        "Name":  "Kumi Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "EASTERN",
+        "UBOSCode":  "787",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "165",
+        "Name":  "Tororo Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "EASTERN",
+        "UBOSCode":  "764",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "167",
+        "Name":  "Apac Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "793",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "166",
+        "Name":  "Kitgum Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "784",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "168",
+        "Name":  "Koboko Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "785",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "169",
+        "Name":  "Kotido Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "797",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "149",
+        "Name":  "Moroto Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "762",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "182",
+        "Name":  "Nebbi Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "NORTHERN",
+        "UBOSCode":  "794",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "172",
+        "Name":  "Bushenyi-Ishaka Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "777",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "170",
+        "Name":  "Ibanda Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "791",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "180",
+        "Name":  "Kabale Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "757",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "184",
+        "Name":  "Kasese Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "770",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "164",
+        "Name":  "Kisoro Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "782",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "185",
+        "Name":  "Masindi Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "774",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "171",
+        "Name":  "Ntungamo Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "775",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "177",
+        "Name":  "Rukungiri Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "778",
+        "ISOCode":  ""
+    },
+    {
+        "SourceID":  "181",
+        "Name":  "Sheema Municipal Council",
+        "LocationType":  "MUNICIPALITY",
+        "Region":  "WESTERN",
+        "UBOSCode":  "796",
+        "ISOCode":  ""
+    }
+]

@@ -1,0 +1,178 @@
+﻿"SourceID","Name","LocationType","Region","UBOSCode","ISOCode"
+"2","Kampala","CITY","CENTRAL","102","UG-102"
+"26","Masaka City","CITY","CENTRAL","127",
+"64","Jinja City","CITY","EASTERN","238",
+"65","Mbale City","CITY","EASTERN","239",
+"66","Soroti City","CITY","EASTERN","240",
+"102","Arua City","CITY","NORTHERN","338",
+"103","Gulu City","CITY","NORTHERN","339",
+"106","Lira City","CITY","NORTHERN","341",
+"142","Fort Portal City","CITY","WESTERN","436",
+"144","Hoima City","CITY","WESTERN","438",
+"143","Mbarara City","CITY","WESTERN","437",
+"16","Buikwe","DISTRICT","CENTRAL","117","UG-117"
+"17","Bukomansimbi","DISTRICT","CENTRAL","118","UG-118"
+"18","Butambala","DISTRICT","CENTRAL","119","UG-119"
+"19","Buvuma","DISTRICT","CENTRAL","120","UG-120"
+"20","Gomba","DISTRICT","CENTRAL","121","UG-121"
+"1","Kalangala","DISTRICT","CENTRAL","101","UG-101"
+"21","Kalungu","DISTRICT","CENTRAL","122","UG-122"
+"25","Kassanda","DISTRICT","CENTRAL","126","UG-126"
+"11","Kayunga","DISTRICT","CENTRAL","112","UG-112"
+"3","Kiboga","DISTRICT","CENTRAL","103","UG-103"
+"22","Kyankwanzi","DISTRICT","CENTRAL","123","UG-123"
+"24","Kyotera","DISTRICT","CENTRAL","125","UG-125"
+"145","Luweero","DISTRICT","CENTRAL","104","UG-104"
+"23","Lwengo","DISTRICT","CENTRAL","124","UG-124"
+"13","Lyantonde","DISTRICT","CENTRAL","114","UG-114"
+"4","Masaka","DISTRICT","CENTRAL","105","UG-105"
+"14","Mityana","DISTRICT","CENTRAL","115","UG-115"
+"5","Mpigi","DISTRICT","CENTRAL","106","UG-106"
+"6","Mubende","DISTRICT","CENTRAL","107","UG-107"
+"7","Mukono","DISTRICT","CENTRAL","108","UG-108"
+"15","Nakaseke","DISTRICT","CENTRAL","116","UG-116"
+"8","Nakasongola","DISTRICT","CENTRAL","109","UG-109"
+"9","Rakai","DISTRICT","CENTRAL","110","UG-110"
+"10","Ssembabule","DISTRICT","CENTRAL","111","UG-111"
+"12","Wakiso","DISTRICT","CENTRAL","113","UG-113"
+"42","Amuria","DISTRICT","EASTERN","216","UG-216"
+"43","Budaka","DISTRICT","EASTERN","217","UG-217"
+"44","Bududa","DISTRICT","EASTERN","218","UG-218"
+"27","Bugiri","DISTRICT","EASTERN","201","UG-201"
+"61","Bugweri","DISTRICT","EASTERN","235","UG-235"
+"45","Bukedea","DISTRICT","EASTERN","219","UG-219"
+"46","Bukwo","DISTRICT","EASTERN","220","UG-220"
+"51","Bulambuli","DISTRICT","EASTERN","225","UG-225"
+"28","Busia","DISTRICT","EASTERN","202","UG-202"
+"47","Butaleja","DISTRICT","EASTERN","221","UG-221"
+"59","Butebo","DISTRICT","EASTERN","233","UG-233"
+"52","Buyende","DISTRICT","EASTERN","226","UG-226"
+"29","Iganga","DISTRICT","EASTERN","203","UG-203"
+"30","Jinja","DISTRICT","EASTERN","204","UG-204"
+"39","Kaberamaido","DISTRICT","EASTERN","213","UG-213"
+"63","Kalaki","DISTRICT","EASTERN","237","UG-237"
+"48","Kaliro","DISTRICT","EASTERN","222","UG-222"
+"31","Kamuli","DISTRICT","EASTERN","205","UG-205"
+"32","Kapchorwa","DISTRICT","EASTERN","206","UG-206"
+"62","Kapelebyong","DISTRICT","EASTERN","236","UG-236"
+"33","Katakwi","DISTRICT","EASTERN","207","UG-207"
+"53","Kibuku","DISTRICT","EASTERN","227","UG-227"
+"34","Kumi","DISTRICT","EASTERN","208","UG-208"
+"54","Kween","DISTRICT","EASTERN","228","UG-228"
+"55","Luuka","DISTRICT","EASTERN","229","UG-229"
+"49","Manafwa","DISTRICT","EASTERN","223","UG-223"
+"40","Mayuge","DISTRICT","EASTERN","214","UG-214"
+"35","Mbale","DISTRICT","EASTERN","209","UG-209"
+"56","Namayingo","DISTRICT","EASTERN","230","UG-230"
+"60","Namisindwa","DISTRICT","EASTERN","234","UG-234"
+"50","Namutumba","DISTRICT","EASTERN","224","UG-224"
+"57","Ngora","DISTRICT","EASTERN","231","UG-231"
+"36","Pallisa","DISTRICT","EASTERN","210","UG-210"
+"58","Serere","DISTRICT","EASTERN","232","UG-232"
+"41","Sironko","DISTRICT","EASTERN","215","UG-215"
+"37","Soroti","DISTRICT","EASTERN","211","UG-211"
+"38","Tororo","DISTRICT","EASTERN","212","UG-212"
+"79","Abim","DISTRICT","NORTHERN","314","UG-314"
+"67","Adjumani","DISTRICT","NORTHERN","301","UG-301"
+"87","Agago","DISTRICT","NORTHERN","322","UG-322"
+"88","Alebtong","DISTRICT","NORTHERN","323","UG-323"
+"80","Amolatar","DISTRICT","NORTHERN","315","UG-315"
+"89","Amudat","DISTRICT","NORTHERN","324","UG-324"
+"81","Amuru","DISTRICT","NORTHERN","316","UG-316"
+"68","Apac","DISTRICT","NORTHERN","302","UG-302"
+"104","Arua","DISTRICT","NORTHERN","340","UG-303"
+"82","Dokolo","DISTRICT","NORTHERN","317","UG-317"
+"69","Gulu","DISTRICT","NORTHERN","304","UG-304"
+"83","Kaabong","DISTRICT","NORTHERN","318","UG-318"
+"100","Karenga","DISTRICT","NORTHERN","335","UG-335"
+"70","Kitgum","DISTRICT","NORTHERN","305","UG-305"
+"84","Koboko","DISTRICT","NORTHERN","319","UG-319"
+"90","Kole","DISTRICT","NORTHERN","325","UG-325"
+"71","Kotido","DISTRICT","NORTHERN","306","UG-306"
+"98","Kwania","DISTRICT","NORTHERN","333","UG-333"
+"91","Lamwo","DISTRICT","NORTHERN","326","UG-326"
+"72","Lira","DISTRICT","NORTHERN","307","UG-307"
+"146","Madi-Okollo","DISTRICT","NORTHERN","336","UG-336"
+"85","Maracha","DISTRICT","NORTHERN","320","UG-320"
+"73","Moroto","DISTRICT","NORTHERN","308","UG-308"
+"74","Moyo","DISTRICT","NORTHERN","309","UG-309"
+"99","Nabilatuk","DISTRICT","NORTHERN","334","UG-334"
+"76","Nakapiripirit","DISTRICT","NORTHERN","311","UG-311"
+"92","Napak","DISTRICT","NORTHERN","327","UG-327"
+"75","Nebbi","DISTRICT","NORTHERN","310","UG-310"
+"93","Nwoya","DISTRICT","NORTHERN","328","UG-328"
+"101","Obongi","DISTRICT","NORTHERN","337","UG-337"
+"96","Omoro","DISTRICT","NORTHERN","331","UG-331"
+"94","Otuke","DISTRICT","NORTHERN","329","UG-329"
+"86","Oyam","DISTRICT","NORTHERN","321","UG-321"
+"77","Pader","DISTRICT","NORTHERN","312","UG-312"
+"97","Pakwach","DISTRICT","NORTHERN","332","UG-332"
+"105","Terego","DISTRICT","NORTHERN","342",
+"78","Yumbe","DISTRICT","NORTHERN","313","UG-313"
+"95","Zombo","DISTRICT","NORTHERN","330","UG-330"
+"126","Buhweju","DISTRICT","WESTERN","420","UG-420"
+"122","Buliisa","DISTRICT","WESTERN","416","UG-416"
+"107","Bundibugyo","DISTRICT","WESTERN","401","UG-401"
+"137","Bunyangabu","DISTRICT","WESTERN","431","UG-430"
+"108","Bushenyi","DISTRICT","WESTERN","402","UG-402"
+"109","Hoima","DISTRICT","WESTERN","403","UG-403"
+"123","Ibanda","DISTRICT","WESTERN","417","UG-417"
+"124","Isingiro","DISTRICT","WESTERN","418","UG-418"
+"110","Kabale","DISTRICT","WESTERN","404","UG-404"
+"111","Kabarole","DISTRICT","WESTERN","405","UG-405"
+"133","Kagadi","DISTRICT","WESTERN","427","UG-427"
+"134","Kakumiro","DISTRICT","WESTERN","428","UG-428"
+"119","Kamwenge","DISTRICT","WESTERN","413","UG-413"
+"120","Kanungu","DISTRICT","WESTERN","414","UG-414"
+"112","Kasese","DISTRICT","WESTERN","406","UG-406"
+"139","Kazo","DISTRICT","WESTERN","433","UG-433"
+"113","Kibaale","DISTRICT","WESTERN","407","UG-407"
+"138","Kikuube","DISTRICT","WESTERN","432","UG-432"
+"125","Kiruhura","DISTRICT","WESTERN","419","UG-419"
+"127","Kiryandongo","DISTRICT","WESTERN","421","UG-421"
+"114","Kisoro","DISTRICT","WESTERN","408","UG-408"
+"140","Kitagwenda","DISTRICT","WESTERN","434","UG-434"
+"128","Kyegegwa","DISTRICT","WESTERN","422","UG-422"
+"121","Kyenjojo","DISTRICT","WESTERN","415","UG-415"
+"115","Masindi","DISTRICT","WESTERN","409","UG-409"
+"116","Mbarara","DISTRICT","WESTERN","410","UG-410"
+"129","Mitooma","DISTRICT","WESTERN","423","UG-423"
+"130","Ntoroko","DISTRICT","WESTERN","424","UG-424"
+"117","Ntungamo","DISTRICT","WESTERN","411","UG-411"
+"135","Rubanda","DISTRICT","WESTERN","429","UG-429"
+"131","Rubirizi","DISTRICT","WESTERN","425","UG-425"
+"136","Rukiga","DISTRICT","WESTERN","430","UG-431"
+"118","Rukungiri","DISTRICT","WESTERN","412","UG-412"
+"141","Rwampara","DISTRICT","WESTERN","435","UG-435"
+"132","Sheema","DISTRICT","WESTERN","426","UG-426"
+"175","Entebbe Municipal Council","MUNICIPALITY","CENTRAL","752",
+"179","Kira Municipal Council","MUNICIPALITY","CENTRAL","781",
+"192","Lugazi Municipal Council","MUNICIPALITY","CENTRAL","788",
+"178","Makindye-Ssabagabo-Municipal Council","MUNICIPALITY","CENTRAL","780",
+"190","Mityana Municipal Council","MUNICIPALITY","CENTRAL","783",
+"191","Mubende Municipal Council","MUNICIPALITY","CENTRAL","786",
+"193","Mukono Municipal Council","MUNICIPALITY","CENTRAL","772",
+"188","Nasana Municipal Council","MUNICIPALITY","CENTRAL","779",
+"187","Njeru Municipal Council","MUNICIPALITY","CENTRAL","792",
+"163","Bugiri Municipal Council","MUNICIPALITY","EASTERN","23776",
+"173","Busia Municipal Council","MUNICIPALITY","EASTERN","776",
+"176","Iganga Municipal Council","MUNICIPALITY","EASTERN","773",
+"186","Kamuli Municipal Council","MUNICIPALITY","EASTERN","789",
+"183","Kapchorwa Municipal Council","MUNICIPALITY","EASTERN","790",
+"174","Kumi Municipal Council","MUNICIPALITY","EASTERN","787",
+"165","Tororo Municipal Council","MUNICIPALITY","EASTERN","764",
+"167","Apac Municipal Council","MUNICIPALITY","NORTHERN","793",
+"166","Kitgum Municipal Council","MUNICIPALITY","NORTHERN","784",
+"168","Koboko Municipal Council","MUNICIPALITY","NORTHERN","785",
+"169","Kotido Municipal Council","MUNICIPALITY","NORTHERN","797",
+"149","Moroto Municipal Council","MUNICIPALITY","NORTHERN","762",
+"182","Nebbi Municipal Council","MUNICIPALITY","NORTHERN","794",
+"172","Bushenyi-Ishaka Municipal Council","MUNICIPALITY","WESTERN","777",
+"170","Ibanda Municipal Council","MUNICIPALITY","WESTERN","791",
+"180","Kabale Municipal Council","MUNICIPALITY","WESTERN","757",
+"184","Kasese Municipal Council","MUNICIPALITY","WESTERN","770",
+"164","Kisoro Municipal Council","MUNICIPALITY","WESTERN","782",
+"185","Masindi Municipal Council","MUNICIPALITY","WESTERN","774",
+"171","Ntungamo Municipal Council","MUNICIPALITY","WESTERN","775",
+"177","Rukungiri Municipal Council","MUNICIPALITY","WESTERN","778",
+"181","Sheema Municipal Council","MUNICIPALITY","WESTERN","796",
