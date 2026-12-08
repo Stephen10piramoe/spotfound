@@ -1,9 +1,10 @@
-import {
+﻿import {
   BadRequestException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import {
+  PropertyImageStatus,
   PropertyReviewDecision,
   PropertyStatus,
 } from '../generated/prisma/client';
@@ -130,6 +131,149 @@ export class AdministrationService {
     });
   }
 
+  async findPendingImages() {
+    return this.prisma.propertyImage.findMany({
+      where: {
+        status: PropertyImageStatus.PENDING,
+      },
+      include: {
+        property: {
+          select: {
+            id: true,
+            title: true,
+            status: true,
+            landlordId: true,
+          },
+        },
+        uploadedBy: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+      },
+      orderBy: {
+        createdAt: 'asc',
+      },
+    });
+  }
+
+  async approvePropertyImage(
+    administratorId: string,
+    imageId: string,
+  ) {
+    return this.prisma.$transaction(async (transaction) => {
+      const image = await transaction.propertyImage.findUnique({
+        where: {
+          id: imageId,
+        },
+      });
+
+      if (!image) {
+        throw new NotFoundException('Property image not found.');
+      }
+
+      if (image.status !== PropertyImageStatus.PENDING) {
+        throw new BadRequestException(
+          'Only pending images can be approved.',
+        );
+      }
+
+      const existingPrimaryImage =
+        await transaction.propertyImage.findFirst({
+          where: {
+            propertyId: image.propertyId,
+            status: PropertyImageStatus.APPROVED,
+            isPrimary: true,
+          },
+        });
+
+      const updatedImage = await transaction.propertyImage.update({
+        where: {
+          id: imageId,
+        },
+        data: {
+          status: PropertyImageStatus.APPROVED,
+          isPrimary: !existingPrimaryImage,
+        },
+        include: {
+          property: {
+            select: {
+              id: true,
+              title: true,
+              status: true,
+            },
+          },
+        },
+      });
+
+      await transaction.propertyImageReview.create({
+        data: {
+          propertyImageId: imageId,
+          reviewerId: administratorId,
+          decision: PropertyReviewDecision.APPROVED,
+        },
+      });
+
+      return updatedImage;
+    });
+  }
+
+  async rejectPropertyImage(
+    administratorId: string,
+    imageId: string,
+    comments: string,
+  ) {
+    return this.prisma.$transaction(async (transaction) => {
+      const image = await transaction.propertyImage.findUnique({
+        where: {
+          id: imageId,
+        },
+      });
+
+      if (!image) {
+        throw new NotFoundException('Property image not found.');
+      }
+
+      if (image.status !== PropertyImageStatus.PENDING) {
+        throw new BadRequestException(
+          'Only pending images can be rejected.',
+        );
+      }
+
+      const updatedImage = await transaction.propertyImage.update({
+        where: {
+          id: imageId,
+        },
+        data: {
+          status: PropertyImageStatus.REJECTED,
+        },
+        include: {
+          property: {
+            select: {
+              id: true,
+              title: true,
+              status: true,
+            },
+          },
+        },
+      });
+
+      await transaction.propertyImageReview.create({
+        data: {
+          propertyImageId: imageId,
+          reviewerId: administratorId,
+          decision: PropertyReviewDecision.REJECTED,
+          comments: comments.trim(),
+        },
+      });
+
+      return updatedImage;
+    });
+  }
+
   async findPropertyReviewHistory(propertyId: string) {
     const property = await this.prisma.property.findUnique({
       where: {
@@ -169,4 +313,96 @@ export class AdministrationService {
       reviews,
     };
   }
+
+  async getDashboardStats() {
+    const [
+      totalUsers,
+      landlords,
+      tenants,
+      totalProperties,
+      draftProperties,
+      pendingProperties,
+      publishedProperties,
+      rejectedProperties,
+      rentedProperties,
+      archivedProperties,
+      pendingImages,
+      propertyReviews,
+      imageReviews,
+    ] = await Promise.all([
+      this.prisma.user.count(),
+      this.prisma.user.count({
+        where: {
+          roles: {
+            some: {
+              role: {
+                name: 'LANDLORD',
+              },
+            },
+          },
+        },
+      }),
+      this.prisma.user.count({
+        where: {
+          roles: {
+            some: {
+              role: {
+                name: 'TENANT',
+              },
+            },
+          },
+        },
+      }),
+      this.prisma.property.count(),
+      this.prisma.property.count({
+        where: { status: PropertyStatus.DRAFT },
+      }),
+      this.prisma.property.count({
+        where: { status: PropertyStatus.PENDING_REVIEW },
+      }),
+      this.prisma.property.count({
+        where: { status: PropertyStatus.PUBLISHED },
+      }),
+      this.prisma.property.count({
+        where: { status: PropertyStatus.REJECTED },
+      }),
+      this.prisma.property.count({
+        where: { status: PropertyStatus.RENTED },
+      }),
+      this.prisma.property.count({
+        where: { status: PropertyStatus.ARCHIVED },
+      }),
+      this.prisma.propertyImage.count({
+        where: { status: PropertyImageStatus.PENDING },
+      }),
+      this.prisma.propertyReview.count(),
+      this.prisma.propertyImageReview.count(),
+    ]);
+
+    return {
+      users: {
+        total: totalUsers,
+        landlords,
+        tenants,
+      },
+      properties: {
+        total: totalProperties,
+        draft: draftProperties,
+        pendingReview: pendingProperties,
+        published: publishedProperties,
+        rejected: rejectedProperties,
+        rented: rentedProperties,
+        archived: archivedProperties,
+      },
+      images: {
+        pending: pendingImages,
+      },
+      moderation: {
+        propertyReviews,
+        imageReviews,
+        totalReviews: propertyReviews + imageReviews,
+      },
+    };
+  }
 }
+

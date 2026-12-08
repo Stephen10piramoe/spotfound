@@ -1,0 +1,162 @@
+﻿export type PropertyImageStatus =
+  | "PENDING"
+  | "APPROVED"
+  | "REJECTED";
+
+export interface ModerationProperty {
+  id: string;
+  title: string;
+  status: string;
+  landlordId: string;
+}
+
+export interface ImageUploader {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string | null;
+}
+
+export interface PendingPropertyImage {
+  id: string;
+  propertyId: string;
+  uploadedById: string | null;
+  imageUrl: string;
+  storageKey: string | null;
+  altText: string | null;
+  displayOrder: number;
+  isPrimary: boolean;
+  status: PropertyImageStatus;
+  createdAt: string;
+  property: ModerationProperty;
+  uploadedBy: ImageUploader | null;
+}
+
+export interface RejectPropertyImageRequest {
+  comments: string;
+}
+
+export type PropertyStatus =
+  | "DRAFT"
+  | "PENDING_REVIEW"
+  | "PUBLISHED"
+  | "REJECTED"
+  | "RENTED"
+  | "ARCHIVED";
+
+export type PropertyReviewDecision = "APPROVED" | "REJECTED";
+
+export interface PropertyLocation {
+  id: string;
+  name: string;
+  type: string;
+  parentId: string | null;
+}
+
+export interface PropertyAmenity {
+  propertyId: string;
+  amenityId: string;
+  amenity: {
+    id: string;
+    name: string;
+    description: string | null;
+  };
+}
+
+export interface PendingProperty {
+  id: string;
+  landlordId: string;
+  locationId: string;
+  title: string;
+  description: string;
+  propertyType: string;
+  status: PropertyStatus;
+  rentalAmount: number | string;
+  currency: string;
+  rentalPeriod: string;
+  bedrooms: number;
+  bathrooms: number;
+  toilets: number;
+  furnished: boolean;
+  areaSqm: number | string | null;
+  addressLine: string | null;
+  latitude: number | string | null;
+  longitude: number | string | null;
+  availableFrom: string | null;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  location: PropertyLocation;
+  images: PropertyReviewImage[];
+  amenities: PropertyAmenity[];
+}
+
+export interface RejectPropertyRequest {
+  comments: string;
+}
+
+export interface PropertyReview {
+  id: string;
+  propertyId: string;
+  reviewerId: string;
+  decision: PropertyReviewDecision;
+  comments: string | null;
+  reviewedAt: string;
+  reviewer: ImageUploader;
+}
+
+export interface PropertyReviewHistory {
+  property: {
+    id: string;
+    title: string;
+  };
+  reviews: PropertyReview[];
+}
+
+export interface PropertyModerationResult {
+  id: string;
+  title: string;
+  status: PropertyStatus;
+  location: PropertyLocation;
+}
+
+export interface PropertyReviewImage {
+  id: string;
+  propertyId: string;
+  uploadedById: string | null;
+  imageUrl: string;
+  storageKey: string | null;
+  altText: string | null;
+  displayOrder: number;
+  isPrimary: boolean;
+  status: PropertyImageStatus;
+  createdAt: string;
+}
+
+
+// ADMINISTRATION DASHBOARD
+
+export interface AdministrationDashboardStats {
+  users: {
+    total: number;
+    landlords: number;
+    tenants: number;
+  };
+  properties: {
+    total: number;
+    draft: number;
+    pendingReview: number;
+    published: number;
+    rejected: number;
+    rented: number;
+    archived: number;
+  };
+  images: {
+    pending: number;
+  };
+  moderation: {
+    propertyReviews: number;
+    imageReviews: number;
+    totalReviews: number;
+  };
+}

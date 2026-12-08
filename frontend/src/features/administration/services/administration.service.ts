@@ -1,0 +1,185 @@
+﻿import type {
+  AdministrationDashboardStats,
+  PendingProperty,
+  PendingPropertyImage,
+  PropertyModerationResult,
+  PropertyReviewHistory,
+  RejectPropertyImageRequest,
+  RejectPropertyRequest,
+} from "../types/administration.types";
+
+const API_BASE_URL = "/api/administration";
+
+export class AdministrationApiError extends Error {
+  constructor(
+    message: string,
+    public readonly statusCode: number,
+  ) {
+    super(message);
+    this.name = "AdministrationApiError";
+  }
+}
+
+async function handleResponse<T>(
+  response: Response,
+): Promise<T> {
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+
+    const message =
+      error?.message ??
+      `Administration request failed: ${response.status}`;
+
+    throw new AdministrationApiError(
+      Array.isArray(message) ? message.join(", ") : message,
+      response.status,
+    );
+  }
+
+  return response.json() as Promise<T>;
+}
+
+// PROPERTY MODERATION
+
+export async function getPendingProperties(): Promise<
+  PendingProperty[]
+> {
+  const response = await fetch(
+    `${API_BASE_URL}/properties/pending`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<PendingProperty[]>(response);
+}
+
+export async function approveProperty(
+  propertyId: string,
+): Promise<PropertyModerationResult> {
+  const response = await fetch(
+    `${API_BASE_URL}/properties/${encodeURIComponent(propertyId)}/approve`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+      },
+    },
+  );
+
+  return handleResponse<PropertyModerationResult>(response);
+}
+
+export async function rejectProperty(
+  propertyId: string,
+  request: RejectPropertyRequest,
+): Promise<PropertyModerationResult> {
+  const response = await fetch(
+    `${API_BASE_URL}/properties/${encodeURIComponent(propertyId)}/reject`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(request),
+    },
+  );
+
+  return handleResponse<PropertyModerationResult>(response);
+}
+
+export async function getPropertyReviewHistory(
+  propertyId: string,
+): Promise<PropertyReviewHistory> {
+  const response = await fetch(
+    `${API_BASE_URL}/properties/${encodeURIComponent(propertyId)}/reviews`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<PropertyReviewHistory>(response);
+}
+
+// IMAGE MODERATION
+
+export async function getPendingPropertyImages(): Promise<
+  PendingPropertyImage[]
+> {
+  const response = await fetch(
+    `${API_BASE_URL}/images/pending`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<PendingPropertyImage[]>(response);
+}
+
+export async function approvePropertyImage(
+  imageId: string,
+): Promise<PendingPropertyImage> {
+  const response = await fetch(
+    `${API_BASE_URL}/images/${encodeURIComponent(imageId)}/approve`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+      },
+    },
+  );
+
+  return handleResponse<PendingPropertyImage>(response);
+}
+
+export async function rejectPropertyImage(
+  imageId: string,
+  request: RejectPropertyImageRequest,
+): Promise<PendingPropertyImage> {
+  const response = await fetch(
+    `${API_BASE_URL}/images/${encodeURIComponent(imageId)}/reject`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(request),
+    },
+  );
+
+  return handleResponse<PendingPropertyImage>(response);
+}
+
+
+// ADMINISTRATION DASHBOARD
+
+export async function getAdministrationDashboardStats(): Promise<
+  AdministrationDashboardStats
+> {
+  const response = await fetch(
+    `${API_BASE_URL}/dashboard`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<AdministrationDashboardStats>(response);
+}

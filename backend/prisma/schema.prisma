@@ -55,6 +55,12 @@ enum PropertyReviewDecision {
   REJECTED
 }
 
+enum PropertyImageStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 model User {
   id              String        @id @default(cuid()) @db.VarChar(30)
   firstName       String        @db.VarChar(100)
@@ -68,9 +74,11 @@ model User {
   createdAt       DateTime      @default(now()) @db.DateTime(3)
   updatedAt       DateTime      @updatedAt @db.DateTime(3)
 
-  roles           UserRole[]
-  properties      Property[]        @relation("LandlordProperties")
-  propertyReviews PropertyReview[]  @relation("PropertyReviewers")
+  roles                  UserRole[]
+  properties             Property[]             @relation("LandlordProperties")
+  propertyReviews        PropertyReview[]       @relation("PropertyReviewers")
+  uploadedPropertyImages PropertyImage[]       @relation("PropertyImageUploader")
+  imageReviews           PropertyImageReview[] @relation("PropertyImageReviewers")
 
   @@index([status])
   @@index([createdAt])
@@ -161,19 +169,25 @@ model Property {
 }
 
 model PropertyImage {
-  id           String   @id @default(cuid()) @db.VarChar(30)
-  propertyId   String   @db.VarChar(30)
-  imageUrl     String   @db.VarChar(2048)
-  storageKey   String?  @db.VarChar(512)
-  altText      String?  @db.VarChar(255)
-  displayOrder Int      @default(0)
-  isPrimary    Boolean  @default(false)
-  createdAt    DateTime @default(now()) @db.DateTime(3)
+  id           String             @id @default(cuid()) @db.VarChar(30)
+  propertyId   String             @db.VarChar(30)
+  uploadedById String?            @db.VarChar(30)
+  imageUrl     String             @db.VarChar(2048)
+  storageKey   String?            @db.VarChar(512)
+  altText      String?            @db.VarChar(255)
+  displayOrder Int                @default(0)
+  isPrimary    Boolean            @default(false)
+  status       PropertyImageStatus @default(APPROVED)
+  createdAt    DateTime           @default(now()) @db.DateTime(3)
 
-  property     Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  property     Property           @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  uploadedBy   User?              @relation("PropertyImageUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+  reviews      PropertyImageReview[]
 
   @@index([propertyId])
   @@index([propertyId, displayOrder])
+  @@index([status])
+  @@index([uploadedById])
 }
 
 model Amenity {
@@ -209,6 +223,22 @@ model PropertyReview {
   reviewer    User                   @relation("PropertyReviewers", fields: [reviewerId], references: [id], onDelete: Restrict)
 
   @@index([propertyId])
+  @@index([reviewerId])
+  @@index([reviewedAt])
+}
+
+model PropertyImageReview {
+  id              String                 @id @default(cuid()) @db.VarChar(30)
+  propertyImageId String                 @db.VarChar(30)
+  reviewerId      String                 @db.VarChar(30)
+  decision        PropertyReviewDecision
+  comments        String?                @db.Text
+  reviewedAt      DateTime               @default(now()) @db.DateTime(3)
+
+  propertyImage   PropertyImage          @relation(fields: [propertyImageId], references: [id], onDelete: Cascade)
+  reviewer        User                   @relation("PropertyImageReviewers", fields: [reviewerId], references: [id], onDelete: Restrict)
+
+  @@index([propertyImageId])
   @@index([reviewerId])
   @@index([reviewedAt])
 }

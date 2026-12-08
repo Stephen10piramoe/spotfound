@@ -10,6 +10,10 @@ import { UpdatePropertyDto } from './dto/update-property.dto';
 import { SearchPropertiesDto } from './dto/search-properties.dto';
 import { CreatePropertyImageDto } from './dto/create-property-image.dto';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
+import {
+  PropertyImageStatus,
+  PropertyStatus,
+} from '../generated/prisma/client';
 
 @Injectable()
 export class PropertiesService {
@@ -88,6 +92,9 @@ export class PropertiesService {
           },
         },
         images: {
+          where: {
+            status: PropertyImageStatus.APPROVED,
+          },
           select: {
             id: true,
             imageUrl: true,
@@ -198,6 +205,9 @@ export class PropertiesService {
             },
           },
           images: {
+            where: {
+              status: PropertyImageStatus.APPROVED,
+            },
             select: {
               id: true,
               imageUrl: true,
@@ -271,6 +281,9 @@ export class PropertiesService {
           },
         },
         images: {
+          where: {
+            status: PropertyImageStatus.APPROVED,
+          },
           select: {
             id: true,
             imageUrl: true,
@@ -419,7 +432,7 @@ export class PropertiesService {
     });
   }
 
-  private async getEditableProperty(
+  private async getPropertyForImageUpload(
     landlordId: string,
     propertyId: string,
   ) {
@@ -444,9 +457,13 @@ export class PropertiesService {
       );
     }
 
-    if (!['DRAFT', 'REJECTED'].includes(property.status)) {
+    if (
+      property.status !== PropertyStatus.DRAFT &&
+      property.status !== PropertyStatus.REJECTED &&
+      property.status !== PropertyStatus.PUBLISHED
+    ) {
       throw new BadRequestException(
-        'Images can only be managed for draft or rejected properties.',
+        'Images can only be uploaded to draft, rejected, or published properties.',
       );
     }
 
@@ -457,7 +474,7 @@ export class PropertiesService {
     landlordId: string,
     propertyId: string,
   ) {
-    await this.getEditableProperty(landlordId, propertyId);
+    await this.getPropertyForImageUpload(landlordId, propertyId);
 
     return this.cloudinaryService.createPropertyImageUploadSignature(
       propertyId,
@@ -469,7 +486,10 @@ export class PropertiesService {
     propertyId: string,
     dto: CreatePropertyImageDto,
   ) {
-    await this.getEditableProperty(landlordId, propertyId);
+    const property = await this.getPropertyForImageUpload(
+      landlordId,
+      propertyId,
+    );
 
     const imageCount = await this.prisma.propertyImage.count({
       where: {
@@ -492,11 +512,16 @@ export class PropertiesService {
     return this.prisma.propertyImage.create({
       data: {
         propertyId,
+        uploadedById: landlordId,
         imageUrl: verifiedImage.imageUrl,
         storageKey: verifiedImage.publicId,
         altText: dto.altText?.trim(),
         displayOrder: imageCount,
-        isPrimary: imageCount === 0,
+        isPrimary: false,
+        status:
+          property.status === PropertyStatus.PUBLISHED
+            ? PropertyImageStatus.PENDING
+            : PropertyImageStatus.APPROVED,
       },
     });
   }

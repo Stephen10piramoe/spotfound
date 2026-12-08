@@ -62,3 +62,8 @@ export type PropertyAmenity = Prisma.PropertyAmenityModel
  * 
  */
 export type PropertyReview = Prisma.PropertyReviewModel
+/**
+ * Model PropertyImageReview
+ * 
+ */
+export type PropertyImageReview = Prisma.PropertyImageReviewModel

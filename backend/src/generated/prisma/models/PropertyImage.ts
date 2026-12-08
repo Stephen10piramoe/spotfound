@@ -37,33 +37,39 @@ export type PropertyImageSumAggregateOutputType = {
 export type PropertyImageMinAggregateOutputType = {
   id: string | null
   propertyId: string | null
+  uploadedById: string | null
   imageUrl: string | null
   storageKey: string | null
   altText: string | null
   displayOrder: number | null
   isPrimary: boolean | null
+  status: $Enums.PropertyImageStatus | null
   createdAt: Date | null
 }
 
 export type PropertyImageMaxAggregateOutputType = {
   id: string | null
   propertyId: string | null
+  uploadedById: string | null
   imageUrl: string | null
   storageKey: string | null
   altText: string | null
   displayOrder: number | null
   isPrimary: boolean | null
+  status: $Enums.PropertyImageStatus | null
   createdAt: Date | null
 }
 
 export type PropertyImageCountAggregateOutputType = {
   id: number
   propertyId: number
+  uploadedById: number
   imageUrl: number
   storageKey: number
   altText: number
   displayOrder: number
   isPrimary: number
+  status: number
   createdAt: number
   _all: number
 }
@@ -80,33 +86,39 @@ export type PropertyImageSumAggregateInputType = {
 export type PropertyImageMinAggregateInputType = {
   id?: true
   propertyId?: true
+  uploadedById?: true
   imageUrl?: true
   storageKey?: true
   altText?: true
   displayOrder?: true
   isPrimary?: true
+  status?: true
   createdAt?: true
 }
 
 export type PropertyImageMaxAggregateInputType = {
   id?: true
   propertyId?: true
+  uploadedById?: true
   imageUrl?: true
   storageKey?: true
   altText?: true
   displayOrder?: true
   isPrimary?: true
+  status?: true
   createdAt?: true
 }
 
 export type PropertyImageCountAggregateInputType = {
   id?: true
   propertyId?: true
+  uploadedById?: true
   imageUrl?: true
   storageKey?: true
   altText?: true
   displayOrder?: true
   isPrimary?: true
+  status?: true
   createdAt?: true
   _all?: true
 }
@@ -200,11 +212,13 @@ export type PropertyImageGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 export type PropertyImageGroupByOutputType = {
   id: string
   propertyId: string
+  uploadedById: string | null
   imageUrl: string
   storageKey: string | null
   altText: string | null
   displayOrder: number
   isPrimary: boolean
+  status: $Enums.PropertyImageStatus
   createdAt: Date
   _count: PropertyImageCountAggregateOutputType | null
   _avg: PropertyImageAvgAggregateOutputType | null
@@ -234,25 +248,33 @@ export type PropertyImageWhereInput = {
   NOT?: Prisma.PropertyImageWhereInput | Prisma.PropertyImageWhereInput[]
   id?: Prisma.StringFilter<"PropertyImage"> | string
   propertyId?: Prisma.StringFilter<"PropertyImage"> | string
+  uploadedById?: Prisma.StringNullableFilter<"PropertyImage"> | string | null
   imageUrl?: Prisma.StringFilter<"PropertyImage"> | string
   storageKey?: Prisma.StringNullableFilter<"PropertyImage"> | string | null
   altText?: Prisma.StringNullableFilter<"PropertyImage"> | string | null
   displayOrder?: Prisma.IntFilter<"PropertyImage"> | number
   isPrimary?: Prisma.BoolFilter<"PropertyImage"> | boolean
+  status?: Prisma.EnumPropertyImageStatusFilter<"PropertyImage"> | $Enums.PropertyImageStatus
   createdAt?: Prisma.DateTimeFilter<"PropertyImage"> | Date | string
   property?: Prisma.XOR<Prisma.PropertyScalarRelationFilter, Prisma.PropertyWhereInput>
+  uploadedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  reviews?: Prisma.PropertyImageReviewListRelationFilter
 }
 
 export type PropertyImageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   propertyId?: Prisma.SortOrder
+  uploadedById?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   storageKey?: Prisma.SortOrderInput | Prisma.SortOrder
   altText?: Prisma.SortOrderInput | Prisma.SortOrder
   displayOrder?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   property?: Prisma.PropertyOrderByWithRelationInput
+  uploadedBy?: Prisma.UserOrderByWithRelationInput
+  reviews?: Prisma.PropertyImageReviewOrderByRelationAggregateInput
   _relevance?: Prisma.PropertyImageOrderByRelevanceInput
 }
 
@@ -262,23 +284,29 @@ export type PropertyImageWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.PropertyImageWhereInput[]
   NOT?: Prisma.PropertyImageWhereInput | Prisma.PropertyImageWhereInput[]
   propertyId?: Prisma.StringFilter<"PropertyImage"> | string
+  uploadedById?: Prisma.StringNullableFilter<"PropertyImage"> | string | null
   imageUrl?: Prisma.StringFilter<"PropertyImage"> | string
   storageKey?: Prisma.StringNullableFilter<"PropertyImage"> | string | null
   altText?: Prisma.StringNullableFilter<"PropertyImage"> | string | null
   displayOrder?: Prisma.IntFilter<"PropertyImage"> | number
   isPrimary?: Prisma.BoolFilter<"PropertyImage"> | boolean
+  status?: Prisma.EnumPropertyImageStatusFilter<"PropertyImage"> | $Enums.PropertyImageStatus
   createdAt?: Prisma.DateTimeFilter<"PropertyImage"> | Date | string
   property?: Prisma.XOR<Prisma.PropertyScalarRelationFilter, Prisma.PropertyWhereInput>
+  uploadedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  reviews?: Prisma.PropertyImageReviewListRelationFilter
 }, "id">
 
 export type PropertyImageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   propertyId?: Prisma.SortOrder
+  uploadedById?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   storageKey?: Prisma.SortOrderInput | Prisma.SortOrder
   altText?: Prisma.SortOrderInput | Prisma.SortOrder
   displayOrder?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.PropertyImageCountOrderByAggregateInput
   _avg?: Prisma.PropertyImageAvgOrderByAggregateInput
@@ -293,11 +321,13 @@ export type PropertyImageScalarWhereWithAggregatesInput = {
   NOT?: Prisma.PropertyImageScalarWhereWithAggregatesInput | Prisma.PropertyImageScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"PropertyImage"> | string
   propertyId?: Prisma.StringWithAggregatesFilter<"PropertyImage"> | string
+  uploadedById?: Prisma.StringNullableWithAggregatesFilter<"PropertyImage"> | string | null
   imageUrl?: Prisma.StringWithAggregatesFilter<"PropertyImage"> | string
   storageKey?: Prisma.StringNullableWithAggregatesFilter<"PropertyImage"> | string | null
   altText?: Prisma.StringNullableWithAggregatesFilter<"PropertyImage"> | string | null
   displayOrder?: Prisma.IntWithAggregatesFilter<"PropertyImage"> | number
   isPrimary?: Prisma.BoolWithAggregatesFilter<"PropertyImage"> | boolean
+  status?: Prisma.EnumPropertyImageStatusWithAggregatesFilter<"PropertyImage"> | $Enums.PropertyImageStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PropertyImage"> | Date | string
 }
 
@@ -308,19 +338,25 @@ export type PropertyImageCreateInput = {
   altText?: string | null
   displayOrder?: number
   isPrimary?: boolean
+  status?: $Enums.PropertyImageStatus
   createdAt?: Date | string
   property: Prisma.PropertyCreateNestedOneWithoutImagesInput
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedPropertyImagesInput
+  reviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutPropertyImageInput
 }
 
 export type PropertyImageUncheckedCreateInput = {
   id?: string
   propertyId: string
+  uploadedById?: string | null
   imageUrl: string
   storageKey?: string | null
   altText?: string | null
   displayOrder?: number
   isPrimary?: boolean
+  status?: $Enums.PropertyImageStatus
   createdAt?: Date | string
+  reviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutPropertyImageInput
 }
 
 export type PropertyImageUpdateInput = {
@@ -330,29 +366,37 @@ export type PropertyImageUpdateInput = {
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   property?: Prisma.PropertyUpdateOneRequiredWithoutImagesNestedInput
+  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedPropertyImagesNestedInput
+  reviews?: Prisma.PropertyImageReviewUpdateManyWithoutPropertyImageNestedInput
 }
 
 export type PropertyImageUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   propertyId?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutPropertyImageNestedInput
 }
 
 export type PropertyImageCreateManyInput = {
   id?: string
   propertyId: string
+  uploadedById?: string | null
   imageUrl: string
   storageKey?: string | null
   altText?: string | null
   displayOrder?: number
   isPrimary?: boolean
+  status?: $Enums.PropertyImageStatus
   createdAt?: Date | string
 }
 
@@ -363,17 +407,20 @@ export type PropertyImageUpdateManyMutationInput = {
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PropertyImageUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   propertyId?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -396,11 +443,13 @@ export type PropertyImageOrderByRelevanceInput = {
 export type PropertyImageCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   propertyId?: Prisma.SortOrder
+  uploadedById?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   altText?: Prisma.SortOrder
   displayOrder?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -411,27 +460,78 @@ export type PropertyImageAvgOrderByAggregateInput = {
 export type PropertyImageMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   propertyId?: Prisma.SortOrder
+  uploadedById?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   altText?: Prisma.SortOrder
   displayOrder?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type PropertyImageMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   propertyId?: Prisma.SortOrder
+  uploadedById?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   altText?: Prisma.SortOrder
   displayOrder?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type PropertyImageSumOrderByAggregateInput = {
   displayOrder?: Prisma.SortOrder
+}
+
+export type PropertyImageScalarRelationFilter = {
+  is?: Prisma.PropertyImageWhereInput
+  isNot?: Prisma.PropertyImageWhereInput
+}
+
+export type PropertyImageCreateNestedManyWithoutUploadedByInput = {
+  create?: Prisma.XOR<Prisma.PropertyImageCreateWithoutUploadedByInput, Prisma.PropertyImageUncheckedCreateWithoutUploadedByInput> | Prisma.PropertyImageCreateWithoutUploadedByInput[] | Prisma.PropertyImageUncheckedCreateWithoutUploadedByInput[]
+  connectOrCreate?: Prisma.PropertyImageCreateOrConnectWithoutUploadedByInput | Prisma.PropertyImageCreateOrConnectWithoutUploadedByInput[]
+  createMany?: Prisma.PropertyImageCreateManyUploadedByInputEnvelope
+  connect?: Prisma.PropertyImageWhereUniqueInput | Prisma.PropertyImageWhereUniqueInput[]
+}
+
+export type PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput = {
+  create?: Prisma.XOR<Prisma.PropertyImageCreateWithoutUploadedByInput, Prisma.PropertyImageUncheckedCreateWithoutUploadedByInput> | Prisma.PropertyImageCreateWithoutUploadedByInput[] | Prisma.PropertyImageUncheckedCreateWithoutUploadedByInput[]
+  connectOrCreate?: Prisma.PropertyImageCreateOrConnectWithoutUploadedByInput | Prisma.PropertyImageCreateOrConnectWithoutUploadedByInput[]
+  createMany?: Prisma.PropertyImageCreateManyUploadedByInputEnvelope
+  connect?: Prisma.PropertyImageWhereUniqueInput | Prisma.PropertyImageWhereUniqueInput[]
+}
+
+export type PropertyImageUpdateManyWithoutUploadedByNestedInput = {
+  create?: Prisma.XOR<Prisma.PropertyImageCreateWithoutUploadedByInput, Prisma.PropertyImageUncheckedCreateWithoutUploadedByInput> | Prisma.PropertyImageCreateWithoutUploadedByInput[] | Prisma.PropertyImageUncheckedCreateWithoutUploadedByInput[]
+  connectOrCreate?: Prisma.PropertyImageCreateOrConnectWithoutUploadedByInput | Prisma.PropertyImageCreateOrConnectWithoutUploadedByInput[]
+  upsert?: Prisma.PropertyImageUpsertWithWhereUniqueWithoutUploadedByInput | Prisma.PropertyImageUpsertWithWhereUniqueWithoutUploadedByInput[]
+  createMany?: Prisma.PropertyImageCreateManyUploadedByInputEnvelope
+  set?: Prisma.PropertyImageWhereUniqueInput | Prisma.PropertyImageWhereUniqueInput[]
+  disconnect?: Prisma.PropertyImageWhereUniqueInput | Prisma.PropertyImageWhereUniqueInput[]
+  delete?: Prisma.PropertyImageWhereUniqueInput | Prisma.PropertyImageWhereUniqueInput[]
+  connect?: Prisma.PropertyImageWhereUniqueInput | Prisma.PropertyImageWhereUniqueInput[]
+  update?: Prisma.PropertyImageUpdateWithWhereUniqueWithoutUploadedByInput | Prisma.PropertyImageUpdateWithWhereUniqueWithoutUploadedByInput[]
+  updateMany?: Prisma.PropertyImageUpdateManyWithWhereWithoutUploadedByInput | Prisma.PropertyImageUpdateManyWithWhereWithoutUploadedByInput[]
+  deleteMany?: Prisma.PropertyImageScalarWhereInput | Prisma.PropertyImageScalarWhereInput[]
+}
+
+export type PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput = {
+  create?: Prisma.XOR<Prisma.PropertyImageCreateWithoutUploadedByInput, Prisma.PropertyImageUncheckedCreateWithoutUploadedByInput> | Prisma.PropertyImageCreateWithoutUploadedByInput[] | Prisma.PropertyImageUncheckedCreateWithoutUploadedByInput[]
+  connectOrCreate?: Prisma.PropertyImageCreateOrConnectWithoutUploadedByInput | Prisma.PropertyImageCreateOrConnectWithoutUploadedByInput[]
+  upsert?: Prisma.PropertyImageUpsertWithWhereUniqueWithoutUploadedByInput | Prisma.PropertyImageUpsertWithWhereUniqueWithoutUploadedByInput[]
+  createMany?: Prisma.PropertyImageCreateManyUploadedByInputEnvelope
+  set?: Prisma.PropertyImageWhereUniqueInput | Prisma.PropertyImageWhereUniqueInput[]
+  disconnect?: Prisma.PropertyImageWhereUniqueInput | Prisma.PropertyImageWhereUniqueInput[]
+  delete?: Prisma.PropertyImageWhereUniqueInput | Prisma.PropertyImageWhereUniqueInput[]
+  connect?: Prisma.PropertyImageWhereUniqueInput | Prisma.PropertyImageWhereUniqueInput[]
+  update?: Prisma.PropertyImageUpdateWithWhereUniqueWithoutUploadedByInput | Prisma.PropertyImageUpdateWithWhereUniqueWithoutUploadedByInput[]
+  updateMany?: Prisma.PropertyImageUpdateManyWithWhereWithoutUploadedByInput | Prisma.PropertyImageUpdateManyWithWhereWithoutUploadedByInput[]
+  deleteMany?: Prisma.PropertyImageScalarWhereInput | Prisma.PropertyImageScalarWhereInput[]
 }
 
 export type PropertyImageCreateNestedManyWithoutPropertyInput = {
@@ -476,6 +576,92 @@ export type PropertyImageUncheckedUpdateManyWithoutPropertyNestedInput = {
   deleteMany?: Prisma.PropertyImageScalarWhereInput | Prisma.PropertyImageScalarWhereInput[]
 }
 
+export type EnumPropertyImageStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PropertyImageStatus
+}
+
+export type PropertyImageCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.PropertyImageCreateWithoutReviewsInput, Prisma.PropertyImageUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.PropertyImageCreateOrConnectWithoutReviewsInput
+  connect?: Prisma.PropertyImageWhereUniqueInput
+}
+
+export type PropertyImageUpdateOneRequiredWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.PropertyImageCreateWithoutReviewsInput, Prisma.PropertyImageUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.PropertyImageCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.PropertyImageUpsertWithoutReviewsInput
+  connect?: Prisma.PropertyImageWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PropertyImageUpdateToOneWithWhereWithoutReviewsInput, Prisma.PropertyImageUpdateWithoutReviewsInput>, Prisma.PropertyImageUncheckedUpdateWithoutReviewsInput>
+}
+
+export type PropertyImageCreateWithoutUploadedByInput = {
+  id?: string
+  imageUrl: string
+  storageKey?: string | null
+  altText?: string | null
+  displayOrder?: number
+  isPrimary?: boolean
+  status?: $Enums.PropertyImageStatus
+  createdAt?: Date | string
+  property: Prisma.PropertyCreateNestedOneWithoutImagesInput
+  reviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutPropertyImageInput
+}
+
+export type PropertyImageUncheckedCreateWithoutUploadedByInput = {
+  id?: string
+  propertyId: string
+  imageUrl: string
+  storageKey?: string | null
+  altText?: string | null
+  displayOrder?: number
+  isPrimary?: boolean
+  status?: $Enums.PropertyImageStatus
+  createdAt?: Date | string
+  reviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutPropertyImageInput
+}
+
+export type PropertyImageCreateOrConnectWithoutUploadedByInput = {
+  where: Prisma.PropertyImageWhereUniqueInput
+  create: Prisma.XOR<Prisma.PropertyImageCreateWithoutUploadedByInput, Prisma.PropertyImageUncheckedCreateWithoutUploadedByInput>
+}
+
+export type PropertyImageCreateManyUploadedByInputEnvelope = {
+  data: Prisma.PropertyImageCreateManyUploadedByInput | Prisma.PropertyImageCreateManyUploadedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type PropertyImageUpsertWithWhereUniqueWithoutUploadedByInput = {
+  where: Prisma.PropertyImageWhereUniqueInput
+  update: Prisma.XOR<Prisma.PropertyImageUpdateWithoutUploadedByInput, Prisma.PropertyImageUncheckedUpdateWithoutUploadedByInput>
+  create: Prisma.XOR<Prisma.PropertyImageCreateWithoutUploadedByInput, Prisma.PropertyImageUncheckedCreateWithoutUploadedByInput>
+}
+
+export type PropertyImageUpdateWithWhereUniqueWithoutUploadedByInput = {
+  where: Prisma.PropertyImageWhereUniqueInput
+  data: Prisma.XOR<Prisma.PropertyImageUpdateWithoutUploadedByInput, Prisma.PropertyImageUncheckedUpdateWithoutUploadedByInput>
+}
+
+export type PropertyImageUpdateManyWithWhereWithoutUploadedByInput = {
+  where: Prisma.PropertyImageScalarWhereInput
+  data: Prisma.XOR<Prisma.PropertyImageUpdateManyMutationInput, Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByInput>
+}
+
+export type PropertyImageScalarWhereInput = {
+  AND?: Prisma.PropertyImageScalarWhereInput | Prisma.PropertyImageScalarWhereInput[]
+  OR?: Prisma.PropertyImageScalarWhereInput[]
+  NOT?: Prisma.PropertyImageScalarWhereInput | Prisma.PropertyImageScalarWhereInput[]
+  id?: Prisma.StringFilter<"PropertyImage"> | string
+  propertyId?: Prisma.StringFilter<"PropertyImage"> | string
+  uploadedById?: Prisma.StringNullableFilter<"PropertyImage"> | string | null
+  imageUrl?: Prisma.StringFilter<"PropertyImage"> | string
+  storageKey?: Prisma.StringNullableFilter<"PropertyImage"> | string | null
+  altText?: Prisma.StringNullableFilter<"PropertyImage"> | string | null
+  displayOrder?: Prisma.IntFilter<"PropertyImage"> | number
+  isPrimary?: Prisma.BoolFilter<"PropertyImage"> | boolean
+  status?: Prisma.EnumPropertyImageStatusFilter<"PropertyImage"> | $Enums.PropertyImageStatus
+  createdAt?: Prisma.DateTimeFilter<"PropertyImage"> | Date | string
+}
+
 export type PropertyImageCreateWithoutPropertyInput = {
   id?: string
   imageUrl: string
@@ -483,17 +669,23 @@ export type PropertyImageCreateWithoutPropertyInput = {
   altText?: string | null
   displayOrder?: number
   isPrimary?: boolean
+  status?: $Enums.PropertyImageStatus
   createdAt?: Date | string
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedPropertyImagesInput
+  reviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutPropertyImageInput
 }
 
 export type PropertyImageUncheckedCreateWithoutPropertyInput = {
   id?: string
+  uploadedById?: string | null
   imageUrl: string
   storageKey?: string | null
   altText?: string | null
   displayOrder?: number
   isPrimary?: boolean
+  status?: $Enums.PropertyImageStatus
   createdAt?: Date | string
+  reviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutPropertyImageInput
 }
 
 export type PropertyImageCreateOrConnectWithoutPropertyInput = {
@@ -522,27 +714,133 @@ export type PropertyImageUpdateManyWithWhereWithoutPropertyInput = {
   data: Prisma.XOR<Prisma.PropertyImageUpdateManyMutationInput, Prisma.PropertyImageUncheckedUpdateManyWithoutPropertyInput>
 }
 
-export type PropertyImageScalarWhereInput = {
-  AND?: Prisma.PropertyImageScalarWhereInput | Prisma.PropertyImageScalarWhereInput[]
-  OR?: Prisma.PropertyImageScalarWhereInput[]
-  NOT?: Prisma.PropertyImageScalarWhereInput | Prisma.PropertyImageScalarWhereInput[]
-  id?: Prisma.StringFilter<"PropertyImage"> | string
-  propertyId?: Prisma.StringFilter<"PropertyImage"> | string
-  imageUrl?: Prisma.StringFilter<"PropertyImage"> | string
-  storageKey?: Prisma.StringNullableFilter<"PropertyImage"> | string | null
-  altText?: Prisma.StringNullableFilter<"PropertyImage"> | string | null
-  displayOrder?: Prisma.IntFilter<"PropertyImage"> | number
-  isPrimary?: Prisma.BoolFilter<"PropertyImage"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"PropertyImage"> | Date | string
-}
-
-export type PropertyImageCreateManyPropertyInput = {
+export type PropertyImageCreateWithoutReviewsInput = {
   id?: string
   imageUrl: string
   storageKey?: string | null
   altText?: string | null
   displayOrder?: number
   isPrimary?: boolean
+  status?: $Enums.PropertyImageStatus
+  createdAt?: Date | string
+  property: Prisma.PropertyCreateNestedOneWithoutImagesInput
+  uploadedBy?: Prisma.UserCreateNestedOneWithoutUploadedPropertyImagesInput
+}
+
+export type PropertyImageUncheckedCreateWithoutReviewsInput = {
+  id?: string
+  propertyId: string
+  uploadedById?: string | null
+  imageUrl: string
+  storageKey?: string | null
+  altText?: string | null
+  displayOrder?: number
+  isPrimary?: boolean
+  status?: $Enums.PropertyImageStatus
+  createdAt?: Date | string
+}
+
+export type PropertyImageCreateOrConnectWithoutReviewsInput = {
+  where: Prisma.PropertyImageWhereUniqueInput
+  create: Prisma.XOR<Prisma.PropertyImageCreateWithoutReviewsInput, Prisma.PropertyImageUncheckedCreateWithoutReviewsInput>
+}
+
+export type PropertyImageUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.PropertyImageUpdateWithoutReviewsInput, Prisma.PropertyImageUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.PropertyImageCreateWithoutReviewsInput, Prisma.PropertyImageUncheckedCreateWithoutReviewsInput>
+  where?: Prisma.PropertyImageWhereInput
+}
+
+export type PropertyImageUpdateToOneWithWhereWithoutReviewsInput = {
+  where?: Prisma.PropertyImageWhereInput
+  data: Prisma.XOR<Prisma.PropertyImageUpdateWithoutReviewsInput, Prisma.PropertyImageUncheckedUpdateWithoutReviewsInput>
+}
+
+export type PropertyImageUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  property?: Prisma.PropertyUpdateOneRequiredWithoutImagesNestedInput
+  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedPropertyImagesNestedInput
+}
+
+export type PropertyImageUncheckedUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyId?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PropertyImageCreateManyUploadedByInput = {
+  id?: string
+  propertyId: string
+  imageUrl: string
+  storageKey?: string | null
+  altText?: string | null
+  displayOrder?: number
+  isPrimary?: boolean
+  status?: $Enums.PropertyImageStatus
+  createdAt?: Date | string
+}
+
+export type PropertyImageUpdateWithoutUploadedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  property?: Prisma.PropertyUpdateOneRequiredWithoutImagesNestedInput
+  reviews?: Prisma.PropertyImageReviewUpdateManyWithoutPropertyImageNestedInput
+}
+
+export type PropertyImageUncheckedUpdateWithoutUploadedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyId?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutPropertyImageNestedInput
+}
+
+export type PropertyImageUncheckedUpdateManyWithoutUploadedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyId?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PropertyImageCreateManyPropertyInput = {
+  id?: string
+  uploadedById?: string | null
+  imageUrl: string
+  storageKey?: string | null
+  altText?: string | null
+  displayOrder?: number
+  isPrimary?: boolean
+  status?: $Enums.PropertyImageStatus
   createdAt?: Date | string
 }
 
@@ -553,41 +851,83 @@ export type PropertyImageUpdateWithoutPropertyInput = {
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploadedBy?: Prisma.UserUpdateOneWithoutUploadedPropertyImagesNestedInput
+  reviews?: Prisma.PropertyImageReviewUpdateManyWithoutPropertyImageNestedInput
 }
 
 export type PropertyImageUncheckedUpdateWithoutPropertyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutPropertyImageNestedInput
 }
 
 export type PropertyImageUncheckedUpdateManyWithoutPropertyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  uploadedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   altText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumPropertyImageStatusFieldUpdateOperationsInput | $Enums.PropertyImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type PropertyImageCountOutputType
+ */
+
+export type PropertyImageCountOutputType = {
+  reviews: number
+}
+
+export type PropertyImageCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  reviews?: boolean | PropertyImageCountOutputTypeCountReviewsArgs
+}
+
+/**
+ * PropertyImageCountOutputType without action
+ */
+export type PropertyImageCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PropertyImageCountOutputType
+   */
+  select?: Prisma.PropertyImageCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * PropertyImageCountOutputType without action
+ */
+export type PropertyImageCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PropertyImageReviewWhereInput
+}
 
 
 export type PropertyImageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   propertyId?: boolean
+  uploadedById?: boolean
   imageUrl?: boolean
   storageKey?: boolean
   altText?: boolean
   displayOrder?: boolean
   isPrimary?: boolean
+  status?: boolean
   createdAt?: boolean
   property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
+  uploadedBy?: boolean | Prisma.PropertyImage$uploadedByArgs<ExtArgs>
+  reviews?: boolean | Prisma.PropertyImage$reviewsArgs<ExtArgs>
+  _count?: boolean | Prisma.PropertyImageCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["propertyImage"]>
 
 
@@ -595,32 +935,41 @@ export type PropertyImageSelect<ExtArgs extends runtime.Types.Extensions.Interna
 export type PropertyImageSelectScalar = {
   id?: boolean
   propertyId?: boolean
+  uploadedById?: boolean
   imageUrl?: boolean
   storageKey?: boolean
   altText?: boolean
   displayOrder?: boolean
   isPrimary?: boolean
+  status?: boolean
   createdAt?: boolean
 }
 
-export type PropertyImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "propertyId" | "imageUrl" | "storageKey" | "altText" | "displayOrder" | "isPrimary" | "createdAt", ExtArgs["result"]["propertyImage"]>
+export type PropertyImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "propertyId" | "uploadedById" | "imageUrl" | "storageKey" | "altText" | "displayOrder" | "isPrimary" | "status" | "createdAt", ExtArgs["result"]["propertyImage"]>
 export type PropertyImageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
+  uploadedBy?: boolean | Prisma.PropertyImage$uploadedByArgs<ExtArgs>
+  reviews?: boolean | Prisma.PropertyImage$reviewsArgs<ExtArgs>
+  _count?: boolean | Prisma.PropertyImageCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $PropertyImagePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PropertyImage"
   objects: {
     property: Prisma.$PropertyPayload<ExtArgs>
+    uploadedBy: Prisma.$UserPayload<ExtArgs> | null
+    reviews: Prisma.$PropertyImageReviewPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     propertyId: string
+    uploadedById: string | null
     imageUrl: string
     storageKey: string | null
     altText: string | null
     displayOrder: number
     isPrimary: boolean
+    status: $Enums.PropertyImageStatus
     createdAt: Date
   }, ExtArgs["result"]["propertyImage"]>
   composites: {}
@@ -963,6 +1312,8 @@ readonly fields: PropertyImageFieldRefs;
 export interface Prisma__PropertyImageClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   property<T extends Prisma.PropertyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PropertyDefaultArgs<ExtArgs>>): Prisma.Prisma__PropertyClient<runtime.Types.Result.GetResult<Prisma.$PropertyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  uploadedBy<T extends Prisma.PropertyImage$uploadedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PropertyImage$uploadedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reviews<T extends Prisma.PropertyImage$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PropertyImage$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyImageReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -994,11 +1345,13 @@ export interface Prisma__PropertyImageClient<T, Null = never, ExtArgs extends ru
 export interface PropertyImageFieldRefs {
   readonly id: Prisma.FieldRef<"PropertyImage", 'String'>
   readonly propertyId: Prisma.FieldRef<"PropertyImage", 'String'>
+  readonly uploadedById: Prisma.FieldRef<"PropertyImage", 'String'>
   readonly imageUrl: Prisma.FieldRef<"PropertyImage", 'String'>
   readonly storageKey: Prisma.FieldRef<"PropertyImage", 'String'>
   readonly altText: Prisma.FieldRef<"PropertyImage", 'String'>
   readonly displayOrder: Prisma.FieldRef<"PropertyImage", 'Int'>
   readonly isPrimary: Prisma.FieldRef<"PropertyImage", 'Boolean'>
+  readonly status: Prisma.FieldRef<"PropertyImage", 'PropertyImageStatus'>
   readonly createdAt: Prisma.FieldRef<"PropertyImage", 'DateTime'>
 }
     
@@ -1340,6 +1693,49 @@ export type PropertyImageDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many PropertyImages to delete.
    */
   limit?: number
+}
+
+/**
+ * PropertyImage.uploadedBy
+ */
+export type PropertyImage$uploadedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * PropertyImage.reviews
+ */
+export type PropertyImage$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PropertyImageReview
+   */
+  select?: Prisma.PropertyImageReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PropertyImageReview
+   */
+  omit?: Prisma.PropertyImageReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PropertyImageReviewInclude<ExtArgs> | null
+  where?: Prisma.PropertyImageReviewWhereInput
+  orderBy?: Prisma.PropertyImageReviewOrderByWithRelationInput | Prisma.PropertyImageReviewOrderByWithRelationInput[]
+  cursor?: Prisma.PropertyImageReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PropertyImageReviewScalarFieldEnum | Prisma.PropertyImageReviewScalarFieldEnum[]
 }
 
 /**

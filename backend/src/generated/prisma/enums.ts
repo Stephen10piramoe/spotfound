@@ -72,3 +72,12 @@ export const PropertyReviewDecision = {
 } as const
 
 export type PropertyReviewDecision = (typeof PropertyReviewDecision)[keyof typeof PropertyReviewDecision]
+
+
+export const PropertyImageStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type PropertyImageStatus = (typeof PropertyImageStatus)[keyof typeof PropertyImageStatus]

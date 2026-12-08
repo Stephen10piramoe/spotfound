@@ -1,4 +1,4 @@
-import {
+﻿import {
   Controller,
   Get,
   Patch,
@@ -11,6 +11,7 @@ import {
 } from '@nestjs/common';
 import { AdministrationService } from './administration.service';
 import { RejectPropertyDto } from './dto/reject-property.dto';
+import { RejectPropertyImageDto } from './dto/reject-property-image.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -32,6 +33,11 @@ export class AdministrationController {
     private readonly administrationService: AdministrationService,
   ) {}
 
+  @Get('dashboard')
+  @HttpCode(HttpStatus.OK)
+  async getDashboardStats() {
+    return this.administrationService.getDashboardStats();
+  }
   @Get('properties/pending')
   @HttpCode(HttpStatus.OK)
   async findPendingProperties() {
@@ -60,6 +66,38 @@ export class AdministrationController {
     return this.administrationService.rejectProperty(
       request.user.sub,
       propertyId,
+      dto.comments,
+    );
+  }
+
+  @Get('images/pending')
+  @HttpCode(HttpStatus.OK)
+  async findPendingImages() {
+    return this.administrationService.findPendingImages();
+  }
+
+  @Patch('images/:id/approve')
+  @HttpCode(HttpStatus.OK)
+  async approvePropertyImage(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') imageId: string,
+  ) {
+    return this.administrationService.approvePropertyImage(
+      request.user.sub,
+      imageId,
+    );
+  }
+
+  @Patch('images/:id/reject')
+  @HttpCode(HttpStatus.OK)
+  async rejectPropertyImage(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') imageId: string,
+    @Body() dto: RejectPropertyImageDto,
+  ) {
+    return this.administrationService.rejectPropertyImage(
+      request.user.sub,
+      imageId,
       dto.comments,
     );
   }

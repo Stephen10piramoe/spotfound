@@ -314,6 +314,23 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type EnumPropertyImageStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PropertyImageStatus | Prisma.EnumPropertyImageStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PropertyImageStatus[]
+  notIn?: $Enums.PropertyImageStatus[]
+  not?: Prisma.NestedEnumPropertyImageStatusFilter<$PrismaModel> | $Enums.PropertyImageStatus
+}
+
+export type EnumPropertyImageStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PropertyImageStatus | Prisma.EnumPropertyImageStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PropertyImageStatus[]
+  notIn?: $Enums.PropertyImageStatus[]
+  not?: Prisma.NestedEnumPropertyImageStatusWithAggregatesFilter<$PrismaModel> | $Enums.PropertyImageStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPropertyImageStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPropertyImageStatusFilter<$PrismaModel>
+}
+
 export type EnumPropertyReviewDecisionFilter<$PrismaModel = never> = {
   equals?: $Enums.PropertyReviewDecision | Prisma.EnumPropertyReviewDecisionFieldRefInput<$PrismaModel>
   in?: $Enums.PropertyReviewDecision[]
@@ -646,6 +663,23 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumPropertyImageStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PropertyImageStatus | Prisma.EnumPropertyImageStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PropertyImageStatus[]
+  notIn?: $Enums.PropertyImageStatus[]
+  not?: Prisma.NestedEnumPropertyImageStatusFilter<$PrismaModel> | $Enums.PropertyImageStatus
+}
+
+export type NestedEnumPropertyImageStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PropertyImageStatus | Prisma.EnumPropertyImageStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PropertyImageStatus[]
+  notIn?: $Enums.PropertyImageStatus[]
+  not?: Prisma.NestedEnumPropertyImageStatusWithAggregatesFilter<$PrismaModel> | $Enums.PropertyImageStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPropertyImageStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPropertyImageStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumPropertyReviewDecisionFilter<$PrismaModel = never> = {

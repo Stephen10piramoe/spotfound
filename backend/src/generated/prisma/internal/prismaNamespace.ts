@@ -398,7 +398,8 @@ export const ModelName = {
   PropertyImage: 'PropertyImage',
   Amenity: 'Amenity',
   PropertyAmenity: 'PropertyAmenity',
-  PropertyReview: 'PropertyReview'
+  PropertyReview: 'PropertyReview',
+  PropertyImageReview: 'PropertyImageReview'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -414,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "role" | "userRole" | "location" | "property" | "propertyImage" | "amenity" | "propertyAmenity" | "propertyReview"
+    modelProps: "user" | "role" | "userRole" | "location" | "property" | "propertyImage" | "amenity" | "propertyAmenity" | "propertyReview" | "propertyImageReview"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1012,6 +1013,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PropertyImageReview: {
+      payload: Prisma.$PropertyImageReviewPayload<ExtArgs>
+      fields: Prisma.PropertyImageReviewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PropertyImageReviewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyImageReviewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PropertyImageReviewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyImageReviewPayload>
+        }
+        findFirst: {
+          args: Prisma.PropertyImageReviewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyImageReviewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PropertyImageReviewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyImageReviewPayload>
+        }
+        findMany: {
+          args: Prisma.PropertyImageReviewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyImageReviewPayload>[]
+        }
+        create: {
+          args: Prisma.PropertyImageReviewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyImageReviewPayload>
+        }
+        createMany: {
+          args: Prisma.PropertyImageReviewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PropertyImageReviewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyImageReviewPayload>
+        }
+        update: {
+          args: Prisma.PropertyImageReviewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyImageReviewPayload>
+        }
+        deleteMany: {
+          args: Prisma.PropertyImageReviewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PropertyImageReviewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PropertyImageReviewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyImageReviewPayload>
+        }
+        aggregate: {
+          args: Prisma.PropertyImageReviewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePropertyImageReview>
+        }
+        groupBy: {
+          args: Prisma.PropertyImageReviewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertyImageReviewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PropertyImageReviewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertyImageReviewCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1132,11 +1199,13 @@ export type PropertyScalarFieldEnum = (typeof PropertyScalarFieldEnum)[keyof typ
 export const PropertyImageScalarFieldEnum = {
   id: 'id',
   propertyId: 'propertyId',
+  uploadedById: 'uploadedById',
   imageUrl: 'imageUrl',
   storageKey: 'storageKey',
   altText: 'altText',
   displayOrder: 'displayOrder',
   isPrimary: 'isPrimary',
+  status: 'status',
   createdAt: 'createdAt'
 } as const
 
@@ -1172,6 +1241,18 @@ export const PropertyReviewScalarFieldEnum = {
 } as const
 
 export type PropertyReviewScalarFieldEnum = (typeof PropertyReviewScalarFieldEnum)[keyof typeof PropertyReviewScalarFieldEnum]
+
+
+export const PropertyImageReviewScalarFieldEnum = {
+  id: 'id',
+  propertyImageId: 'propertyImageId',
+  reviewerId: 'reviewerId',
+  decision: 'decision',
+  comments: 'comments',
+  reviewedAt: 'reviewedAt'
+} as const
+
+export type PropertyImageReviewScalarFieldEnum = (typeof PropertyImageReviewScalarFieldEnum)[keyof typeof PropertyImageReviewScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1244,6 +1325,7 @@ export type PropertyOrderByRelevanceFieldEnum = (typeof PropertyOrderByRelevance
 export const PropertyImageOrderByRelevanceFieldEnum = {
   id: 'id',
   propertyId: 'propertyId',
+  uploadedById: 'uploadedById',
   imageUrl: 'imageUrl',
   storageKey: 'storageKey',
   altText: 'altText'
@@ -1277,6 +1359,16 @@ export const PropertyReviewOrderByRelevanceFieldEnum = {
 } as const
 
 export type PropertyReviewOrderByRelevanceFieldEnum = (typeof PropertyReviewOrderByRelevanceFieldEnum)[keyof typeof PropertyReviewOrderByRelevanceFieldEnum]
+
+
+export const PropertyImageReviewOrderByRelevanceFieldEnum = {
+  id: 'id',
+  propertyImageId: 'propertyImageId',
+  reviewerId: 'reviewerId',
+  comments: 'comments'
+} as const
+
+export type PropertyImageReviewOrderByRelevanceFieldEnum = (typeof PropertyImageReviewOrderByRelevanceFieldEnum)[keyof typeof PropertyImageReviewOrderByRelevanceFieldEnum]
 
 
 
@@ -1352,6 +1444,13 @@ export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'RentalPeriod'
  */
 export type EnumRentalPeriodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RentalPeriod'>
+    
+
+
+/**
+ * Reference to a field of type 'PropertyImageStatus'
+ */
+export type EnumPropertyImageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PropertyImageStatus'>
     
 
 
@@ -1464,6 +1563,7 @@ export type GlobalOmitConfig = {
   amenity?: Prisma.AmenityOmit
   propertyAmenity?: Prisma.PropertyAmenityOmit
   propertyReview?: Prisma.PropertyReviewOmit
+  propertyImageReview?: Prisma.PropertyImageReviewOmit
 }
 
 /* Types for Logging */

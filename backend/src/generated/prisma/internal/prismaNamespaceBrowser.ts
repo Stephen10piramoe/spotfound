@@ -57,7 +57,8 @@ export const ModelName = {
   PropertyImage: 'PropertyImage',
   Amenity: 'Amenity',
   PropertyAmenity: 'PropertyAmenity',
-  PropertyReview: 'PropertyReview'
+  PropertyReview: 'PropertyReview',
+  PropertyImageReview: 'PropertyImageReview'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -157,11 +158,13 @@ export type PropertyScalarFieldEnum = (typeof PropertyScalarFieldEnum)[keyof typ
 export const PropertyImageScalarFieldEnum = {
   id: 'id',
   propertyId: 'propertyId',
+  uploadedById: 'uploadedById',
   imageUrl: 'imageUrl',
   storageKey: 'storageKey',
   altText: 'altText',
   displayOrder: 'displayOrder',
   isPrimary: 'isPrimary',
+  status: 'status',
   createdAt: 'createdAt'
 } as const
 
@@ -197,6 +200,18 @@ export const PropertyReviewScalarFieldEnum = {
 } as const
 
 export type PropertyReviewScalarFieldEnum = (typeof PropertyReviewScalarFieldEnum)[keyof typeof PropertyReviewScalarFieldEnum]
+
+
+export const PropertyImageReviewScalarFieldEnum = {
+  id: 'id',
+  propertyImageId: 'propertyImageId',
+  reviewerId: 'reviewerId',
+  decision: 'decision',
+  comments: 'comments',
+  reviewedAt: 'reviewedAt'
+} as const
+
+export type PropertyImageReviewScalarFieldEnum = (typeof PropertyImageReviewScalarFieldEnum)[keyof typeof PropertyImageReviewScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -269,6 +284,7 @@ export type PropertyOrderByRelevanceFieldEnum = (typeof PropertyOrderByRelevance
 export const PropertyImageOrderByRelevanceFieldEnum = {
   id: 'id',
   propertyId: 'propertyId',
+  uploadedById: 'uploadedById',
   imageUrl: 'imageUrl',
   storageKey: 'storageKey',
   altText: 'altText'
@@ -302,4 +318,14 @@ export const PropertyReviewOrderByRelevanceFieldEnum = {
 } as const
 
 export type PropertyReviewOrderByRelevanceFieldEnum = (typeof PropertyReviewOrderByRelevanceFieldEnum)[keyof typeof PropertyReviewOrderByRelevanceFieldEnum]
+
+
+export const PropertyImageReviewOrderByRelevanceFieldEnum = {
+  id: 'id',
+  propertyImageId: 'propertyImageId',
+  reviewerId: 'reviewerId',
+  comments: 'comments'
+} as const
+
+export type PropertyImageReviewOrderByRelevanceFieldEnum = (typeof PropertyImageReviewOrderByRelevanceFieldEnum)[keyof typeof PropertyImageReviewOrderByRelevanceFieldEnum]
 
