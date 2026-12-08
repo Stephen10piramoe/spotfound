@@ -235,6 +235,8 @@ export type UserWhereInput = {
   propertyReviews?: Prisma.PropertyReviewListRelationFilter
   uploadedPropertyImages?: Prisma.PropertyImageListRelationFilter
   imageReviews?: Prisma.PropertyImageReviewListRelationFilter
+  accountStatusChanges?: Prisma.AccountStatusHistoryListRelationFilter
+  accountStatusActions?: Prisma.AccountStatusHistoryListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -254,6 +256,8 @@ export type UserOrderByWithRelationInput = {
   propertyReviews?: Prisma.PropertyReviewOrderByRelationAggregateInput
   uploadedPropertyImages?: Prisma.PropertyImageOrderByRelationAggregateInput
   imageReviews?: Prisma.PropertyImageReviewOrderByRelationAggregateInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryOrderByRelationAggregateInput
+  accountStatusActions?: Prisma.AccountStatusHistoryOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -277,6 +281,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   propertyReviews?: Prisma.PropertyReviewListRelationFilter
   uploadedPropertyImages?: Prisma.PropertyImageListRelationFilter
   imageReviews?: Prisma.PropertyImageReviewListRelationFilter
+  accountStatusChanges?: Prisma.AccountStatusHistoryListRelationFilter
+  accountStatusActions?: Prisma.AccountStatusHistoryListRelationFilter
 }, "id" | "email" | "phone">
 
 export type UserOrderByWithAggregationInput = {
@@ -330,6 +336,8 @@ export type UserCreateInput = {
   propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
   uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -349,6 +357,8 @@ export type UserUncheckedCreateInput = {
   propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserUpdateInput = {
@@ -368,6 +378,8 @@ export type UserUpdateInput = {
   propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
   uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -387,6 +399,8 @@ export type UserUncheckedUpdateInput = {
   propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -581,6 +595,34 @@ export type UserUpdateOneRequiredWithoutImageReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutImageReviewsInput, Prisma.UserUpdateWithoutImageReviewsInput>, Prisma.UserUncheckedUpdateWithoutImageReviewsInput>
 }
 
+export type UserCreateNestedOneWithoutAccountStatusChangesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAccountStatusChangesInput, Prisma.UserUncheckedCreateWithoutAccountStatusChangesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAccountStatusChangesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAccountStatusActionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAccountStatusActionsInput, Prisma.UserUncheckedCreateWithoutAccountStatusActionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAccountStatusActionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAccountStatusChangesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAccountStatusChangesInput, Prisma.UserUncheckedCreateWithoutAccountStatusChangesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAccountStatusChangesInput
+  upsert?: Prisma.UserUpsertWithoutAccountStatusChangesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountStatusChangesInput, Prisma.UserUpdateWithoutAccountStatusChangesInput>, Prisma.UserUncheckedUpdateWithoutAccountStatusChangesInput>
+}
+
+export type UserUpdateOneRequiredWithoutAccountStatusActionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAccountStatusActionsInput, Prisma.UserUncheckedCreateWithoutAccountStatusActionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAccountStatusActionsInput
+  upsert?: Prisma.UserUpsertWithoutAccountStatusActionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountStatusActionsInput, Prisma.UserUpdateWithoutAccountStatusActionsInput>, Prisma.UserUncheckedUpdateWithoutAccountStatusActionsInput>
+}
+
 export type UserCreateWithoutRolesInput = {
   id?: string
   firstName: string
@@ -597,6 +639,8 @@ export type UserCreateWithoutRolesInput = {
   propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
   uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -615,6 +659,8 @@ export type UserUncheckedCreateWithoutRolesInput = {
   propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -649,6 +695,8 @@ export type UserUpdateWithoutRolesInput = {
   propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
   uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -667,6 +715,8 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
 }
 
 export type UserCreateWithoutPropertiesInput = {
@@ -685,6 +735,8 @@ export type UserCreateWithoutPropertiesInput = {
   propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
   uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserUncheckedCreateWithoutPropertiesInput = {
@@ -703,6 +755,8 @@ export type UserUncheckedCreateWithoutPropertiesInput = {
   propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserCreateOrConnectWithoutPropertiesInput = {
@@ -737,6 +791,8 @@ export type UserUpdateWithoutPropertiesInput = {
   propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
   uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPropertiesInput = {
@@ -755,6 +811,8 @@ export type UserUncheckedUpdateWithoutPropertiesInput = {
   propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
 }
 
 export type UserCreateWithoutUploadedPropertyImagesInput = {
@@ -773,6 +831,8 @@ export type UserCreateWithoutUploadedPropertyImagesInput = {
   properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
   propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserUncheckedCreateWithoutUploadedPropertyImagesInput = {
@@ -791,6 +851,8 @@ export type UserUncheckedCreateWithoutUploadedPropertyImagesInput = {
   properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
   propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserCreateOrConnectWithoutUploadedPropertyImagesInput = {
@@ -825,6 +887,8 @@ export type UserUpdateWithoutUploadedPropertyImagesInput = {
   properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
   propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedPropertyImagesInput = {
@@ -843,6 +907,8 @@ export type UserUncheckedUpdateWithoutUploadedPropertyImagesInput = {
   properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
   propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
 }
 
 export type UserCreateWithoutPropertyReviewsInput = {
@@ -861,6 +927,8 @@ export type UserCreateWithoutPropertyReviewsInput = {
   properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
   uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserUncheckedCreateWithoutPropertyReviewsInput = {
@@ -879,6 +947,8 @@ export type UserUncheckedCreateWithoutPropertyReviewsInput = {
   properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserCreateOrConnectWithoutPropertyReviewsInput = {
@@ -913,6 +983,8 @@ export type UserUpdateWithoutPropertyReviewsInput = {
   properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
   uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPropertyReviewsInput = {
@@ -931,6 +1003,8 @@ export type UserUncheckedUpdateWithoutPropertyReviewsInput = {
   properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
 }
 
 export type UserCreateWithoutImageReviewsInput = {
@@ -949,6 +1023,8 @@ export type UserCreateWithoutImageReviewsInput = {
   properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
   propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
   uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserUncheckedCreateWithoutImageReviewsInput = {
@@ -967,6 +1043,8 @@ export type UserUncheckedCreateWithoutImageReviewsInput = {
   properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
   propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
 }
 
 export type UserCreateOrConnectWithoutImageReviewsInput = {
@@ -1001,6 +1079,8 @@ export type UserUpdateWithoutImageReviewsInput = {
   properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
   propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
   uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImageReviewsInput = {
@@ -1019,6 +1099,200 @@ export type UserUncheckedUpdateWithoutImageReviewsInput = {
   properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
   propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+}
+
+export type UserCreateWithoutAccountStatusChangesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+}
+
+export type UserUncheckedCreateWithoutAccountStatusChangesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+}
+
+export type UserCreateOrConnectWithoutAccountStatusChangesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAccountStatusChangesInput, Prisma.UserUncheckedCreateWithoutAccountStatusChangesInput>
+}
+
+export type UserCreateWithoutAccountStatusActionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAccountStatusActionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAccountStatusActionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAccountStatusActionsInput, Prisma.UserUncheckedCreateWithoutAccountStatusActionsInput>
+}
+
+export type UserUpsertWithoutAccountStatusChangesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAccountStatusChangesInput, Prisma.UserUncheckedUpdateWithoutAccountStatusChangesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAccountStatusChangesInput, Prisma.UserUncheckedCreateWithoutAccountStatusChangesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAccountStatusChangesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAccountStatusChangesInput, Prisma.UserUncheckedUpdateWithoutAccountStatusChangesInput>
+}
+
+export type UserUpdateWithoutAccountStatusChangesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAccountStatusChangesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+}
+
+export type UserUpsertWithoutAccountStatusActionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAccountStatusActionsInput, Prisma.UserUncheckedUpdateWithoutAccountStatusActionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAccountStatusActionsInput, Prisma.UserUncheckedCreateWithoutAccountStatusActionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAccountStatusActionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAccountStatusActionsInput, Prisma.UserUncheckedUpdateWithoutAccountStatusActionsInput>
+}
+
+export type UserUpdateWithoutAccountStatusActionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAccountStatusActionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1032,6 +1306,8 @@ export type UserCountOutputType = {
   propertyReviews: number
   uploadedPropertyImages: number
   imageReviews: number
+  accountStatusChanges: number
+  accountStatusActions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1040,6 +1316,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   propertyReviews?: boolean | UserCountOutputTypeCountPropertyReviewsArgs
   uploadedPropertyImages?: boolean | UserCountOutputTypeCountUploadedPropertyImagesArgs
   imageReviews?: boolean | UserCountOutputTypeCountImageReviewsArgs
+  accountStatusChanges?: boolean | UserCountOutputTypeCountAccountStatusChangesArgs
+  accountStatusActions?: boolean | UserCountOutputTypeCountAccountStatusActionsArgs
 }
 
 /**
@@ -1087,6 +1365,20 @@ export type UserCountOutputTypeCountImageReviewsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.PropertyImageReviewWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAccountStatusChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AccountStatusHistoryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAccountStatusActionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AccountStatusHistoryWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1105,6 +1397,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   propertyReviews?: boolean | Prisma.User$propertyReviewsArgs<ExtArgs>
   uploadedPropertyImages?: boolean | Prisma.User$uploadedPropertyImagesArgs<ExtArgs>
   imageReviews?: boolean | Prisma.User$imageReviewsArgs<ExtArgs>
+  accountStatusChanges?: boolean | Prisma.User$accountStatusChangesArgs<ExtArgs>
+  accountStatusActions?: boolean | Prisma.User$accountStatusActionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1131,6 +1425,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   propertyReviews?: boolean | Prisma.User$propertyReviewsArgs<ExtArgs>
   uploadedPropertyImages?: boolean | Prisma.User$uploadedPropertyImagesArgs<ExtArgs>
   imageReviews?: boolean | Prisma.User$imageReviewsArgs<ExtArgs>
+  accountStatusChanges?: boolean | Prisma.User$accountStatusChangesArgs<ExtArgs>
+  accountStatusActions?: boolean | Prisma.User$accountStatusActionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1142,6 +1438,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     propertyReviews: Prisma.$PropertyReviewPayload<ExtArgs>[]
     uploadedPropertyImages: Prisma.$PropertyImagePayload<ExtArgs>[]
     imageReviews: Prisma.$PropertyImageReviewPayload<ExtArgs>[]
+    accountStatusChanges: Prisma.$AccountStatusHistoryPayload<ExtArgs>[]
+    accountStatusActions: Prisma.$AccountStatusHistoryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1500,6 +1798,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   propertyReviews<T extends Prisma.User$propertyReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$propertyReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   uploadedPropertyImages<T extends Prisma.User$uploadedPropertyImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$uploadedPropertyImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   imageReviews<T extends Prisma.User$imageReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$imageReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyImageReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  accountStatusChanges<T extends Prisma.User$accountStatusChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountStatusChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  accountStatusActions<T extends Prisma.User$accountStatusActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountStatusActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2000,6 +2300,54 @@ export type User$imageReviewsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.PropertyImageReviewScalarFieldEnum | Prisma.PropertyImageReviewScalarFieldEnum[]
+}
+
+/**
+ * User.accountStatusChanges
+ */
+export type User$accountStatusChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AccountStatusHistory
+   */
+  select?: Prisma.AccountStatusHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AccountStatusHistory
+   */
+  omit?: Prisma.AccountStatusHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountStatusHistoryInclude<ExtArgs> | null
+  where?: Prisma.AccountStatusHistoryWhereInput
+  orderBy?: Prisma.AccountStatusHistoryOrderByWithRelationInput | Prisma.AccountStatusHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.AccountStatusHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AccountStatusHistoryScalarFieldEnum | Prisma.AccountStatusHistoryScalarFieldEnum[]
+}
+
+/**
+ * User.accountStatusActions
+ */
+export type User$accountStatusActionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AccountStatusHistory
+   */
+  select?: Prisma.AccountStatusHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AccountStatusHistory
+   */
+  omit?: Prisma.AccountStatusHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountStatusHistoryInclude<ExtArgs> | null
+  where?: Prisma.AccountStatusHistoryWhereInput
+  orderBy?: Prisma.AccountStatusHistoryOrderByWithRelationInput | Prisma.AccountStatusHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.AccountStatusHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AccountStatusHistoryScalarFieldEnum | Prisma.AccountStatusHistoryScalarFieldEnum[]
 }
 
 /**

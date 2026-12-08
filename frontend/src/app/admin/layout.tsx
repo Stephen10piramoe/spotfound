@@ -18,6 +18,10 @@ const navigation = [
     label: "Image moderation",
     href: "/admin/images",
   },
+  {
+    label: "User management",
+    href: "/admin/users",
+  },
 ];
 
 export default function AdminLayout({
@@ -157,4 +161,5 @@ export default function AdminLayout({
     </div>
   );
 }
+
 

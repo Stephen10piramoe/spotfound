@@ -1,5 +1,9 @@
-﻿import type {
+import type {
   AdministrationDashboardStats,
+  AdministrationUsersQuery,
+  AdministrationUsersResponse,
+  UpdateAccountStatusRequest,
+  UpdateAccountStatusResult,
   PendingProperty,
   PendingPropertyImage,
   PropertyModerationResult,
@@ -182,4 +186,65 @@ export async function getAdministrationDashboardStats(): Promise<
   );
 
   return handleResponse<AdministrationDashboardStats>(response);
+}
+
+// USER MANAGEMENT
+
+export async function getAdministrationUsers(
+  query: AdministrationUsersQuery = {},
+): Promise<AdministrationUsersResponse> {
+  const searchParams = new URLSearchParams();
+
+  if (query.keyword?.trim()) {
+    searchParams.set("keyword", query.keyword.trim());
+  }
+
+  if (query.role) {
+    searchParams.set("role", query.role);
+  }
+
+  if (query.status) {
+    searchParams.set("status", query.status);
+  }
+
+  if (query.page !== undefined) {
+    searchParams.set("page", String(query.page));
+  }
+
+  if (query.limit !== undefined) {
+    searchParams.set("limit", String(query.limit));
+  }
+
+  const queryString = searchParams.toString();
+  const endpoint = `${API_BASE_URL}/users${queryString ? `?${queryString}` : ""}`;
+
+  const response = await fetch(endpoint, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  });
+
+  return handleResponse<AdministrationUsersResponse>(response);
+}
+
+
+export async function updateAdministrationUserStatus(
+  userId: string,
+  request: UpdateAccountStatusRequest,
+): Promise<UpdateAccountStatusResult> {
+  const response = await fetch(
+    `${API_BASE_URL}/users/${encodeURIComponent(userId)}/status`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(request),
+    },
+  );
+
+  return handleResponse<UpdateAccountStatusResult>(response);
 }

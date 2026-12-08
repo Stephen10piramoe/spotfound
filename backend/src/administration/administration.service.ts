@@ -1,19 +1,243 @@
-﻿import {
+import {
   BadRequestException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import {
+  AccountStatus,
   PropertyImageStatus,
   PropertyReviewDecision,
   PropertyStatus,
 } from '../generated/prisma/client';
 import { PrismaService } from '../database/prisma.service';
+import { SearchUsersDto } from './dto/search-users.dto';
+import { Prisma } from '../generated/prisma/client';
 
 @Injectable()
 export class AdministrationService {
   constructor(private readonly prisma: PrismaService) {}
 
+  async findUsers(dto: SearchUsersDto) {
+    const page = dto.page ?? 1;
+    const limit = dto.limit ?? 20;
+    const skip = (page - 1) * limit;
+
+    const conditions: Prisma.UserWhereInput[] = [];
+
+    if (dto.keyword?.trim()) {
+      const keyword = dto.keyword.trim();
+
+      conditions.push({
+        OR: [
+          { firstName: { contains: keyword } },
+          { lastName: { contains: keyword } },
+          { email: { contains: keyword } },
+          { phone: { contains: keyword } },
+        ],
+      });
+    }
+
+    if (dto.status) {
+      conditions.push({
+        status: dto.status,
+      });
+    }
+
+    if (dto.role) {
+      conditions.push({
+        roles: {
+          some: {
+            role: {
+              name: dto.role,
+            },
+          },
+        },
+      });
+    }
+
+    const where: Prisma.UserWhereInput = {
+      AND: conditions,
+    };
+
+    const [users, total] = await Promise.all([
+      this.prisma.user.findMany({
+        where,
+        skip,
+        take: limit,
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+          phone: true,
+          status: true,
+          emailVerified: true,
+          phoneVerified: true,
+          createdAt: true,
+          updatedAt: true,
+          roles: {
+            select: {
+              assignedAt: true,
+              role: {
+                select: {
+                  name: true,
+                },
+              },
+            },
+          },
+        },
+        orderBy: {
+          createdAt: 'desc',
+        },
+      }),
+      this.prisma.user.count({ where }),
+    ]);
+
+    return {
+      data: users,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
+  }
+  async updateAccountStatus(
+    administratorId: string,
+    userId: string,
+    newStatus: AccountStatus,
+    reason?: string,
+  ) {
+    const normalizedReason = reason?.trim();
+
+    if (
+      newStatus !== AccountStatus.ACTIVE &&
+      newStatus !== AccountStatus.SUSPENDED
+    ) {
+      throw new BadRequestException(
+        'The requested account status cannot be assigned directly.',
+      );
+    }
+
+    if (
+      newStatus === AccountStatus.SUSPENDED &&
+      (!normalizedReason || normalizedReason.length < 10)
+    ) {
+      throw new BadRequestException(
+        'A suspension reason of at least 10 characters is required.',
+      );
+    }
+
+    return this.prisma.$transaction(
+      async (transaction) => {
+        const user = await transaction.user.findUnique({
+          where: { id: userId },
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            status: true,
+            roles: {
+              select: {
+                role: {
+                  select: {
+                    name: true,
+                  },
+                },
+              },
+            },
+          },
+        });
+
+        if (!user) {
+          throw new NotFoundException('User not found.');
+        }
+
+        if (
+          administratorId === userId &&
+          newStatus === AccountStatus.SUSPENDED
+        ) {
+          throw new BadRequestException(
+            'You cannot suspend your own administrator account.',
+          );
+        }
+
+        const isAdministrator = user.roles.some(
+          (userRole) => userRole.role.name === 'ADMINISTRATOR',
+        );
+
+        const isValidTransition =
+          (user.status === AccountStatus.PENDING &&
+            newStatus === AccountStatus.ACTIVE) ||
+          (user.status === AccountStatus.ACTIVE &&
+            newStatus === AccountStatus.SUSPENDED) ||
+          (user.status === AccountStatus.SUSPENDED &&
+            newStatus === AccountStatus.ACTIVE);
+
+        if (!isValidTransition) {
+          throw new BadRequestException(
+            `Account status cannot be changed from ${user.status} to ${newStatus}.`,
+          );
+        }
+
+        if (
+          isAdministrator &&
+          user.status === AccountStatus.ACTIVE &&
+          newStatus === AccountStatus.SUSPENDED
+        ) {
+          const activeAdministrators =
+            await transaction.user.count({
+              where: {
+                status: AccountStatus.ACTIVE,
+                roles: {
+                  some: {
+                    role: {
+                      name: 'ADMINISTRATOR',
+                    },
+                  },
+                },
+              },
+            });
+
+          if (activeAdministrators <= 1) {
+            throw new BadRequestException(
+              'The last active administrator cannot be suspended.',
+            );
+          }
+        }
+
+        const updatedUser = await transaction.user.update({
+          where: { id: userId },
+          data: { status: newStatus },
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            status: true,
+            updatedAt: true,
+          },
+        });
+
+        await transaction.accountStatusHistory.create({
+          data: {
+            userId,
+            administratorId,
+            previousStatus: user.status,
+            newStatus,
+            reason: normalizedReason ?? null,
+          },
+        });
+
+        return updatedUser;
+      },
+      {
+        isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+      },
+    );
+  }
   async findPendingProperties() {
     return this.prisma.property.findMany({
       where: {
@@ -405,4 +629,5 @@ export class AdministrationService {
     };
   }
 }
+
 

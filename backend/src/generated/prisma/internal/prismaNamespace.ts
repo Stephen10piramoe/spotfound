@@ -399,7 +399,8 @@ export const ModelName = {
   Amenity: 'Amenity',
   PropertyAmenity: 'PropertyAmenity',
   PropertyReview: 'PropertyReview',
-  PropertyImageReview: 'PropertyImageReview'
+  PropertyImageReview: 'PropertyImageReview',
+  AccountStatusHistory: 'AccountStatusHistory'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "role" | "userRole" | "location" | "property" | "propertyImage" | "amenity" | "propertyAmenity" | "propertyReview" | "propertyImageReview"
+    modelProps: "user" | "role" | "userRole" | "location" | "property" | "propertyImage" | "amenity" | "propertyAmenity" | "propertyReview" | "propertyImageReview" | "accountStatusHistory"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1079,6 +1080,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AccountStatusHistory: {
+      payload: Prisma.$AccountStatusHistoryPayload<ExtArgs>
+      fields: Prisma.AccountStatusHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AccountStatusHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountStatusHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AccountStatusHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountStatusHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.AccountStatusHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountStatusHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AccountStatusHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountStatusHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.AccountStatusHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountStatusHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.AccountStatusHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountStatusHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.AccountStatusHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.AccountStatusHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountStatusHistoryPayload>
+        }
+        update: {
+          args: Prisma.AccountStatusHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountStatusHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.AccountStatusHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AccountStatusHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.AccountStatusHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountStatusHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.AccountStatusHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAccountStatusHistory>
+        }
+        groupBy: {
+          args: Prisma.AccountStatusHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountStatusHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AccountStatusHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountStatusHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1255,6 +1322,19 @@ export const PropertyImageReviewScalarFieldEnum = {
 export type PropertyImageReviewScalarFieldEnum = (typeof PropertyImageReviewScalarFieldEnum)[keyof typeof PropertyImageReviewScalarFieldEnum]
 
 
+export const AccountStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  administratorId: 'administratorId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  reason: 'reason',
+  changedAt: 'changedAt'
+} as const
+
+export type AccountStatusHistoryScalarFieldEnum = (typeof AccountStatusHistoryScalarFieldEnum)[keyof typeof AccountStatusHistoryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1369,6 +1449,16 @@ export const PropertyImageReviewOrderByRelevanceFieldEnum = {
 } as const
 
 export type PropertyImageReviewOrderByRelevanceFieldEnum = (typeof PropertyImageReviewOrderByRelevanceFieldEnum)[keyof typeof PropertyImageReviewOrderByRelevanceFieldEnum]
+
+
+export const AccountStatusHistoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  administratorId: 'administratorId',
+  reason: 'reason'
+} as const
+
+export type AccountStatusHistoryOrderByRelevanceFieldEnum = (typeof AccountStatusHistoryOrderByRelevanceFieldEnum)[keyof typeof AccountStatusHistoryOrderByRelevanceFieldEnum]
 
 
 
@@ -1564,6 +1654,7 @@ export type GlobalOmitConfig = {
   propertyAmenity?: Prisma.PropertyAmenityOmit
   propertyReview?: Prisma.PropertyReviewOmit
   propertyImageReview?: Prisma.PropertyImageReviewOmit
+  accountStatusHistory?: Prisma.AccountStatusHistoryOmit
 }
 
 /* Types for Logging */

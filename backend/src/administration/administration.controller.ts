@@ -1,4 +1,4 @@
-﻿import {
+import {
   Controller,
   Get,
   Patch,
@@ -8,8 +8,11 @@
   UseGuards,
   HttpCode,
   HttpStatus,
+  Query,
 } from '@nestjs/common';
 import { AdministrationService } from './administration.service';
+import { SearchUsersDto } from './dto/search-users.dto';
+import { UpdateAccountStatusDto } from './dto/update-account-status.dto';
 import { RejectPropertyDto } from './dto/reject-property.dto';
 import { RejectPropertyImageDto } from './dto/reject-property-image.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -37,6 +40,25 @@ export class AdministrationController {
   @HttpCode(HttpStatus.OK)
   async getDashboardStats() {
     return this.administrationService.getDashboardStats();
+  }
+  @Get('users')
+  @HttpCode(HttpStatus.OK)
+  async findUsers(@Query() dto: SearchUsersDto) {
+    return this.administrationService.findUsers(dto);
+  }
+  @Patch('users/:id/status')
+  @HttpCode(HttpStatus.OK)
+  async updateAccountStatus(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') userId: string,
+    @Body() dto: UpdateAccountStatusDto,
+  ) {
+    return this.administrationService.updateAccountStatus(
+      request.user.sub,
+      userId,
+      dto.status,
+      dto.reason,
+    );
   }
   @Get('properties/pending')
   @HttpCode(HttpStatus.OK)
@@ -112,3 +134,5 @@ export class AdministrationController {
     );
   }
 }
+
+

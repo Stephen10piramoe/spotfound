@@ -58,7 +58,8 @@ export const ModelName = {
   Amenity: 'Amenity',
   PropertyAmenity: 'PropertyAmenity',
   PropertyReview: 'PropertyReview',
-  PropertyImageReview: 'PropertyImageReview'
+  PropertyImageReview: 'PropertyImageReview',
+  AccountStatusHistory: 'AccountStatusHistory'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -214,6 +215,19 @@ export const PropertyImageReviewScalarFieldEnum = {
 export type PropertyImageReviewScalarFieldEnum = (typeof PropertyImageReviewScalarFieldEnum)[keyof typeof PropertyImageReviewScalarFieldEnum]
 
 
+export const AccountStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  administratorId: 'administratorId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  reason: 'reason',
+  changedAt: 'changedAt'
+} as const
+
+export type AccountStatusHistoryScalarFieldEnum = (typeof AccountStatusHistoryScalarFieldEnum)[keyof typeof AccountStatusHistoryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -328,4 +342,14 @@ export const PropertyImageReviewOrderByRelevanceFieldEnum = {
 } as const
 
 export type PropertyImageReviewOrderByRelevanceFieldEnum = (typeof PropertyImageReviewOrderByRelevanceFieldEnum)[keyof typeof PropertyImageReviewOrderByRelevanceFieldEnum]
+
+
+export const AccountStatusHistoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  administratorId: 'administratorId',
+  reason: 'reason'
+} as const
+
+export type AccountStatusHistoryOrderByRelevanceFieldEnum = (typeof AccountStatusHistoryOrderByRelevanceFieldEnum)[keyof typeof AccountStatusHistoryOrderByRelevanceFieldEnum]
 

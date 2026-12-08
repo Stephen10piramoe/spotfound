@@ -92,3 +92,8 @@ export type PropertyReview = Prisma.PropertyReviewModel
  * 
  */
 export type PropertyImageReview = Prisma.PropertyImageReviewModel
+/**
+ * Model AccountStatusHistory
+ * 
+ */
+export type AccountStatusHistory = Prisma.AccountStatusHistoryModel

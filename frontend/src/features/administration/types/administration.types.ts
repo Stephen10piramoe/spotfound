@@ -1,4 +1,4 @@
-﻿export type PropertyImageStatus =
+export type PropertyImageStatus =
   | "PENDING"
   | "APPROVED"
   | "REJECTED";
@@ -159,4 +159,69 @@ export interface AdministrationDashboardStats {
     imageReviews: number;
     totalReviews: number;
   };
+}
+
+// USER MANAGEMENT
+
+export type AccountStatus =
+  | "PENDING"
+  | "ACTIVE"
+  | "SUSPENDED"
+  | "DEACTIVATED";
+
+export type AdministrationUserRole =
+  | "ADMINISTRATOR"
+  | "LANDLORD"
+  | "TENANT";
+
+export interface AdministrationUser {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string | null;
+  phone: string | null;
+  status: AccountStatus;
+  emailVerified: boolean;
+  phoneVerified: boolean;
+  createdAt: string;
+  updatedAt: string;
+  roles: {
+    assignedAt: string;
+    role: {
+      name: AdministrationUserRole;
+    };
+  }[];
+}
+
+export interface AdministrationUsersResponse {
+  data: AdministrationUser[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+export interface AdministrationUsersQuery {
+  keyword?: string;
+  role?: AdministrationUserRole;
+  status?: AccountStatus;
+  page?: number;
+  limit?: number;
+}
+
+
+export interface UpdateAccountStatusRequest {
+  status: AccountStatus;
+  reason?: string;
+}
+
+export interface UpdateAccountStatusResult {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string | null;
+  status: AccountStatus;
+  updatedAt: string;
 }

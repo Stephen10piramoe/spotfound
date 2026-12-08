@@ -79,6 +79,8 @@ model User {
   propertyReviews        PropertyReview[]       @relation("PropertyReviewers")
   uploadedPropertyImages PropertyImage[]       @relation("PropertyImageUploader")
   imageReviews           PropertyImageReview[] @relation("PropertyImageReviewers")
+  accountStatusChanges   AccountStatusHistory[] @relation("AccountStatusTarget")
+  accountStatusActions   AccountStatusHistory[] @relation("AccountStatusActor")
 
   @@index([status])
   @@index([createdAt])
@@ -241,5 +243,22 @@ model PropertyImageReview {
   @@index([propertyImageId])
   @@index([reviewerId])
   @@index([reviewedAt])
+}
+
+model AccountStatusHistory {
+  id             String        @id @default(cuid()) @db.VarChar(30)
+  userId         String        @db.VarChar(30)
+  administratorId String       @db.VarChar(30)
+  previousStatus AccountStatus
+  newStatus      AccountStatus
+  reason         String?       @db.Text
+  changedAt      DateTime      @default(now()) @db.DateTime(3)
+
+  user           User          @relation("AccountStatusTarget", fields: [userId], references: [id], onDelete: Restrict)
+  administrator  User          @relation("AccountStatusActor", fields: [administratorId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([administratorId])
+  @@index([changedAt])
 }
 
