@@ -7,8 +7,12 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/api/:path*",
-        destination: "http://localhost:3001/:path*",
+        source: "/api/properties/:path*",
+        destination: "http://localhost:3001/properties/:path*",
+      },
+      {
+        source: "/api/locations/:path*",
+        destination: "http://localhost:3001/locations/:path*",
       },
     ];
   },

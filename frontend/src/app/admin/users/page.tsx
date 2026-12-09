@@ -1,15 +1,17 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/features/authentication/context/AuthProvider";
 
 import {
   getAdministrationUsers,
+  getAdministrationUserStatusHistory,
   updateAdministrationUserStatus,
 } from "@/features/administration/services/administration.service";
 
 import type {
   AccountStatus,
+  AccountStatusHistoryEntry,
   AdministrationUser,
   AdministrationUserRole,
   AdministrationUsersResponse,
@@ -58,6 +60,14 @@ export default function AdminUsersPage() {
   const [selectedUser, setSelectedUser] =
     useState<AdministrationUser | null>(null);
 
+  const [statusHistory, setStatusHistory] = useState<
+    AccountStatusHistoryEntry[]
+  >([]);
+  const [isLoadingStatusHistory, setIsLoadingStatusHistory] =
+    useState(false);
+  const [statusHistoryError, setStatusHistoryError] =
+    useState<string | null>(null);
+
   const [pendingStatusChange, setPendingStatusChange] = useState<
     { user: AdministrationUser; status: AccountStatus } | null
   >(null);
@@ -69,6 +79,25 @@ export default function AdminUsersPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  async function handleViewUser(user: AdministrationUser) {
+    setSelectedUser(user);
+    setStatusHistory([]);
+    setStatusHistoryError(null);
+    setIsLoadingStatusHistory(true);
+
+    try {
+      const history = await getAdministrationUserStatusHistory(user.id);
+      setStatusHistory(history);
+    } catch (requestError) {
+      setStatusHistoryError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Unable to load account status history.",
+      );
+    } finally {
+      setIsLoadingStatusHistory(false);
+    }
+  }
   const loadUsers = useCallback(async () => {
     setIsLoading(true);
     setError(null);
@@ -438,7 +467,7 @@ export default function AdminUsersPage() {
                       <div className="flex flex-wrap gap-2">
                         <button
                           type="button"
-                          onClick={() => setSelectedUser(user)}
+                          onClick={() => void handleViewUser(user)}
                           className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
                         >
                           View details
@@ -667,6 +696,67 @@ export default function AdminUsersPage() {
               </div>
             </div>
 
+            <section className="mt-7 border-t border-slate-200 pt-6">
+              <h3 className="text-base font-bold text-slate-900">
+                Account status history
+              </h3>
+              <p className="mt-1 text-sm text-slate-500">
+                Recorded changes to this account's status.
+              </p>
+
+              {isLoadingStatusHistory ? (
+                <p className="mt-4 text-sm text-slate-500">
+                  Loading account status history...
+                </p>
+              ) : statusHistoryError ? (
+                <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+                  {statusHistoryError}
+                </p>
+              ) : statusHistory.length === 0 ? (
+                <p className="mt-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-500">
+                  No status changes have been recorded for this account.
+                </p>
+              ) : (
+                <div className="mt-4 space-y-4">
+                  {statusHistory.map((entry) => (
+                    <article
+                      key={entry.id}
+                      className="rounded-xl border border-slate-200 p-4"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-sm font-bold text-slate-900">
+                          {entry.previousStatus} {"to"} {entry.newStatus}
+                        </p>
+                        <span className="text-xs text-slate-500">
+                          {new Date(entry.changedAt).toLocaleString("en-UG")}
+                        </span>
+                      </div>
+
+                      <div className="mt-3 space-y-2 text-sm">
+                        <p className="text-slate-600">
+                          <span className="font-semibold text-slate-800">
+                            Administrator:
+                          </span>{" "}
+                          {entry.administrator.firstName}{" "}
+                          {entry.administrator.lastName}
+                          {entry.administrator.email
+                            ? ` (${entry.administrator.email})`
+                            : ""}
+                        </p>
+
+                        <p className="text-slate-600">
+                          <span className="font-semibold text-slate-800">
+                            Reason:
+                          </span>{" "}
+                          {entry.reason || "No reason provided."}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+
             <div className="mt-7 flex justify-end border-t border-slate-100 pt-4">
               <button
                 type="button"
@@ -805,6 +895,8 @@ export default function AdminUsersPage() {
     </div>
   );
 }
+
+
 
 
 

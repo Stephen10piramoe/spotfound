@@ -1,4 +1,4 @@
-﻿import { cookies } from "next/headers";
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 const BACKEND_API_URL =
@@ -23,6 +23,11 @@ export async function PATCH(
 
   const cookieStore = await cookies();
   const token = cookieStore.get("spotfound_session")?.value;
+
+  console.log("[STATUS PROXY ROUTE REACHED]", {
+    userId: id,
+    sessionCookiePresent: Boolean(token),
+  });
 
   if (!token) {
     return NextResponse.json(
@@ -77,5 +82,6 @@ export async function PATCH(
     );
   }
 }
+
 
 

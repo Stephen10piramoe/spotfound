@@ -1,4 +1,5 @@
 import type {
+  AccountStatusHistoryEntry,
   AdministrationDashboardStats,
   AdministrationUsersQuery,
   AdministrationUsersResponse,
@@ -247,4 +248,21 @@ export async function updateAdministrationUserStatus(
   );
 
   return handleResponse<UpdateAccountStatusResult>(response);
+}
+
+export async function getAdministrationUserStatusHistory(
+  userId: string,
+): Promise<AccountStatusHistoryEntry[]> {
+  const response = await fetch(
+    `${API_BASE_URL}/users/${encodeURIComponent(userId)}/status-history`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<AccountStatusHistoryEntry[]>(response);
 }

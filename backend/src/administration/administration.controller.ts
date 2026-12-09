@@ -1,4 +1,4 @@
-import {
+﻿import {
   Controller,
   Get,
   Patch,
@@ -45,6 +45,13 @@ export class AdministrationController {
   @HttpCode(HttpStatus.OK)
   async findUsers(@Query() dto: SearchUsersDto) {
     return this.administrationService.findUsers(dto);
+  }
+  @Get('users/:id/status-history')
+  @HttpCode(HttpStatus.OK)
+  async findAccountStatusHistory(
+    @Param('id') userId: string,
+  ) {
+    return this.administrationService.findAccountStatusHistory(userId);
   }
   @Patch('users/:id/status')
   @HttpCode(HttpStatus.OK)
@@ -134,5 +141,6 @@ export class AdministrationController {
     );
   }
 }
+
 
 

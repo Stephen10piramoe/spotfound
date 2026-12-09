@@ -1,4 +1,4 @@
-import {
+﻿import {
   BadRequestException,
   Injectable,
   NotFoundException,
@@ -237,6 +237,44 @@ export class AdministrationService {
         isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
       },
     );
+  }
+  async findAccountStatusHistory(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true },
+    });
+
+    if (!user) {
+      throw new NotFoundException('User not found.');
+    }
+
+    return this.prisma.accountStatusHistory.findMany({
+      where: { userId },
+      orderBy: { changedAt: 'desc' },
+      select: {
+        id: true,
+        previousStatus: true,
+        newStatus: true,
+        reason: true,
+        changedAt: true,
+        user: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+        administrator: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+      },
+    });
   }
   async findPendingProperties() {
     return this.prisma.property.findMany({
@@ -629,5 +667,6 @@ export class AdministrationService {
     };
   }
 }
+
 
 

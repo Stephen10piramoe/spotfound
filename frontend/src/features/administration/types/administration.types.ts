@@ -225,3 +225,44 @@ export interface UpdateAccountStatusResult {
   status: AccountStatus;
   updatedAt: string;
 }
+
+export interface AccountStatusHistoryEntry {
+  id: string;
+  previousStatus: AccountStatus;
+  newStatus: AccountStatus;
+  reason: string | null;
+  changedAt: string;
+  user: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string | null;
+  };
+  administrator: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string | null;
+  };
+}
+
+
+export interface AccountStatusHistoryEntry {
+  id: string;
+  previousStatus: AccountStatus;
+  newStatus: AccountStatus;
+  reason: string | null;
+  changedAt: string;
+  user: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string | null;
+  };
+  administrator: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string | null;
+  };
+}
