@@ -87,3 +87,20 @@ export interface PropertySearchResponse {
   data: Property[];
   pagination: PropertyPagination;
 }
+
+// Data accepted when creating a landlord property draft.
+export interface CreatePropertyInput {
+  title: string;
+  description: string;
+  propertyType: PropertyType;
+  locationId: string;
+  rentalAmount: number;
+  rentalPeriod?: RentalPeriod;
+  bedrooms?: number;
+  bathrooms?: number;
+  toilets?: number;
+  furnished?: boolean;
+  areaSqm?: number;
+  addressLine?: string;
+  availableFrom?: string;
+}

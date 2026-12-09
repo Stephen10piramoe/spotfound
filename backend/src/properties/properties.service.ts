@@ -140,6 +140,43 @@ export class PropertiesService {
       );
     }
 
+    let locationIds: string[] | undefined;
+
+    if (dto.locationId) {
+      const selectedLocation = await this.prisma.location.findUnique({
+        where: {
+          id: dto.locationId,
+        },
+        select: {
+          id: true,
+        },
+      });
+
+      if (!selectedLocation) {
+        throw new NotFoundException('Location not found.');
+      }
+
+      locationIds = [];
+      let currentLevelIds = [selectedLocation.id];
+
+      while (currentLevelIds.length > 0) {
+        locationIds.push(...currentLevelIds);
+
+        const children = await this.prisma.location.findMany({
+          where: {
+            parentId: {
+              in: currentLevelIds,
+            },
+          },
+          select: {
+            id: true,
+          },
+        });
+
+        currentLevelIds = children.map((child) => child.id);
+      }
+    }
+
     const where = {
       status: 'PUBLISHED' as const,
       ...(dto.keyword
@@ -158,7 +195,7 @@ export class PropertiesService {
             ],
           }
         : {}),
-      ...(dto.locationId ? { locationId: dto.locationId } : {}),
+      ...(locationIds ? { locationId: { in: locationIds } } : {}),
       ...(dto.propertyType ? { propertyType: dto.propertyType } : {}),
       ...(dto.rentalPeriod ? { rentalPeriod: dto.rentalPeriod } : {}),
       ...(dto.minBedrooms !== undefined

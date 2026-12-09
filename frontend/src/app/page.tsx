@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -130,6 +130,15 @@ export default function Home() {
           </Link>
 
           <div className="flex items-center gap-4">
+            {user?.roles.includes("LANDLORD") && (
+              <Link
+                href="/landlord/properties/new"
+                className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-800"
+              >
+                + Add Property
+              </Link>
+            )}
+
             <span className="hidden text-sm text-gray-600 sm:block">
               Welcome, {user?.firstName}
             </span>

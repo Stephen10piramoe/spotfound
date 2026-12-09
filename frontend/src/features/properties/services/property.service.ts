@@ -1,4 +1,6 @@
-﻿import type {
+import type {
+  CreatePropertyInput,
+  Property,
   PropertySearchParams,
   PropertySearchResponse,
 } from "../types/property.types";
@@ -86,4 +88,20 @@ export async function searchProperties(
   );
 
   return handleResponse<PropertySearchResponse>(response);
+}
+
+export async function createProperty(
+  input: CreatePropertyInput,
+): Promise<Property> {
+  const response = await fetch(API_BASE_URL, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(input),
+    cache: "no-store",
+  });
+
+  return handleResponse<Property>(response);
 }

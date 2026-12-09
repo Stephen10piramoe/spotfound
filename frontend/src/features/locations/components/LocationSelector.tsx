@@ -1,16 +1,54 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   getLocations,
+  getLocationHierarchy,
   getRegions,
 } from "../services/location.service";
-import type { Location } from "../types/location.types";
+import type {
+  Location,
+  LocationHierarchyItem,
+} from "../types/location.types";
 
 interface LocationSelectorProps {
   value?: string;
   onChange: (locationId: string) => void;
   disabled?: boolean;
+}
+
+interface LocationLevel {
+  parentId: string;
+  label: string;
+  locations: Location[];
+  selectedId: string;
+}
+
+function getLocationLabel(type: Location["type"]): string {
+  switch (type) {
+    case "REGION":
+      return "Region";
+    case "DISTRICT":
+      return "District";
+    case "CITY":
+      return "City";
+    case "MUNICIPALITY":
+      return "Municipality";
+    case "TOWN":
+      return "Town";
+    case "NEIGHBOURHOOD":
+      return "Neighbourhood";
+    default:
+      return "Location";
+  }
+}
+
+function getLevelLabel(locations: Location[]): string {
+  const labels = Array.from(
+    new Set(locations.map((location) => getLocationLabel(location.type))),
+  );
+
+  return labels.join(" / ");
 }
 
 export default function LocationSelector({
@@ -19,21 +57,20 @@ export default function LocationSelector({
   disabled = false,
 }: LocationSelectorProps) {
   const [regions, setRegions] = useState<Location[]>([]);
-  const [locations, setLocations] = useState<Location[]>([]);
   const [selectedRegion, setSelectedRegion] = useState("");
-  const [selectedLocation, setSelectedLocation] = useState(value);
-
+  const [levels, setLevels] = useState<LocationLevel[]>([]);
   const [loadingRegions, setLoadingRegions] = useState(true);
-  const [loadingLocations, setLoadingLocations] = useState(false);
+  const [loadingHierarchy, setLoadingHierarchy] = useState(false);
   const [error, setError] = useState("");
+
+  const requestVersion = useRef(0);
+  const lastEmittedValue = useRef<string | null>(null);
 
   useEffect(() => {
     let active = true;
 
     async function loadRegions() {
       try {
-        setError("");
-
         const data = await getRegions();
 
         if (active) {
@@ -60,54 +97,209 @@ export default function LocationSelector({
   useEffect(() => {
     let active = true;
 
-    async function loadLocations() {
-      if (!selectedRegion) {
-        setLocations([]);
+    async function restoreLocationHierarchy() {
+      if (loadingRegions) {
         return;
       }
 
-      try {
-        setLoadingLocations(true);
-        setError("");
+      if (lastEmittedValue.current === value) {
+        lastEmittedValue.current = null;
+        return;
+      }
 
-        const data = await getLocations({
-          parentId: selectedRegion,
+      const currentRequest = ++requestVersion.current;
+
+      if (!value) {
+        setSelectedRegion("");
+        setLevels([]);
+        setLoadingHierarchy(false);
+        setError("");
+        return;
+      }
+
+      setLoadingHierarchy(true);
+      setError("");
+
+      try {
+        const hierarchy: LocationHierarchyItem[] =
+          await getLocationHierarchy(value);
+
+        if (!active || currentRequest !== requestVersion.current) {
+          return;
+        }
+
+        const region = hierarchy.find(
+          (location) => location.type === "REGION",
+        );
+
+        if (!region) {
+          throw new Error("Selected location has no region.");
+        }
+
+        const childrenByParent = await Promise.all(
+          hierarchy.map((location) =>
+            getLocations({ parentId: location.id }),
+          ),
+        );
+
+        if (!active || currentRequest !== requestVersion.current) {
+          return;
+        }
+
+        const nextLevels: LocationLevel[] = [];
+
+        hierarchy.forEach((parent, index) => {
+          const children = childrenByParent[index];
+          const selectedChild = hierarchy[index + 1];
+
+          if (children.length > 0) {
+            nextLevels.push({
+              parentId: parent.id,
+              label: getLevelLabel(children),
+              locations: children,
+              selectedId: selectedChild?.id ?? "",
+            });
+          }
         });
 
-        if (active) {
-          setLocations(data);
-        }
+        setSelectedRegion(region.id);
+        setLevels(nextLevels);
       } catch {
-        if (active) {
-          setError("Unable to load locations. Please try again.");
+        if (active && currentRequest === requestVersion.current) {
+          setError("Unable to load the selected location hierarchy.");
+          setLevels([]);
         }
       } finally {
-        if (active) {
-          setLoadingLocations(false);
+        if (active && currentRequest === requestVersion.current) {
+          setLoadingHierarchy(false);
         }
       }
     }
 
-    void loadLocations();
+    void restoreLocationHierarchy();
 
     return () => {
       active = false;
     };
-  }, [selectedRegion]);
+  }, [value, loadingRegions]);
 
-  useEffect(() => {
-    setSelectedLocation(value);
-  }, [value]);
+  async function handleRegionChange(regionId: string) {
+    const currentRequest = ++requestVersion.current;
 
-  function handleRegionChange(regionId: string) {
+    lastEmittedValue.current = regionId;
+
     setSelectedRegion(regionId);
-    setSelectedLocation("");
-    onChange("");
+    setLevels([]);
+    setError("");
+
+    onChange(regionId);
+
+    if (!regionId) {
+      setLoadingHierarchy(false);
+      return;
+    }
+
+    setLoadingHierarchy(true);
+
+    try {
+      const children = await getLocations({
+        parentId: regionId,
+      });
+
+      if (currentRequest !== requestVersion.current) {
+        return;
+      }
+
+      if (children.length > 0) {
+        setLevels([
+          {
+            parentId: regionId,
+            label: getLevelLabel(children),
+            locations: children,
+            selectedId: "",
+          },
+        ]);
+      }
+    } catch {
+      if (currentRequest === requestVersion.current) {
+        setError("Unable to load locations. Please try again.");
+      }
+    } finally {
+      if (currentRequest === requestVersion.current) {
+        setLoadingHierarchy(false);
+      }
+    }
   }
 
-  function handleLocationChange(locationId: string) {
-    setSelectedLocation(locationId);
-    onChange(locationId);
+  async function handleLocationChange(
+    levelIndex: number,
+    locationId: string,
+  ) {
+    const selectedLevel = levels[levelIndex];
+
+    if (!selectedLevel) {
+      return;
+    }
+
+    const currentRequest = ++requestVersion.current;
+    const nextLocationId = locationId || selectedLevel.parentId;
+
+    lastEmittedValue.current = nextLocationId;
+
+    setError("");
+
+    const updatedLevels = levels.slice(0, levelIndex + 1);
+
+    updatedLevels[levelIndex] = {
+      ...selectedLevel,
+      selectedId: locationId,
+    };
+
+    setLevels(updatedLevels);
+    onChange(nextLocationId);
+
+    if (!locationId) {
+      setLoadingHierarchy(false);
+      return;
+    }
+
+    setLoadingHierarchy(true);
+
+    try {
+      const children = await getLocations({
+        parentId: locationId,
+      });
+
+      if (currentRequest !== requestVersion.current) {
+        return;
+      }
+
+      if (children.length > 0) {
+        setLevels((currentLevels) => {
+          if (currentRequest !== requestVersion.current) {
+            return currentLevels;
+          }
+
+          return [
+            ...updatedLevels,
+            {
+              parentId: locationId,
+              label: getLevelLabel(children),
+              locations: children,
+              selectedId: "",
+            },
+          ];
+        });
+      }
+    } catch {
+      if (currentRequest === requestVersion.current) {
+        setError("Unable to load child locations. Please try again.");
+      }
+    } finally {
+      if (currentRequest === requestVersion.current) {
+        setLoadingHierarchy(false);
+      }
+    }
   }
 
   return (
@@ -123,7 +315,9 @@ export default function LocationSelector({
         <select
           id="property-region"
           value={selectedRegion}
-          onChange={(event) => handleRegionChange(event.target.value)}
+          onChange={(event) =>
+            void handleRegionChange(event.target.value)
+          }
           disabled={disabled || loadingRegions}
           className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-gray-100"
         >
@@ -139,41 +333,36 @@ export default function LocationSelector({
         </select>
       </div>
 
-      <div className="grid gap-2">
-        <label
-          htmlFor="property-location"
-          className="text-sm font-medium text-gray-700"
-        >
-          District, city or municipality
-        </label>
+      {levels.map((level, index) => (
+        <div className="grid gap-2" key={level.parentId}>
+          <label
+            htmlFor={`property-location-${index}`}
+            className="text-sm font-medium text-gray-700"
+          >
+            {level.label}
+          </label>
 
-        <select
-          id="property-location"
-          value={selectedLocation}
-          onChange={(event) => handleLocationChange(event.target.value)}
-          disabled={
-            disabled ||
-            !selectedRegion ||
-            loadingLocations ||
-            locations.length === 0
-          }
-          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-gray-100"
-        >
-          <option value="">
-            {!selectedRegion
-              ? "Select a region first"
-              : loadingLocations
-                ? "Loading locations..."
-                : "Select district, city or municipality"}
-          </option>
-
-          {locations.map((location) => (
-            <option key={location.id} value={location.id}>
-              {location.name} ({location.type.toLowerCase()})
+          <select
+            id={`property-location-${index}`}
+            value={level.selectedId}
+            onChange={(event) =>
+              void handleLocationChange(index, event.target.value)
+            }
+            disabled={disabled || loadingHierarchy}
+            className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-gray-100"
+          >
+            <option value="">
+              {`Select ${level.label.toLowerCase()}`}
             </option>
-          ))}
-        </select>
-      </div>
+
+            {level.locations.map((location) => (
+              <option key={location.id} value={location.id}>
+                {location.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      ))}
 
       {error && (
         <p className="text-sm text-red-600 sm:col-span-2" role="alert">
