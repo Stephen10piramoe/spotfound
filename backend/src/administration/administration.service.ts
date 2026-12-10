@@ -321,6 +321,32 @@ export class AdministrationService {
         );
       }
 
+      const approvedImageCount = await transaction.propertyImage.count({
+        where: {
+          propertyId,
+          status: PropertyImageStatus.APPROVED,
+        },
+      });
+
+      const pendingImageCount = await transaction.propertyImage.count({
+        where: {
+          propertyId,
+          status: PropertyImageStatus.PENDING,
+        },
+      });
+
+      if (approvedImageCount === 0) {
+        throw new BadRequestException(
+          'Approve at least one property photo before approving this property.',
+        );
+      }
+
+      if (pendingImageCount > 0) {
+        throw new BadRequestException(
+          'Review all pending property photos before approving this property.',
+        );
+      }
+
       const updatedProperty = await transaction.property.update({
         where: {
           id: propertyId,
@@ -667,6 +693,7 @@ export class AdministrationService {
     };
   }
 }
+
 
 
 

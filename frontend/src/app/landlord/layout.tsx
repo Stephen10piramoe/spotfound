@@ -7,6 +7,10 @@ import { useAuth } from "@/features/authentication/context/AuthProvider";
 
 const navigation = [
   {
+    label: "Dashboard",
+    href: "/landlord",
+  },
+  {
     label: "Add a property",
     href: "/landlord/properties/new",
   },
@@ -90,7 +94,7 @@ export default function LandlordLayout({
 
           <nav className="mt-3 flex flex-wrap gap-2 lg:flex-col">
             {navigation.map((item) => {
-              const isActive = pathname.startsWith(item.href);
+              const isActive = item.href === "/landlord" ? pathname === "/landlord" : pathname.startsWith(item.href);
 
               return (
                 <Link

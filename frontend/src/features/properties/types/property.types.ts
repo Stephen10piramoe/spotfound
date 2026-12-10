@@ -1,4 +1,4 @@
-export type PropertyType =
+﻿export type PropertyType =
   | "ROOM"
   | "SELF_CONTAINED"
   | "APARTMENT"
@@ -12,6 +12,14 @@ export type RentalPeriod =
   | "WEEKLY"
   | "MONTHLY"
   | "YEARLY";
+
+export type PropertyStatus =
+  | "DRAFT"
+  | "PENDING_REVIEW"
+  | "PUBLISHED"
+  | "REJECTED"
+  | "RENTED"
+  | "ARCHIVED";
 
 export interface PropertyLocation {
   id: string;
@@ -35,12 +43,30 @@ export interface CloudinaryUploadSignature {
   signature: string;
   uploadUrl: string;
 }
+export type PropertyReviewDecision = "APPROVED" | "REJECTED";
+
+export type PropertyImageStatus = "PENDING" | "APPROVED" | "REJECTED";
+
+export interface PropertyReviewFeedback {
+  decision: PropertyReviewDecision;
+  comments: string | null;
+  reviewedAt: string;
+}
+
+export interface PropertyImageReviewFeedback {
+  decision: PropertyReviewDecision;
+  comments: string | null;
+  reviewedAt: string;
+}
+
 export interface PropertyImage {
   id: string;
   imageUrl: string;
   altText: string | null;
   displayOrder: number;
   isPrimary: boolean;
+  status: PropertyImageStatus;
+  reviews: PropertyImageReviewFeedback[];
 }
 
 export interface PropertyAmenity {
@@ -56,6 +82,7 @@ export interface Property {
   title: string;
   description: string;
   propertyType: PropertyType;
+  status: PropertyStatus;
   rentalAmount: string | number;
   currency: string;
   rentalPeriod: RentalPeriod | null;
@@ -70,6 +97,7 @@ export interface Property {
   location: PropertyLocation;
   images: PropertyImage[];
   amenities: PropertyAmenity[];
+  reviews: PropertyReviewFeedback[];
 }
 
 export interface PropertySearchParams {
@@ -113,3 +141,4 @@ export interface CreatePropertyInput {
   addressLine?: string;
   availableFrom?: string;
 }
+

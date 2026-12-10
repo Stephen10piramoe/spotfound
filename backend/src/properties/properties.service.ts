@@ -1,4 +1,4 @@
-import {
+﻿import {
   Injectable,
   NotFoundException,
   ForbiddenException,
@@ -363,11 +363,25 @@ export class PropertiesService {
           orderBy: {
             displayOrder: 'asc',
           },
+          include: {
+            reviews: {
+              orderBy: {
+                reviewedAt: 'desc',
+              },
+              take: 1,
+            },
+          },
         },
         amenities: {
           include: {
             amenity: true,
           },
+        },
+        reviews: {
+          orderBy: {
+            reviewedAt: 'desc',
+          },
+          take: 1,
         },
       },
       orderBy: {
@@ -496,11 +510,10 @@ export class PropertiesService {
 
     if (
       property.status !== PropertyStatus.DRAFT &&
-      property.status !== PropertyStatus.REJECTED &&
-      property.status !== PropertyStatus.PUBLISHED
+      property.status !== PropertyStatus.REJECTED
     ) {
       throw new BadRequestException(
-        'Images can only be uploaded to draft, rejected, or published properties.',
+        'Images can only be uploaded to draft or rejected properties. Published properties cannot be changed directly.',
       );
     }
 
@@ -555,10 +568,7 @@ export class PropertiesService {
         altText: dto.altText?.trim(),
         displayOrder: imageCount,
         isPrimary: false,
-        status:
-          property.status === PropertyStatus.PUBLISHED
-            ? PropertyImageStatus.PENDING
-            : PropertyImageStatus.APPROVED,
+        status: PropertyImageStatus.PENDING,
       },
     });
   }
@@ -596,16 +606,21 @@ export class PropertiesService {
       );
     }
 
-    const approvedImageCount = await this.prisma.propertyImage.count({
+    const eligibleImageCount = await this.prisma.propertyImage.count({
       where: {
         propertyId,
-        status: PropertyImageStatus.APPROVED,
+        status: {
+          in: [
+            PropertyImageStatus.PENDING,
+            PropertyImageStatus.APPROVED,
+          ],
+        },
       },
     });
 
-    if (approvedImageCount === 0) {
+    if (eligibleImageCount === 0) {
       throw new BadRequestException(
-        'Upload at least one approved property photo before submitting for review.',
+        'Upload at least one property photo before submitting for review.',
       );
     }
     return this.prisma.property.update({
@@ -621,3 +636,5 @@ export class PropertiesService {
     });
   }
 }
+
+

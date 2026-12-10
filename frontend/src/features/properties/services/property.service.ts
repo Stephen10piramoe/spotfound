@@ -108,6 +108,25 @@ export async function createProperty(
   return handleResponse<Property>(response);
 }
 
+export async function updateProperty(
+  propertyId: string,
+  input: Partial<CreatePropertyInput>,
+): Promise<Property> {
+  const response = await fetch(
+    `${API_BASE_URL}/${encodeURIComponent(propertyId)}`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(input),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<Property>(response);
+}
 export async function createImageUploadSignature(
   propertyId: string,
 ): Promise<CloudinaryUploadSignature> {
@@ -210,4 +229,16 @@ export async function submitPropertyForReview(
   );
 
   return handleResponse<Property>(response);
+}
+
+export async function getMyProperties(): Promise<Property[]> {
+  const response = await fetch(`${API_BASE_URL}/my-properties`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  });
+
+  return handleResponse<Property[]>(response);
 }
