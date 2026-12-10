@@ -6,6 +6,7 @@ import {
   createImageUploadSignature,
   uploadImageToCloudinary,
   registerPropertyImage,
+  submitPropertyForReview,
 } from "@/features/properties/services/property.service";
 import type {
   CreatePropertyInput,
@@ -64,6 +65,8 @@ export default function NewPropertyPage() {
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
   const [imageError, setImageError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [savedPropertyId, setSavedPropertyId] = useState("");
   const [isUploadingImages, setIsUploadingImages] = useState(false);
@@ -178,6 +181,49 @@ export default function NewPropertyPage() {
       setIsUploadingImages(false);
     }
   }
+  async function handleSubmitForReview() {
+    if (
+      !savedPropertyId ||
+      selectedImages.length === 0 ||
+      isUploadingImages ||
+      isSubmitting ||
+      isSubmitted
+    ) {
+      return;
+    }
+
+    const allImagesUploaded = selectedImages.every(
+      (_, index) => imageUploadStatuses[index] === "Uploaded",
+    );
+
+    if (!allImagesUploaded) {
+      setFeedback(
+        "Please upload all selected photos successfully before submitting.",
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+    setFeedback("");
+
+    try {
+      await submitPropertyForReview(savedPropertyId);
+
+      setIsSubmitted(true);
+      setFeedback(
+        "Property submitted successfully. It is now awaiting administrator review.",
+      );
+    } catch (error) {
+      setFeedback(
+        error instanceof Error
+          ? error.message
+          : "Unable to submit the property. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   async function handleSaveDraft(
     event: React.FormEvent<HTMLFormElement>,
   ) {
@@ -543,7 +589,7 @@ export default function NewPropertyPage() {
               type="file"
               accept="image/jpeg,image/png,image/webp,image/avif"
               multiple
-              disabled={Boolean(savedPropertyId) || isUploadingImages}
+              disabled={Boolean(savedPropertyId) || isUploadingImages || isSubmitted}
               onChange={handleImageSelection}
               className="sr-only"
             />
@@ -591,7 +637,7 @@ export default function NewPropertyPage() {
               <button
                 type="button"
                 onClick={handleUploadImages}
-                disabled={!savedPropertyId || isUploadingImages || selectedImages.every((_, index) => imageUploadStatuses[index] === "Uploaded")}
+                disabled={!savedPropertyId || isUploadingImages || isSubmitted || selectedImages.every((_, index) => imageUploadStatuses[index] === "Uploaded")}
                 className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isUploadingImages ? "Uploading photos..." : "Upload selected photos"}
@@ -627,10 +673,24 @@ export default function NewPropertyPage() {
 
             <button
               type="button"
-              disabled
-              className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white opacity-50"
+              onClick={handleSubmitForReview}
+              disabled={
+                !savedPropertyId ||
+                selectedImages.length === 0 ||
+                !selectedImages.every(
+                  (_, index) => imageUploadStatuses[index] === "Uploaded",
+                ) ||
+                isUploadingImages ||
+                isSubmitting ||
+                isSubmitted
+              }
+              className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Submit for review
+              {isSubmitting
+                ? "Submitting..."
+                : isSubmitted
+                  ? "Submitted for review"
+                  : "Submit for review"}
             </button>
           </div>
 

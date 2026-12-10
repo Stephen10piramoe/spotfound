@@ -195,3 +195,19 @@ export async function registerPropertyImage(
 
   return handleResponse<PropertyImage>(response);
 }
+export async function submitPropertyForReview(
+  propertyId: string,
+): Promise<Property> {
+  const response = await fetch(
+    `${API_BASE_URL}/${encodeURIComponent(propertyId)}/submit`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<Property>(response);
+}

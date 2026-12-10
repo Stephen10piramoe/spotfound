@@ -596,6 +596,18 @@ export class PropertiesService {
       );
     }
 
+    const approvedImageCount = await this.prisma.propertyImage.count({
+      where: {
+        propertyId,
+        status: PropertyImageStatus.APPROVED,
+      },
+    });
+
+    if (approvedImageCount === 0) {
+      throw new BadRequestException(
+        'Upload at least one approved property photo before submitting for review.',
+      );
+    }
     return this.prisma.property.update({
       where: {
         id: propertyId,
