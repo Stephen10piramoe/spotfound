@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { createProperty } from "@/features/properties/services/property.service";
+import {
+  createProperty,
+  createImageUploadSignature,
+  uploadImageToCloudinary,
+  registerPropertyImage,
+} from "@/features/properties/services/property.service";
 import type {
   CreatePropertyInput,
   PropertyType,
@@ -61,6 +66,9 @@ export default function NewPropertyPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [savedPropertyId, setSavedPropertyId] = useState("");
+  const [isUploadingImages, setIsUploadingImages] = useState(false);
+  const [imageUploadStatuses, setImageUploadStatuses] = useState<Record<number, string>>({});
+  const [uploadedPublicIds, setUploadedPublicIds] = useState<Record<number, string>>({});
 
   function handleImageSelection(
     event: React.ChangeEvent<HTMLInputElement>,
@@ -98,6 +106,78 @@ export default function NewPropertyPage() {
     setSelectedImages(files);
   }
 
+  async function handleUploadImages() {
+    if (!savedPropertyId || selectedImages.length === 0 || isUploadingImages) {
+      return;
+    }
+
+    setIsUploadingImages(true);
+    setFeedback("");
+
+    let successfulUploads = 0;
+    let failedUploads = 0;
+
+    try {
+      for (let index = 0; index < selectedImages.length; index++) {
+        if (imageUploadStatuses[index] === "Uploaded") {
+          successfulUploads++;
+          continue;
+        }
+
+        const file = selectedImages[index];
+
+        try {
+          setImageUploadStatuses((current) => ({
+            ...current,
+            [index]: "Uploading",
+          }));
+
+          let publicId = uploadedPublicIds[index];
+
+          if (!publicId) {
+            const signature = await createImageUploadSignature(savedPropertyId);
+            const uploadedImage = await uploadImageToCloudinary(file, signature);
+
+            publicId = uploadedImage.publicId;
+
+            setUploadedPublicIds((current) => ({
+              ...current,
+              [index]: publicId,
+            }));
+          }
+
+          setImageUploadStatuses((current) => ({
+            ...current,
+            [index]: "Registering",
+          }));
+
+          await registerPropertyImage(savedPropertyId, publicId);
+
+          setImageUploadStatuses((current) => ({
+            ...current,
+            [index]: "Uploaded",
+          }));
+
+          successfulUploads++;
+        } catch (error) {
+          failedUploads++;
+
+          setImageUploadStatuses((current) => ({
+            ...current,
+            [index]: "Failed",
+          }));
+
+          console.error(`Image upload failed for ${file.name}:`, error);
+        }
+      }
+
+      setFeedback(
+        `${successfulUploads} photo(s) uploaded successfully. ${failedUploads} photo(s) failed. You can retry failed photos.`,
+      );
+    } finally {
+      setIsUploadingImages(false);
+    }
+  }
   async function handleSaveDraft(
     event: React.FormEvent<HTMLFormElement>,
   ) {
@@ -463,6 +543,7 @@ export default function NewPropertyPage() {
               type="file"
               accept="image/jpeg,image/png,image/webp,image/avif"
               multiple
+              disabled={Boolean(savedPropertyId) || isUploadingImages}
               onChange={handleImageSelection}
               className="sr-only"
             />
@@ -490,9 +571,37 @@ export default function NewPropertyPage() {
                     <span className="shrink-0 text-xs text-slate-500">
                       {(file.size / (1024 * 1024)).toFixed(2)} MB
                     </span>
+                    <span className={`shrink-0 text-xs font-semibold ${
+                      imageUploadStatuses[index] === "Uploaded"
+                        ? "text-green-600"
+                        : imageUploadStatuses[index] === "Failed"
+                          ? "text-red-600"
+                          : "text-slate-500"
+                    }`}>
+                      {imageUploadStatuses[index] ?? (savedPropertyId ? "Ready to upload" : "Waiting for draft")}
+                    </span>
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {selectedImages.length > 0 && (
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={handleUploadImages}
+                disabled={!savedPropertyId || isUploadingImages || selectedImages.every((_, index) => imageUploadStatuses[index] === "Uploaded")}
+                className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isUploadingImages ? "Uploading photos..." : "Upload selected photos"}
+              </button>
+
+              {!savedPropertyId && (
+                <p className="mt-2 text-xs text-slate-500">
+                  Save the property as a draft before uploading its photos.
+                </p>
+              )}
             </div>
           )}
         </section>
@@ -503,8 +612,8 @@ export default function NewPropertyPage() {
           </h2>
 
           <p className="mt-2 text-sm leading-6 text-slate-500">
-            Once the form is connected, you will be able to save your
-            property as a draft or submit it for administrator review.
+            Your property is saved as a draft. Upload its photos before continuing with
+            the administrator review process.
           </p>
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-end">
@@ -531,7 +640,7 @@ export default function NewPropertyPage() {
             </p>
           )}
           <p className="mt-3 text-right text-xs text-slate-400">
-            Saving creates a draft. Photo uploads and review submission will be connected separately.
+            Save your draft first, then upload the selected photos.
           </p>
         </section>
       </form>

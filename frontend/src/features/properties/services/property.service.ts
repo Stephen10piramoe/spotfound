@@ -1,6 +1,8 @@
 import type {
+  CloudinaryUploadSignature,
   CreatePropertyInput,
   Property,
+  PropertyImage,
   PropertySearchParams,
   PropertySearchResponse,
 } from "../types/property.types";
@@ -104,4 +106,92 @@ export async function createProperty(
   });
 
   return handleResponse<Property>(response);
+}
+
+export async function createImageUploadSignature(
+  propertyId: string,
+): Promise<CloudinaryUploadSignature> {
+  const response = await fetch(
+    `${API_BASE_URL}/${encodeURIComponent(propertyId)}/images/signature`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<CloudinaryUploadSignature>(response);
+}
+
+interface CloudinaryUploadResponse {
+  public_id: string;
+  secure_url: string;
+}
+
+export async function uploadImageToCloudinary(
+  file: File,
+  signature: CloudinaryUploadSignature,
+): Promise<{ publicId: string; imageUrl: string }> {
+  const formData = new FormData();
+
+  formData.append("file", file);
+  formData.append("api_key", signature.apiKey);
+  formData.append("timestamp", String(signature.timestamp));
+  formData.append("public_id", signature.publicId);
+  formData.append("signature", signature.signature);
+
+  const response = await fetch(signature.uploadUrl, {
+    method: "POST",
+    body: formData,
+  });
+
+  const result = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    throw new Error(
+      result?.error?.message ?? "Cloudinary image upload failed.",
+    );
+  }
+
+  const uploadResult = result as CloudinaryUploadResponse;
+
+  if (
+    uploadResult.public_id !== signature.publicId ||
+    !uploadResult.secure_url?.startsWith("https://")
+  ) {
+    throw new Error(
+      "Cloudinary returned an unexpected image response.",
+    );
+  }
+
+  return {
+    publicId: uploadResult.public_id,
+    imageUrl: uploadResult.secure_url,
+  };
+}
+
+export async function registerPropertyImage(
+  propertyId: string,
+  publicId: string,
+  altText?: string,
+): Promise<PropertyImage> {
+  const response = await fetch(
+    `${API_BASE_URL}/${encodeURIComponent(propertyId)}/images`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        publicId,
+        ...(altText?.trim() ? { altText: altText.trim() } : {}),
+      }),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<PropertyImage>(response);
 }

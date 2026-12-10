@@ -1,4 +1,4 @@
-﻿export type PropertyType =
+export type PropertyType =
   | "ROOM"
   | "SELF_CONTAINED"
   | "APARTMENT"
@@ -26,6 +26,15 @@ export interface PropertyLocation {
   parentId: string | null;
 }
 
+export interface CloudinaryUploadSignature {
+  cloudName: string;
+  apiKey: string;
+  timestamp: number;
+  folder: string;
+  publicId: string;
+  signature: string;
+  uploadUrl: string;
+}
 export interface PropertyImage {
   id: string;
   imageUrl: string;
