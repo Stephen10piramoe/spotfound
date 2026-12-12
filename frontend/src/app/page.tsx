@@ -1,5 +1,6 @@
-import NotificationBell from "@/features/notifications/components/NotificationBell";
 "use client";
+
+import NotificationBell from "@/features/notifications/components/NotificationBell";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";

@@ -1,4 +1,4 @@
-﻿import {
+import {
   CanActivate,
   ExecutionContext,
   Injectable,
@@ -12,8 +12,6 @@ interface JwtPayload {
 }
 
 interface AuthenticatedRequest {
-  method: string;
-  url: string;
   headers: {
     authorization?: string;
   };
@@ -38,13 +36,6 @@ export class JwtAuthGuard implements CanActivate {
 
     const authorization = request.headers.authorization;
     const match = authorization?.match(/^Bearer\s+(\S+)$/i);
-
-    console.log('[JWT AUTH DIAGNOSTIC]', {
-      method: request.method,
-      url: request.url,
-      authorizationHeaderPresent: Boolean(authorization),
-      bearerFormatMatched: Boolean(match),
-    });
 
     if (!match) {
       throw new UnauthorizedException(

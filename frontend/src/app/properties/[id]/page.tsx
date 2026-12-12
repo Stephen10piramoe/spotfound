@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useAuth } from "@/features/authentication/context/AuthProvider";
 
 import type { Property, PropertyImage } from "@/features/properties/types/property.types";
-import { createInspectionRequest } from "@/features/properties/services/property.service";
+import { createInspectionRequest, recordPropertyView } from "@/features/properties/services/property.service";
 
 const API_BASE_URL = "/api/properties";
 
@@ -121,16 +121,7 @@ function PropertyDetailsContent() {
 
     recordedPropertyId.current = property.id;
 
-    void fetch(
-      `${API_BASE_URL}/${encodeURIComponent(property.id)}/view`,
-      {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-        },
-        cache: "no-store",
-      },
-    ).catch(() => {
+    void recordPropertyView(property.id).catch(() => {
       // Viewing history must never prevent access to property details.
     });
   }, [property?.id, isTenant, authLoading]);

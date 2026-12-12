@@ -87,8 +87,8 @@ export default function NotificationsPage() {
     loadNotifications,
   ]);
 
-  async function handleMarkRead(notification: AppNotification) {
-    if (busyId) return;
+  async function handleMarkRead(notification: AppNotification): Promise<boolean> {
+    if (busyId) return false;
 
     setBusyId(notification.id);
     setError("");
@@ -110,12 +110,15 @@ export default function NotificationsPage() {
           ),
         };
       });
+
+      return true;
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
           : "Unable to mark this notification as read.",
       );
+      return false;
     } finally {
       setBusyId(null);
     }
@@ -182,30 +185,41 @@ export default function NotificationsPage() {
     try {
       await deleteNotification(notificationId);
 
+      const deleted = result?.data.find(
+        (item) => item.id === notificationId,
+      );
+
+      const remainingTotal = Math.max(
+        0,
+        (result?.pagination.total ?? 0) - 1,
+      );
+
+      const pageSize = result?.pagination.limit ?? 20;
+      const remainingPages = Math.ceil(remainingTotal / pageSize);
+
       setResult((current) => {
         if (!current) return current;
 
-        const deleted = current.data.find(
-          (item) => item.id === notificationId,
-        );
-
-        const remaining = current.data.filter(
-          (item) => item.id !== notificationId,
-        );
-
         return {
           ...current,
-          data: remaining,
+          data: current.data.filter(
+            (item) => item.id !== notificationId,
+          ),
           unreadCount: Math.max(
             0,
             current.unreadCount - (deleted && !deleted.isRead ? 1 : 0),
           ),
           pagination: {
             ...current.pagination,
-            total: Math.max(0, current.pagination.total - 1),
+            total: remainingTotal,
+            totalPages: remainingPages,
           },
         };
       });
+
+      if (page > Math.max(1, remainingPages)) {
+        setPage(Math.max(1, remainingPages));
+      }
     } catch (err) {
       setError(
         err instanceof Error
@@ -379,10 +393,17 @@ export default function NotificationsPage() {
                       {notification.link && (
                         <Link
                           href={notification.link}
-                          onClick={() => {
+                          onClick={async (event) => {
+                            event.preventDefault();
+
+                            if (busyId) return;
+
                             if (!notification.isRead) {
-                              void handleMarkRead(notification);
+                              const marked = await handleMarkRead(notification);
+                              if (!marked) return;
                             }
+
+                            router.push(notification.link!);
                           }}
                           className="mt-3 inline-flex text-sm font-semibold text-blue-700 hover:text-blue-900"
                         >

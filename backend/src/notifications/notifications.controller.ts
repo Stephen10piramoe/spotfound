@@ -63,6 +63,7 @@ export class NotificationsController {
       notificationId,
     );
   }
+
   @Patch('read-all')
   @HttpCode(HttpStatus.OK)
   async markAllAsRead(

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -617,7 +617,7 @@ export default function TenantRentalDealsPage() {
 
                             <p className="mt-1 text-xs text-gray-400">
                               {entry.actor.firstName} {entry.actor.lastName}
-                              {" Â· "}
+                              {" · "}
                               {formatDate(entry.createdAt)}
                             </p>
                           </div>

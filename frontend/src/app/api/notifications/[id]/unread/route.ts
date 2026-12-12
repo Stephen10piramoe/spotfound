@@ -1,44 +1,48 @@
-import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 
-const API_URL = process.env.BACKEND_API_URL ?? "http://localhost:3001";
+const BACKEND_API_URL =
+  process.env.BACKEND_API_URL ?? "http://localhost:3001";
+
+type RouteContext = {
+  params: Promise<{ id: string }>;
+};
 
 export async function PATCH(
-  _request: NextRequest,
-  context: { params: Promise<{ id: string }> },
+  _request: Request,
+  context: RouteContext,
 ) {
+  const token = (await cookies()).get("spotfound_session")?.value;
+
+  if (!token) {
+    return NextResponse.json(
+      { message: "You are not authenticated." },
+      { status: 401 },
+    );
+  }
+
+  const { id } = await context.params;
+
   try {
-    const { id } = await context.params;
-    const cookieStore = await cookies();
-    const token = cookieStore.get("spotfound_session")?.value;
-
-    if (!token) {
-      return NextResponse.json(
-        { message: "Authentication required." },
-        { status: 401 },
-      );
-    }
-
     const response = await fetch(
-      `${API_URL}/notifications/${encodeURIComponent(id)}/unread`,
+      `${BACKEND_API_URL}/notifications/${encodeURIComponent(id)}/unread`,
       {
         method: "PATCH",
         headers: {
+          Accept: "application/json",
           Authorization: `Bearer ${token}`,
         },
         cache: "no-store",
       },
     );
 
-    const data = await response.json();
-
-    return NextResponse.json(data, {
+    return NextResponse.json(await response.json(), {
       status: response.status,
     });
   } catch {
     return NextResponse.json(
-      { message: "Unable to update notification." },
-      { status: 500 },
+      { message: "Unable to update this notification." },
+      { status: 502 },
     );
   }
 }
