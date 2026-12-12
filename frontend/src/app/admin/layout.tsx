@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/features/authentication/context/AuthProvider";
+import NotificationBell from "@/features/notifications/components/NotificationBell";
 
 const navigation = [
   {
@@ -21,6 +22,14 @@ const navigation = [
   {
     label: "User management",
     href: "/admin/users",
+  },
+  {
+    label: "Inspection requests",
+    href: "/admin/inspection-requests",
+  },
+  {
+    label: "Rental deal management",
+    href: "/admin/rental-deals",
   },
   {
     label: "Commission management",
@@ -154,12 +163,18 @@ export default function AdminLayout({
 
       <div className="min-w-0 flex-1 lg:ml-64">
         <header className="border-b border-slate-200 bg-white px-5 py-4 sm:px-8">
-          <p className="text-sm font-medium text-slate-500">
-            SpotFound Administration
-          </p>
-          <p className="mt-1 text-lg font-semibold text-slate-900">
-            Platform management
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-medium text-slate-500">
+                SpotFound Administration
+              </p>
+              <p className="mt-1 text-lg font-semibold text-slate-900">
+                Platform management
+              </p>
+            </div>
+
+            <NotificationBell />
+          </div>
         </header>
 
         <main className="min-h-[calc(100vh-85px)] px-4 py-6 sm:px-8 sm:py-8">

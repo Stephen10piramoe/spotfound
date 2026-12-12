@@ -9,18 +9,29 @@ import {
   PropertyImageStatus,
   PropertyReviewDecision,
   PropertyStatus,
+  RentalDealStatus,
+  RentalDealResolution,
+  InspectionRequestStatus,
 } from '../generated/prisma/client';
 import { PrismaService } from '../database/prisma.service';
+import { NotificationsService } from '../notifications/notifications.service';
+import { NotificationType } from '../generated/prisma/client';
 import { SearchUsersDto } from './dto/search-users.dto';
 import { UpdateCommissionSettingsDto } from './dto/update-commission-settings.dto';
 import { SearchCommissionsDto } from './dto/search-commissions.dto';
 import { MarkCommissionPaidDto } from './dto/mark-commission-paid.dto';
 import { WaiveCommissionDto } from './dto/waive-commission.dto';
+import { SearchRentalDealsDto } from './dto/search-rental-deals.dto';
+import { ResolveRentalDisputeDto } from './dto/resolve-rental-dispute.dto';
+import { SearchInspectionRequestsDto } from './dto/search-inspection-requests.dto';
 import { Prisma } from '../generated/prisma/client';
 
 @Injectable()
 export class AdministrationService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notificationsService: NotificationsService,
+  ) {}
 
   async findUsers(dto: SearchUsersDto) {
     const page = dto.page ?? 1;
@@ -849,7 +860,7 @@ export class AdministrationService {
       );
     }
 
-    return this.prisma.commissionRecord.findUnique({
+    const updatedCommission = await this.prisma.commissionRecord.findUnique({
       where: { id: commissionId },
       include: {
         paidBy: {
@@ -876,7 +887,38 @@ export class AdministrationService {
           },
         },
       },
-    });
+
+    if (updatedCommission?.rentalDeal) {
+      const recipients = [
+        {
+          userId: updatedCommission.rentalDeal.tenantId,
+          link: '/tenant/rental-deals',
+        },
+        {
+          userId: updatedCommission.rentalDeal.landlordId,
+          link: '/landlord/rental-deals',
+        },
+      ];
+
+      for (const recipient of recipients) {
+        try {
+          await this.notificationsService.createNotification({
+            userId: recipient.userId,
+            type: NotificationType.COMMISSION_UPDATE,
+            title: 'Commission marked as paid',
+            message: `The administrator has marked the commission as paid for ${updatedCommission.rentalDeal.property.title}. Commission: ${updatedCommission.currency} ${updatedCommission.commissionAmount}.`,
+            link: recipient.link,
+          });
+        } catch (error) {
+          console.error(
+            `Failed to send commission notification to ${recipient.userId}:`,
+            error,
+          );
+        }
+      }
+    }
+
+    return updatedCommission;    });
   }
 
   async waiveCommission(
@@ -921,7 +963,7 @@ export class AdministrationService {
       );
     }
 
-    return this.prisma.commissionRecord.findUnique({
+    const updatedCommission = await this.prisma.commissionRecord.findUnique({
       where: { id: commissionId },
       include: {
         paidBy: {
@@ -948,7 +990,38 @@ export class AdministrationService {
           },
         },
       },
-    });
+
+    if (updatedCommission?.rentalDeal) {
+      const recipients = [
+        {
+          userId: updatedCommission.rentalDeal.tenantId,
+          link: '/tenant/rental-deals',
+        },
+        {
+          userId: updatedCommission.rentalDeal.landlordId,
+          link: '/landlord/rental-deals',
+        },
+      ];
+
+      for (const recipient of recipients) {
+        try {
+          await this.notificationsService.createNotification({
+            userId: recipient.userId,
+            type: NotificationType.COMMISSION_UPDATE,
+            title: 'Commission waived',
+            message: `The administrator has waived the commission for ${updatedCommission.rentalDeal.property.title}. Commission: ${updatedCommission.currency} ${updatedCommission.commissionAmount}.`,
+            link: recipient.link,
+          });
+        } catch (error) {
+          console.error(
+            `Failed to send commission notification to ${recipient.userId}:`,
+            error,
+          );
+        }
+      }
+    }
+
+    return updatedCommission;    });
   }
   async getDashboardStats() {
     const [
@@ -1040,8 +1113,387 @@ export class AdministrationService {
       },
     };
   }
+
+  async findRentalDeals(dto: SearchRentalDealsDto) {
+    const page = dto.page ?? 1;
+    const limit = dto.limit ?? 20;
+    const skip = (page - 1) * limit;
+
+    const conditions: Prisma.RentalDealWhereInput[] = [];
+
+    if (dto.status) {
+      conditions.push({ status: dto.status });
+    }
+
+    if (dto.keyword?.trim()) {
+      const keyword = dto.keyword.trim();
+
+      conditions.push({
+        OR: [
+          { id: { contains: keyword } },
+          { property: { title: { contains: keyword } } },
+          { property: { addressLine: { contains: keyword } } },
+          { tenant: { firstName: { contains: keyword } } },
+          { tenant: { lastName: { contains: keyword } } },
+          { tenant: { email: { contains: keyword } } },
+          { tenant: { phone: { contains: keyword } } },
+          { landlord: { firstName: { contains: keyword } } },
+          { landlord: { lastName: { contains: keyword } } },
+          { landlord: { email: { contains: keyword } } },
+          { landlord: { phone: { contains: keyword } } },
+        ],
+      });
+    }
+
+    const where: Prisma.RentalDealWhereInput =
+      conditions.length > 0 ? { AND: conditions } : {};
+
+    const [data, total] = await Promise.all([
+      this.prisma.rentalDeal.findMany({
+        where,
+        skip,
+        take: limit,
+        orderBy: { createdAt: 'desc' },
+        include: {
+          property: {
+            select: {
+              id: true,
+              title: true,
+              addressLine: true,
+              status: true,
+              rentalAmount: true,
+              currency: true,
+              rentalPeriod: true,
+            },
+          },
+          tenant: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+              phone: true,
+            },
+          },
+          landlord: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+              phone: true,
+            },
+          },
+          inspectionRequest: {
+            select: {
+              id: true,
+              preferredDateTime: true,
+              status: true,
+            },
+          },
+          commission: true,
+          disputeResolvedBy: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+            },
+          },
+          history: {
+            orderBy: { createdAt: 'desc' },
+            include: {
+              actor: {
+                select: {
+                  id: true,
+                  firstName: true,
+                  lastName: true,
+                },
+              },
+            },
+          },
+        },
+      }),
+      this.prisma.rentalDeal.count({ where }),
+    ]);
+
+    return {
+      data,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
+  }
+
+  async resolveRentalDispute(
+    administratorId: string,
+    dealId: string,
+    dto: ResolveRentalDisputeDto,
+  ) {
+    const existingDeal = await this.prisma.rentalDeal.findUnique({
+      where: { id: dealId },
+      select: {
+        id: true,
+        status: true,
+        disputeResolvedAt: true,
+      },
+    });
+
+    if (!existingDeal) {
+      throw new NotFoundException('Rental deal not found.');
+    }
+
+    if (
+      existingDeal.status !== RentalDealStatus.DISPUTED ||
+      existingDeal.disputeResolvedAt
+    ) {
+      throw new BadRequestException(
+        'Only unresolved disputed rental deals can be resolved.',
+      );
+    }
+
+    const reason = dto.reason.trim();
+
+    const resolvedDeal = await this.prisma.$transaction(async (tx) => {
+      const update = await tx.rentalDeal.updateMany({
+        where: {
+          id: dealId,
+          status: RentalDealStatus.DISPUTED,
+          disputeResolvedAt: null,
+        },
+        data: {
+          status: RentalDealStatus.RESOLVED,
+          disputeResolution: dto.resolution,
+          disputeResolutionReason: reason,
+          disputeResolvedAt: new Date(),
+          disputeResolvedById: administratorId,
+        },
+      });
+
+      if (update.count !== 1) {
+        throw new BadRequestException(
+          'This dispute has already been resolved or its status has changed. Refresh and try again.',
+        );
+      }
+
+      await tx.rentalDealHistory.create({
+        data: {
+          rentalDealId: dealId,
+          actorId: administratorId,
+          previousStatus: RentalDealStatus.DISPUTED,
+          newStatus: RentalDealStatus.RESOLVED,
+          action: 'DISPUTE_RESOLVED',
+          description: `Resolution: ${dto.resolution}. Reason: ${reason}`,
+        },
+      });
+
+      return tx.rentalDeal.findUnique({
+        where: { id: dealId },
+        include: {
+          property: {
+            select: {
+              id: true,
+              title: true,
+              addressLine: true,
+              status: true,
+            },
+          },
+          tenant: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+              phone: true,
+            },
+          },
+          landlord: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+              phone: true,
+            },
+          },
+          disputeResolvedBy: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+            },
+          },
+          history: {
+            orderBy: { createdAt: 'desc' },
+            include: {
+              actor: {
+                select: {
+                  id: true,
+                  firstName: true,
+                  lastName: true,
+                },
+              },
+            },
+          },
+        },
+      });
+    });
+
+    if (resolvedDeal) {
+      const resolutionLabel =
+        dto.resolution === 'UPHOLD_DEAL'
+          ? 'the rental agreement has been upheld'
+          : 'the rental agreement has been cancelled';
+
+      const message =
+        `The administrator has resolved the dispute concerning ${resolvedDeal.property.title}: ${resolutionLabel}. Decision: ${reason}`;
+
+      for (const userId of [
+        resolvedDeal.tenantId,
+        resolvedDeal.landlordId,
+      ]) {
+        try {
+          await this.notificationsService.createNotification({
+            userId,
+            type: NotificationType.RENTAL_DEAL_RESOLUTION,
+            title: 'Rental dispute resolved',
+            message,
+            link: userId === resolvedDeal.tenantId
+              ? '/tenant/rental-deals'
+              : '/landlord/rental-deals',
+          });
+        } catch (error) {
+          console.error(
+            `Failed to notify user ${userId} about rental dispute resolution:`,
+            error,
+          );
+        }
+      }
+    }
+
+    return resolvedDeal;
+  }
+  async findInspectionRequests(dto: SearchInspectionRequestsDto) {
+    const page = dto.page ?? 1;
+    const limit = dto.limit ?? 20;
+    const skip = (page - 1) * limit;
+
+    const conditions: Prisma.InspectionRequestWhereInput[] = [];
+
+    if (dto.status) {
+      conditions.push({ status: dto.status });
+    }
+
+    if (dto.keyword?.trim()) {
+      const keyword = dto.keyword.trim();
+
+      conditions.push({
+        OR: [
+          { id: { contains: keyword } },
+          {
+            property: {
+              is: {
+                OR: [
+                  { title: { contains: keyword } },
+                  { addressLine: { contains: keyword } },
+                ],
+              },
+            },
+          },
+          {
+            tenant: {
+              is: {
+                OR: [
+                  { firstName: { contains: keyword } },
+                  { lastName: { contains: keyword } },
+                  { email: { contains: keyword } },
+                  { phone: { contains: keyword } },
+                ],
+              },
+            },
+          },
+          {
+            landlord: {
+              is: {
+                OR: [
+                  { firstName: { contains: keyword } },
+                  { lastName: { contains: keyword } },
+                  { email: { contains: keyword } },
+                  { phone: { contains: keyword } },
+                ],
+              },
+            },
+          },
+        ],
+      });
+    }
+
+    const where: Prisma.InspectionRequestWhereInput =
+      conditions.length > 0 ? { AND: conditions } : {};
+
+    const [data, total] = await Promise.all([
+      this.prisma.inspectionRequest.findMany({
+        where,
+        skip,
+        take: limit,
+        orderBy: { createdAt: 'desc' },
+        include: {
+          property: {
+            select: {
+              id: true,
+              title: true,
+              addressLine: true,
+              status: true,
+              rentalAmount: true,
+              currency: true,
+              rentalPeriod: true,
+            },
+          },
+          tenant: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+              phone: true,
+            },
+          },
+          landlord: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+              phone: true,
+            },
+          },
+          rentalDeal: {
+            select: {
+              id: true,
+              status: true,
+              rentalAmount: true,
+              currency: true,
+              rentalPeriod: true,
+            },
+          },
+        },
+      }),
+      this.prisma.inspectionRequest.count({ where }),
+    ]);
+
+    return {
+      data,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
+  }
 }
-
-
-
 

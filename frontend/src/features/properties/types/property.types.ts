@@ -216,7 +216,12 @@ export type RentalDealStatus =
   | "PENDING_CONFIRMATION"
   | "CONFIRMED"
   | "CANCELLED"
-  | "DISPUTED";
+  | "DISPUTED"
+  | "RESOLVED";
+
+export type RentalDealResolution =
+  | "UPHOLD_DEAL"
+  | "CANCEL_DEAL";
 
 export type CommissionStatus =
   | "PENDING"
@@ -266,6 +271,11 @@ export interface RentalDeal {
   confirmedAt: string | null;
   cancellationReason: string | null;
   disputeReason: string | null;
+  disputeResolution?: RentalDealResolution | null;
+  disputeResolutionReason?: string | null;
+  disputeResolvedAt?: string | null;
+  disputeResolvedById?: string | null;
+  disputeResolvedBy?: InspectionRequestPerson | null;
   createdAt: string;
   updatedAt: string;
   property: InspectionRequestProperty & {

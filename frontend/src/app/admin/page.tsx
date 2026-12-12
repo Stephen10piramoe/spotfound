@@ -307,6 +307,36 @@ export default function AdminDashboardPage() {
                 </span>
               </Link>
               <Link
+                href="/admin/inspection-requests"
+                className="rounded-lg border border-slate-200 p-5 transition hover:border-blue-300 hover:bg-blue-50"
+              >
+                <h3 className="font-semibold text-slate-900">
+                  Inspection requests
+                </h3>
+                <p className="mt-2 text-sm text-slate-500">
+                  Review tenant inspection requests, landlord responses, proposed dates and completed or cancelled inspections.
+                </p>
+                <span className="mt-4 inline-block text-sm font-semibold text-blue-700">
+                  Open inspection management
+                </span>
+              </Link>
+
+              <Link
+                href="/admin/rental-deals"
+                className="rounded-lg border border-slate-200 p-5 transition hover:border-blue-300 hover:bg-blue-50"
+              >
+                <h3 className="font-semibold text-slate-900">
+                  Rental deal management
+                </h3>
+                <p className="mt-2 text-sm text-slate-500">
+                  Review rental agreements, inspect deal histories and resolve tenant-landlord disputes.
+                </p>
+                <span className="mt-4 inline-block text-sm font-semibold text-blue-700">
+                  Open rental deal management
+                </span>
+              </Link>
+
+              <Link
                 href="/admin/commissions"
                 className="rounded-lg border border-slate-200 p-5 transition hover:border-blue-300 hover:bg-blue-50"
               >

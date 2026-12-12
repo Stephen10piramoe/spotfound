@@ -74,12 +74,30 @@ enum RentalDealStatus {
   CONFIRMED
   CANCELLED
   DISPUTED
+  RESOLVED
+}
+
+enum RentalDealResolution {
+  UPHOLD_DEAL
+  CANCEL_DEAL
 }
 
 enum CommissionStatus {
   PENDING
   PAID
   WAIVED
+}
+
+enum NotificationType {
+  INSPECTION_REQUEST
+  INSPECTION_RESPONSE
+  INSPECTION_RESCHEDULE
+  RENTAL_DEAL
+  RENTAL_DEAL_STATUS
+  RENTAL_DEAL_DISPUTE
+  RENTAL_DEAL_RESOLUTION
+  COMMISSION_UPDATE
+  SYSTEM
 }
 
 model User {
@@ -109,9 +127,11 @@ model User {
   rentalDealsAsTenant RentalDeal[] @relation("RentalDealTenant")
   rentalDealsAsLandlord RentalDeal[] @relation("RentalDealLandlord")
   rentalDealHistoryActions RentalDealHistory[] @relation("RentalDealHistoryActor")
+  rentalDealsResolved RentalDeal[] @relation("RentalDealDisputeResolver")
   commissionSettingsUpdates CommissionSettings[] @relation("CommissionSettingsUpdater")
   commissionsPaid CommissionRecord[] @relation("CommissionPaidBy")
   commissionsWaived CommissionRecord[] @relation("CommissionWaivedBy")
+  notifications Notification[]
 
   @@index([status])
   @@index([createdAt])
@@ -370,6 +390,12 @@ model RentalDeal {
   cancellationReason   String?         @db.Text
   disputeReason        String?         @db.Text
 
+  disputeResolution       RentalDealResolution?
+  disputeResolutionReason String?                @db.Text
+  disputeResolvedAt       DateTime?              @db.DateTime(3)
+  disputeResolvedById     String?                @db.VarChar(30)
+  disputeResolvedBy       User?                  @relation("RentalDealDisputeResolver", fields: [disputeResolvedById], references: [id], onDelete: SetNull)
+
   createdAt            DateTime        @default(now()) @db.DateTime(3)
   updatedAt            DateTime        @updatedAt @db.DateTime(3)
 
@@ -448,4 +474,23 @@ model RentalDealHistory {
   @@index([rentalDealId, createdAt])
   @@index([actorId, createdAt])
   @@index([newStatus, createdAt])
+}
+model Notification {
+  id        String           @id @default(cuid()) @db.VarChar(30)
+  userId    String           @db.VarChar(30)
+
+  type      NotificationType
+  title     String           @db.VarChar(191)
+  message   String           @db.Text
+  link      String?          @db.VarChar(512)
+
+  isRead    Boolean          @default(false)
+  readAt    DateTime?        @db.DateTime(3)
+
+  createdAt DateTime         @default(now()) @db.DateTime(3)
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+  @@index([userId, createdAt])
 }

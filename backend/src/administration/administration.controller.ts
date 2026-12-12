@@ -1,4 +1,4 @@
-import {
+﻿import {
   Controller,
   Get,
   Patch,
@@ -19,6 +19,9 @@ import { UpdateCommissionSettingsDto } from './dto/update-commission-settings.dt
 import { SearchCommissionsDto } from './dto/search-commissions.dto';
 import { MarkCommissionPaidDto } from './dto/mark-commission-paid.dto';
 import { WaiveCommissionDto } from './dto/waive-commission.dto';
+import { SearchRentalDealsDto } from './dto/search-rental-deals.dto';
+import { ResolveRentalDisputeDto } from './dto/resolve-rental-dispute.dto';
+import { SearchInspectionRequestsDto } from './dto/search-inspection-requests.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -196,7 +199,36 @@ export class AdministrationController {
       propertyId,
     );
   }
-}
+
+  @Get('inspection-requests')
+  @HttpCode(HttpStatus.OK)
+  async findInspectionRequests(
+    @Query() dto: SearchInspectionRequestsDto,
+  ) {
+    return this.administrationService.findInspectionRequests(dto);
+  }
+  @Get('rental-deals')
+  @HttpCode(HttpStatus.OK)
+  async findRentalDeals(
+    @Query() dto: SearchRentalDealsDto,
+  ) {
+    return this.administrationService.findRentalDeals(dto);
+  }
+
+  @Patch('rental-deals/:id/resolve-dispute')
+  @HttpCode(HttpStatus.OK)
+  async resolveRentalDispute(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') dealId: string,
+    @Body() dto: ResolveRentalDisputeDto,
+  ) {
+    return this.administrationService.resolveRentalDispute(
+      request.user.sub,
+      dealId,
+      dto,
+    );
+  }}
+
 
 
 

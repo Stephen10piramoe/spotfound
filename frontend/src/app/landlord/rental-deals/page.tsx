@@ -48,6 +48,8 @@ function getStatusClasses(status: RentalDealStatus) {
       return "bg-gray-100 text-gray-700";
     case "DISPUTED":
       return "bg-red-100 text-red-800";
+    case "RESOLVED":
+      return "bg-blue-100 text-blue-800";
     default:
       return "bg-gray-100 text-gray-700";
   }
@@ -594,6 +596,42 @@ export default function LandlordRentalDealsPage() {
                     </div>
                   )}
 
+                  {deal.status === "RESOLVED" && (
+                    <div className="mx-6 mt-5 rounded-lg border border-blue-200 bg-blue-50 p-4">
+                      <h3 className="font-semibold text-blue-900">
+                        Administrator dispute resolution
+                      </h3>
+
+                      <p className="mt-3 text-sm font-semibold text-blue-800">
+                        Decision:{" "}
+                        {deal.disputeResolution === "UPHOLD_DEAL"
+                          ? "Rental deal upheld"
+                          : deal.disputeResolution === "CANCEL_DEAL"
+                            ? "Rental deal cancelled"
+                            : "Resolution recorded"}
+                      </p>
+
+                      {deal.disputeResolutionReason && (
+                        <p className="mt-2 whitespace-pre-wrap text-sm text-blue-900">
+                          {deal.disputeResolutionReason}
+                        </p>
+                      )}
+
+                      {deal.disputeResolvedAt && (
+                        <p className="mt-3 text-xs text-blue-700">
+                          Resolved: {formatDate(deal.disputeResolvedAt)}
+                        </p>
+                      )}
+
+                      {deal.disputeResolvedBy && (
+                        <p className="mt-1 text-xs text-blue-700">
+                          Reviewed by:{" "}
+                          {`${deal.disputeResolvedBy.firstName} ${deal.disputeResolvedBy.lastName}`}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
                   {deal.history && deal.history.length > 0 && (
                     <div className="mx-6 mt-6 border-t border-gray-100 pt-5">
                       <h3 className="font-semibold text-gray-900">
@@ -618,7 +656,7 @@ export default function LandlordRentalDealsPage() {
 
                             <p className="mt-1 text-xs text-gray-400">
                               {entry.actor.firstName} {entry.actor.lastName}
-                              {" · "}
+                              {" Â· "}
                               {formatDate(entry.createdAt)}
                             </p>
                           </div>

@@ -1,3 +1,4 @@
+import NotificationBell from "@/features/notifications/components/NotificationBell";
 "use client";
 
 import { useState } from "react";
@@ -145,6 +146,7 @@ export default function Home() {
           </Link>
 
           <div className="flex items-center gap-4">
+            <NotificationBell />
             {user?.roles.includes("TENANT") && (
               <>
                 <Link

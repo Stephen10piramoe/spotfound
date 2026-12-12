@@ -1,4 +1,4 @@
-﻿import {
+import {
   Injectable,
   NotFoundException,
   ForbiddenException,
@@ -16,8 +16,10 @@ import { CreateRentalDealDto } from './dto/create-rental-deal.dto';
 import { ConfirmRentalDealDto } from './dto/confirm-rental-deal.dto';
 import { UpdateRentalDealStatusDto } from './dto/update-rental-deal-status.dto';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
+import { NotificationsService } from '../notifications/notifications.service';
 import {
   InspectionRequestStatus,
+  NotificationType,
   PropertyImageStatus,
   PropertyStatus,
 } from '../generated/prisma/client';
@@ -27,7 +29,22 @@ export class PropertiesService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly cloudinaryService: CloudinaryService,
+    private readonly notificationsService: NotificationsService,
   ) {}
+
+  private async createNotificationSafely(input: {
+    userId: string;
+    type: NotificationType;
+    title: string;
+    message: string;
+    link?: string;
+  }) {
+    try {
+      await this.notificationsService.createNotification(input);
+    } catch (error) {
+      console.error('Failed to create in-app notification:', error);
+    }
+  }
 
   async create(landlordId: string, dto: CreatePropertyDto) {
     const location = await this.prisma.location.findUnique({
@@ -935,7 +952,7 @@ export class PropertiesService {
       );
     }
 
-    return this.prisma.inspectionRequest.create({
+    const createdRequest = await this.prisma.inspectionRequest.create({
       data: {
         propertyId,
         tenantId,
@@ -960,6 +977,16 @@ export class PropertiesService {
         },
       },
     });
+
+    await this.createNotificationSafely({
+      userId: property.landlordId,
+      type: NotificationType.INSPECTION_REQUEST,
+      title: 'New inspection request',
+      message: `A tenant has requested to inspect ${createdRequest.property.title}.`,
+      link: '/landlord/inspection-requests',
+    });
+
+    return createdRequest;
   }
 
   async findMyInspectionRequests(tenantId: string) {
@@ -1098,7 +1125,7 @@ export class PropertiesService {
       );
     }
 
-    return this.prisma.inspectionRequest.update({
+    const updatedRequest = await this.prisma.inspectionRequest.update({
       where: {
         id: requestId,
       },
@@ -1124,6 +1151,25 @@ export class PropertiesService {
         },
       },
     });
+
+    const isReschedule =
+      dto.status === InspectionRequestStatus.RESCHEDULE_PROPOSED;
+
+    await this.createNotificationSafely({
+      userId: request.tenantId,
+      type: isReschedule
+        ? NotificationType.INSPECTION_RESCHEDULE
+        : NotificationType.INSPECTION_RESPONSE,
+      title: isReschedule
+        ? 'New inspection date proposed'
+        : 'Inspection request updated',
+      message: isReschedule
+        ? `The landlord has proposed a new inspection date for ${updatedRequest.property.title}.`
+        : `The landlord has ${dto.status.toLowerCase()} your inspection request for ${updatedRequest.property.title}.`,
+      link: '/tenant/inspection-requests',
+    });
+
+    return updatedRequest;
   }
 
   async createRentalDeal(actorId: string, inspectionRequestId: string, dto: CreateRentalDealDto) {
@@ -1178,7 +1224,7 @@ export class PropertiesService {
       throw new BadRequestException('Another active rental deal already exists for this property.');
     }
 
-    return this.prisma.$transaction(async (tx) => {
+    const createdDeal = await this.prisma.$transaction(async (tx) => {
       const deal = await tx.rentalDeal.create({
         data: {
           propertyId: inspection.propertyId,
@@ -1228,6 +1274,23 @@ export class PropertiesService {
 
       return deal;
     });
+
+    const recipientId =
+      actorId === createdDeal.tenantId
+        ? createdDeal.landlordId
+        : createdDeal.tenantId;
+
+    await this.createNotificationSafely({
+      userId: recipientId,
+      type: NotificationType.RENTAL_DEAL,
+      title: 'New rental agreement',
+      message: `A rental agreement has been proposed for ${createdDeal.property.title}. Both parties need to confirm it.`,
+      link: actorId === createdDeal.tenantId
+        ? '/landlord/rental-deals'
+        : '/tenant/rental-deals',
+    });
+
+    return createdDeal;
   }
 
   async confirmRentalDeal(
@@ -1254,7 +1317,7 @@ export class PropertiesService {
       throw new BadRequestException('This rental deal is no longer awaiting confirmation.');
     }
 
-    return this.prisma.$transaction(async (tx) => {
+    const updatedDeal = await this.prisma.$transaction(async (tx) => {
       const now = new Date();
 
       const confirmationUpdate = await tx.rentalDeal.updateMany({
@@ -1403,6 +1466,28 @@ export class PropertiesService {
         },
       });
     });
+
+    const recipientId = isTenant
+      ? existingDeal.landlordId
+      : existingDeal.tenantId;
+
+    if (updatedDeal) {
+      await this.createNotificationSafely({
+        userId: recipientId,
+        type: NotificationType.RENTAL_DEAL_STATUS,
+        title: updatedDeal.status === 'CONFIRMED'
+          ? 'Rental agreement confirmed'
+          : 'Rental agreement confirmation received',
+        message: updatedDeal.status === 'CONFIRMED'
+          ? `Both parties have confirmed the rental agreement for ${updatedDeal.property.title}.`
+          : `The other party has confirmed the rental agreement for ${updatedDeal.property.title}. Your confirmation is still required.`,
+        link: isTenant
+          ? '/landlord/rental-deals'
+          : '/tenant/rental-deals',
+      });
+    }
+
+    return updatedDeal;
   }
 
 
@@ -1443,6 +1528,14 @@ export class PropertiesService {
           },
         },
         commission: true,
+        disputeResolvedBy: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
         history: {
           orderBy: {
             createdAt: 'desc',
@@ -1498,6 +1591,14 @@ export class PropertiesService {
           },
         },
         commission: true,
+        disputeResolvedBy: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
         history: {
           orderBy: {
             createdAt: 'desc',
@@ -1553,7 +1654,7 @@ export class PropertiesService {
       }
     }
 
-    return this.prisma.$transaction(async (tx) => {
+    const updatedDeal = await this.prisma.$transaction(async (tx) => {
       const update = await tx.rentalDeal.updateMany({
         where: {
           id: dealId,
@@ -1617,6 +1718,29 @@ export class PropertiesService {
         },
       });
     });
+
+    const recipientId =
+      actorId === existingDeal.tenantId
+        ? existingDeal.landlordId
+        : existingDeal.tenantId;
+
+    await this.createNotificationSafely({
+      userId: recipientId,
+      type: dto.status === 'DISPUTED'
+        ? NotificationType.RENTAL_DEAL_DISPUTE
+        : NotificationType.RENTAL_DEAL_STATUS,
+      title: dto.status === 'DISPUTED'
+        ? 'Rental agreement disputed'
+        : 'Rental agreement cancelled',
+      message: dto.status === 'DISPUTED'
+        ? 'The other party has raised a dispute concerning the rental agreement.'
+        : 'The other party has cancelled the rental agreement.',
+      link: actorId === existingDeal.tenantId
+        ? '/landlord/rental-deals'
+        : '/tenant/rental-deals',
+    });
+
+    return updatedDeal;
   }
   async completeInspectionRequest(
     landlordId: string,
@@ -1644,7 +1768,7 @@ export class PropertiesService {
       );
     }
 
-    return this.prisma.inspectionRequest.update({
+    const completedRequest = await this.prisma.inspectionRequest.update({
       where: { id: requestId },
       data: {
         status: InspectionRequestStatus.COMPLETED,
@@ -1665,6 +1789,16 @@ export class PropertiesService {
         },
       },
     });
+
+    await this.createNotificationSafely({
+      userId: request.tenantId,
+      type: NotificationType.INSPECTION_RESPONSE,
+      title: 'Inspection marked as completed',
+      message: `The landlord has marked the inspection for ${completedRequest.property.title} as completed.`,
+      link: '/tenant/inspection-requests',
+    });
+
+    return completedRequest;
   }
   async respondToProposedInspection(
     tenantId: string,
@@ -1694,7 +1828,7 @@ export class PropertiesService {
         );
       }
 
-      return this.prisma.inspectionRequest.update({
+      const updatedRequest = await this.prisma.inspectionRequest.update({
         where: { id: requestId },
         data: {
           status: InspectionRequestStatus.CANCELLED,
@@ -1702,6 +1836,16 @@ export class PropertiesService {
           tenantMessage: dto.tenantMessage?.trim() || request.tenantMessage,
         },
       });
+
+      await this.createNotificationSafely({
+        userId: request.landlordId,
+        type: NotificationType.INSPECTION_RESPONSE,
+        title: 'Inspection request cancelled',
+        message: 'The tenant has cancelled an inspection request.',
+        link: '/landlord/inspection-requests',
+      });
+
+      return updatedRequest;
     }
 
     if (
@@ -1719,7 +1863,7 @@ export class PropertiesService {
     }
 
     if (dto.action === 'ACCEPT_PROPOSAL') {
-      return this.prisma.inspectionRequest.update({
+      const updatedRequest = await this.prisma.inspectionRequest.update({
         where: { id: requestId },
         data: {
           preferredDateTime: request.proposedDateTime,
@@ -1728,10 +1872,20 @@ export class PropertiesService {
           tenantMessage: dto.tenantMessage?.trim() || request.tenantMessage,
         },
       });
+
+      await this.createNotificationSafely({
+        userId: request.landlordId,
+        type: NotificationType.INSPECTION_RESPONSE,
+        title: 'Proposed inspection date accepted',
+        message: 'The tenant has accepted your proposed inspection date.',
+        link: '/landlord/inspection-requests',
+      });
+
+      return updatedRequest;
     }
 
     if (dto.action === 'DECLINE_PROPOSAL') {
-      return this.prisma.inspectionRequest.update({
+      const updatedRequest = await this.prisma.inspectionRequest.update({
         where: { id: requestId },
         data: {
           proposedDateTime: null,
@@ -1740,6 +1894,16 @@ export class PropertiesService {
           tenantMessage: dto.tenantMessage?.trim() || request.tenantMessage,
         },
       });
+
+      await this.createNotificationSafely({
+        userId: request.landlordId,
+        type: NotificationType.INSPECTION_RESPONSE,
+        title: 'Proposed inspection date declined',
+        message: 'The tenant has declined your proposed inspection date.',
+        link: '/landlord/inspection-requests',
+      });
+
+      return updatedRequest;
     }
 
     throw new BadRequestException('Invalid tenant inspection response.');

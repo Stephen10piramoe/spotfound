@@ -247,25 +247,7 @@ export interface AccountStatusHistoryEntry {
 }
 
 
-export interface AccountStatusHistoryEntry {
-  id: string;
-  previousStatus: AccountStatus;
-  newStatus: AccountStatus;
-  reason: string | null;
-  changedAt: string;
-  user: {
-    id: string;
-    firstName: string;
-    lastName: string;
-    email: string | null;
-  };
-  administrator: {
-    id: string;
-    firstName: string;
-    lastName: string;
-    email: string | null;
-  };
-}
+
 
 // COMMISSION SETTINGS
 
@@ -370,4 +352,161 @@ export interface MarkCommissionPaidRequest {
 
 export interface WaiveCommissionRequest {
   reason: string;
+}
+// ADMINISTRATOR RENTAL-DEAL MANAGEMENT
+
+export type AdministrationRentalDealStatus =
+  | "PENDING_CONFIRMATION"
+  | "CONFIRMED"
+  | "CANCELLED"
+  | "DISPUTED"
+  | "RESOLVED";
+
+export type AdministrationRentalDealResolution =
+  | "UPHOLD_DEAL"
+  | "CANCEL_DEAL";
+
+export interface AdministrationRentalDealPerson {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string | null;
+  phone: string | null;
+}
+
+export interface AdministrationRentalDealProperty {
+  id: string;
+  title: string;
+  addressLine: string | null;
+  status: PropertyStatus;
+  rentalAmount: number | string;
+  currency: string;
+  rentalPeriod: string;
+}
+
+export interface AdministrationRentalDealInspection {
+  id: string;
+  preferredDateTime: string;
+  status: string;
+}
+
+export interface AdministrationRentalDealHistory {
+  id: string;
+  rentalDealId: string;
+  actorId: string;
+  previousStatus: AdministrationRentalDealStatus | null;
+  newStatus: AdministrationRentalDealStatus;
+  action: string;
+  description: string | null;
+  createdAt: string;
+  actor: {
+    id: string;
+    firstName: string;
+    lastName: string;
+  };
+}
+
+export interface AdministrationRentalDeal {
+  id: string;
+  propertyId: string;
+  inspectionRequestId: string;
+  tenantId: string;
+  landlordId: string;
+  agreedRentalAmount: number | string;
+  currency: string;
+  rentalPeriod: string;
+  status: AdministrationRentalDealStatus;
+  tenantConfirmedAt: string | null;
+  landlordConfirmedAt: string | null;
+  confirmedAt: string | null;
+  cancellationReason: string | null;
+  disputeReason: string | null;
+  disputeResolution: AdministrationRentalDealResolution | null;
+  disputeResolutionReason: string | null;
+  disputeResolvedAt: string | null;
+  disputeResolvedById: string | null;
+  createdAt: string;
+  updatedAt: string;
+  property: AdministrationRentalDealProperty;
+  tenant: AdministrationRentalDealPerson;
+  landlord: AdministrationRentalDealPerson;
+  inspectionRequest: AdministrationRentalDealInspection;
+  commission: AdministrationCommission | null;
+  disputeResolvedBy: AdministrationRentalDealPerson | null;
+  history: AdministrationRentalDealHistory[];
+}
+
+export interface AdministrationRentalDealsQuery {
+  status?: AdministrationRentalDealStatus;
+  keyword?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface AdministrationRentalDealsResponse {
+  data: AdministrationRentalDeal[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+export interface ResolveRentalDisputeRequest {
+  resolution: AdministrationRentalDealResolution;
+  reason: string;
+}
+ // ADMINISTRATOR INSPECTION MANAGEMENT
+
+export type AdministrationInspectionRequestStatus =
+  | "REQUESTED"
+  | "ACCEPTED"
+  | "DECLINED"
+  | "RESCHEDULE_PROPOSED"
+  | "CANCELLED"
+  | "COMPLETED";
+
+export interface AdministrationInspectionRentalDeal {
+  id: string;
+  status: AdministrationRentalDealStatus;
+  rentalAmount: number | string;
+  currency: string;
+  rentalPeriod: string;
+}
+
+export interface AdministrationInspectionRequest {
+  id: string;
+  propertyId: string;
+  tenantId: string;
+  landlordId: string;
+  preferredDateTime: string;
+  proposedDateTime: string | null;
+  status: AdministrationInspectionRequestStatus;
+  tenantMessage: string | null;
+  landlordResponse: string | null;
+  respondedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  property: AdministrationRentalDealProperty;
+  tenant: AdministrationRentalDealPerson;
+  landlord: AdministrationRentalDealPerson;
+  rentalDeal: AdministrationInspectionRentalDeal | null;
+}
+
+export interface AdministrationInspectionRequestsQuery {
+  status?: AdministrationInspectionRequestStatus;
+  keyword?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface AdministrationInspectionRequestsResponse {
+  data: AdministrationInspectionRequest[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
 }

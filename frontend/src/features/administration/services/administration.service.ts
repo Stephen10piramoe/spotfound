@@ -1,9 +1,15 @@
-import type {
+﻿import type {
   AdministrationCommissionsQuery,
   AdministrationCommissionsResponse,
   AdministrationCommission,
   MarkCommissionPaidRequest,
   WaiveCommissionRequest,
+  AdministrationRentalDealsQuery,
+  AdministrationRentalDealsResponse,
+  AdministrationRentalDeal,
+  ResolveRentalDisputeRequest,
+  AdministrationInspectionRequestsResponse,
+  AdministrationInspectionRequestsQuery,
 } from "../types/administration.types";
 import type {
   AccountStatusHistoryEntry,
@@ -393,3 +399,100 @@ export async function waiveAdministrationCommission(
 
   return handleResponse<AdministrationCommission>(response);
 }
+// ADMINISTRATOR INSPECTION MANAGEMENT
+
+export async function getAdministrationInspectionRequests(
+  query: AdministrationInspectionRequestsQuery = {},
+): Promise<AdministrationInspectionRequestsResponse> {
+  const searchParams = new URLSearchParams();
+
+  if (query.status) {
+    searchParams.set("status", query.status);
+  }
+
+  if (query.keyword?.trim()) {
+    searchParams.set("keyword", query.keyword.trim());
+  }
+
+  if (query.page !== undefined) {
+    searchParams.set("page", String(query.page));
+  }
+
+  if (query.limit !== undefined) {
+    searchParams.set("limit", String(query.limit));
+  }
+
+  const queryString = searchParams.toString();
+
+  const response = await fetch(
+    `${API_BASE_URL}/inspection-requests${queryString ? `?${queryString}` : ""}`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<AdministrationInspectionRequestsResponse>(response);
+}
+// ADMINISTRATOR RENTAL-DEAL MANAGEMENT
+
+export async function getAdministrationRentalDeals(
+  query: AdministrationRentalDealsQuery = {},
+): Promise<AdministrationRentalDealsResponse> {
+  const searchParams = new URLSearchParams();
+
+  if (query.status) {
+    searchParams.set("status", query.status);
+  }
+
+  if (query.keyword?.trim()) {
+    searchParams.set("keyword", query.keyword.trim());
+  }
+
+  if (query.page !== undefined) {
+    searchParams.set("page", String(query.page));
+  }
+
+  if (query.limit !== undefined) {
+    searchParams.set("limit", String(query.limit));
+  }
+
+  const queryString = searchParams.toString();
+
+  const response = await fetch(
+    `${API_BASE_URL}/rental-deals${queryString ? `?${queryString}` : ""}`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<AdministrationRentalDealsResponse>(response);
+}
+
+export async function resolveAdministrationRentalDispute(
+  dealId: string,
+  request: ResolveRentalDisputeRequest,
+): Promise<AdministrationRentalDeal> {
+  const response = await fetch(
+    `${API_BASE_URL}/rental-deals/${encodeURIComponent(dealId)}/resolve-dispute`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(request),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<AdministrationRentalDeal>(response);
+}
+
