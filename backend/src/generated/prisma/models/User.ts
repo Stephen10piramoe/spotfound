@@ -237,6 +237,16 @@ export type UserWhereInput = {
   imageReviews?: Prisma.PropertyImageReviewListRelationFilter
   accountStatusChanges?: Prisma.AccountStatusHistoryListRelationFilter
   accountStatusActions?: Prisma.AccountStatusHistoryListRelationFilter
+  propertyFavourites?: Prisma.PropertyFavouriteListRelationFilter
+  recentlyViewedProperties?: Prisma.PropertyViewListRelationFilter
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestListRelationFilter
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestListRelationFilter
+  rentalDealsAsTenant?: Prisma.RentalDealListRelationFilter
+  rentalDealsAsLandlord?: Prisma.RentalDealListRelationFilter
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryListRelationFilter
+  commissionSettingsUpdates?: Prisma.CommissionSettingsListRelationFilter
+  commissionsPaid?: Prisma.CommissionRecordListRelationFilter
+  commissionsWaived?: Prisma.CommissionRecordListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -258,6 +268,16 @@ export type UserOrderByWithRelationInput = {
   imageReviews?: Prisma.PropertyImageReviewOrderByRelationAggregateInput
   accountStatusChanges?: Prisma.AccountStatusHistoryOrderByRelationAggregateInput
   accountStatusActions?: Prisma.AccountStatusHistoryOrderByRelationAggregateInput
+  propertyFavourites?: Prisma.PropertyFavouriteOrderByRelationAggregateInput
+  recentlyViewedProperties?: Prisma.PropertyViewOrderByRelationAggregateInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestOrderByRelationAggregateInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestOrderByRelationAggregateInput
+  rentalDealsAsTenant?: Prisma.RentalDealOrderByRelationAggregateInput
+  rentalDealsAsLandlord?: Prisma.RentalDealOrderByRelationAggregateInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryOrderByRelationAggregateInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsOrderByRelationAggregateInput
+  commissionsPaid?: Prisma.CommissionRecordOrderByRelationAggregateInput
+  commissionsWaived?: Prisma.CommissionRecordOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -283,6 +303,16 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   imageReviews?: Prisma.PropertyImageReviewListRelationFilter
   accountStatusChanges?: Prisma.AccountStatusHistoryListRelationFilter
   accountStatusActions?: Prisma.AccountStatusHistoryListRelationFilter
+  propertyFavourites?: Prisma.PropertyFavouriteListRelationFilter
+  recentlyViewedProperties?: Prisma.PropertyViewListRelationFilter
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestListRelationFilter
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestListRelationFilter
+  rentalDealsAsTenant?: Prisma.RentalDealListRelationFilter
+  rentalDealsAsLandlord?: Prisma.RentalDealListRelationFilter
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryListRelationFilter
+  commissionSettingsUpdates?: Prisma.CommissionSettingsListRelationFilter
+  commissionsPaid?: Prisma.CommissionRecordListRelationFilter
+  commissionsWaived?: Prisma.CommissionRecordListRelationFilter
 }, "id" | "email" | "phone">
 
 export type UserOrderByWithAggregationInput = {
@@ -338,6 +368,16 @@ export type UserCreateInput = {
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -359,6 +399,16 @@ export type UserUncheckedCreateInput = {
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserUpdateInput = {
@@ -380,6 +430,16 @@ export type UserUpdateInput = {
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -401,6 +461,16 @@ export type UserUncheckedUpdateInput = {
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -551,6 +621,62 @@ export type UserUpdateOneRequiredWithoutPropertiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPropertiesInput, Prisma.UserUpdateWithoutPropertiesInput>, Prisma.UserUncheckedUpdateWithoutPropertiesInput>
 }
 
+export type UserCreateNestedOneWithoutInspectionRequestsAsTenantInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInspectionRequestsAsTenantInput, Prisma.UserUncheckedCreateWithoutInspectionRequestsAsTenantInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInspectionRequestsAsTenantInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutInspectionRequestsAsLandlordInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInspectionRequestsAsLandlordInput, Prisma.UserUncheckedCreateWithoutInspectionRequestsAsLandlordInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInspectionRequestsAsLandlordInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutInspectionRequestsAsTenantNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInspectionRequestsAsTenantInput, Prisma.UserUncheckedCreateWithoutInspectionRequestsAsTenantInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInspectionRequestsAsTenantInput
+  upsert?: Prisma.UserUpsertWithoutInspectionRequestsAsTenantInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInspectionRequestsAsTenantInput, Prisma.UserUpdateWithoutInspectionRequestsAsTenantInput>, Prisma.UserUncheckedUpdateWithoutInspectionRequestsAsTenantInput>
+}
+
+export type UserUpdateOneRequiredWithoutInspectionRequestsAsLandlordNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInspectionRequestsAsLandlordInput, Prisma.UserUncheckedCreateWithoutInspectionRequestsAsLandlordInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInspectionRequestsAsLandlordInput
+  upsert?: Prisma.UserUpsertWithoutInspectionRequestsAsLandlordInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInspectionRequestsAsLandlordInput, Prisma.UserUpdateWithoutInspectionRequestsAsLandlordInput>, Prisma.UserUncheckedUpdateWithoutInspectionRequestsAsLandlordInput>
+}
+
+export type UserCreateNestedOneWithoutPropertyFavouritesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPropertyFavouritesInput, Prisma.UserUncheckedCreateWithoutPropertyFavouritesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPropertyFavouritesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPropertyFavouritesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPropertyFavouritesInput, Prisma.UserUncheckedCreateWithoutPropertyFavouritesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPropertyFavouritesInput
+  upsert?: Prisma.UserUpsertWithoutPropertyFavouritesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPropertyFavouritesInput, Prisma.UserUpdateWithoutPropertyFavouritesInput>, Prisma.UserUncheckedUpdateWithoutPropertyFavouritesInput>
+}
+
+export type UserCreateNestedOneWithoutRecentlyViewedPropertiesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecentlyViewedPropertiesInput, Prisma.UserUncheckedCreateWithoutRecentlyViewedPropertiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecentlyViewedPropertiesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRecentlyViewedPropertiesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecentlyViewedPropertiesInput, Prisma.UserUncheckedCreateWithoutRecentlyViewedPropertiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecentlyViewedPropertiesInput
+  upsert?: Prisma.UserUpsertWithoutRecentlyViewedPropertiesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecentlyViewedPropertiesInput, Prisma.UserUpdateWithoutRecentlyViewedPropertiesInput>, Prisma.UserUncheckedUpdateWithoutRecentlyViewedPropertiesInput>
+}
+
 export type UserCreateNestedOneWithoutUploadedPropertyImagesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutUploadedPropertyImagesInput, Prisma.UserUncheckedCreateWithoutUploadedPropertyImagesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutUploadedPropertyImagesInput
@@ -623,6 +749,96 @@ export type UserUpdateOneRequiredWithoutAccountStatusActionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountStatusActionsInput, Prisma.UserUpdateWithoutAccountStatusActionsInput>, Prisma.UserUncheckedUpdateWithoutAccountStatusActionsInput>
 }
 
+export type UserCreateNestedOneWithoutRentalDealsAsTenantInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRentalDealsAsTenantInput, Prisma.UserUncheckedCreateWithoutRentalDealsAsTenantInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRentalDealsAsTenantInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutRentalDealsAsLandlordInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRentalDealsAsLandlordInput, Prisma.UserUncheckedCreateWithoutRentalDealsAsLandlordInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRentalDealsAsLandlordInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRentalDealsAsTenantNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRentalDealsAsTenantInput, Prisma.UserUncheckedCreateWithoutRentalDealsAsTenantInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRentalDealsAsTenantInput
+  upsert?: Prisma.UserUpsertWithoutRentalDealsAsTenantInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRentalDealsAsTenantInput, Prisma.UserUpdateWithoutRentalDealsAsTenantInput>, Prisma.UserUncheckedUpdateWithoutRentalDealsAsTenantInput>
+}
+
+export type UserUpdateOneRequiredWithoutRentalDealsAsLandlordNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRentalDealsAsLandlordInput, Prisma.UserUncheckedCreateWithoutRentalDealsAsLandlordInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRentalDealsAsLandlordInput
+  upsert?: Prisma.UserUpsertWithoutRentalDealsAsLandlordInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRentalDealsAsLandlordInput, Prisma.UserUpdateWithoutRentalDealsAsLandlordInput>, Prisma.UserUncheckedUpdateWithoutRentalDealsAsLandlordInput>
+}
+
+export type UserCreateNestedOneWithoutCommissionsPaidInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionsPaidInput, Prisma.UserUncheckedCreateWithoutCommissionsPaidInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionsPaidInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCommissionsWaivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionsWaivedInput, Prisma.UserUncheckedCreateWithoutCommissionsWaivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionsWaivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCommissionsPaidNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionsPaidInput, Prisma.UserUncheckedCreateWithoutCommissionsPaidInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionsPaidInput
+  upsert?: Prisma.UserUpsertWithoutCommissionsPaidInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommissionsPaidInput, Prisma.UserUpdateWithoutCommissionsPaidInput>, Prisma.UserUncheckedUpdateWithoutCommissionsPaidInput>
+}
+
+export type UserUpdateOneWithoutCommissionsWaivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionsWaivedInput, Prisma.UserUncheckedCreateWithoutCommissionsWaivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionsWaivedInput
+  upsert?: Prisma.UserUpsertWithoutCommissionsWaivedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommissionsWaivedInput, Prisma.UserUpdateWithoutCommissionsWaivedInput>, Prisma.UserUncheckedUpdateWithoutCommissionsWaivedInput>
+}
+
+export type UserCreateNestedOneWithoutCommissionSettingsUpdatesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionSettingsUpdatesInput, Prisma.UserUncheckedCreateWithoutCommissionSettingsUpdatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionSettingsUpdatesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCommissionSettingsUpdatesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionSettingsUpdatesInput, Prisma.UserUncheckedCreateWithoutCommissionSettingsUpdatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionSettingsUpdatesInput
+  upsert?: Prisma.UserUpsertWithoutCommissionSettingsUpdatesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommissionSettingsUpdatesInput, Prisma.UserUpdateWithoutCommissionSettingsUpdatesInput>, Prisma.UserUncheckedUpdateWithoutCommissionSettingsUpdatesInput>
+}
+
+export type UserCreateNestedOneWithoutRentalDealHistoryActionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRentalDealHistoryActionsInput, Prisma.UserUncheckedCreateWithoutRentalDealHistoryActionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRentalDealHistoryActionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRentalDealHistoryActionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRentalDealHistoryActionsInput, Prisma.UserUncheckedCreateWithoutRentalDealHistoryActionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRentalDealHistoryActionsInput
+  upsert?: Prisma.UserUpsertWithoutRentalDealHistoryActionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRentalDealHistoryActionsInput, Prisma.UserUpdateWithoutRentalDealHistoryActionsInput>, Prisma.UserUncheckedUpdateWithoutRentalDealHistoryActionsInput>
+}
+
 export type UserCreateWithoutRolesInput = {
   id?: string
   firstName: string
@@ -641,6 +857,16 @@ export type UserCreateWithoutRolesInput = {
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -661,6 +887,16 @@ export type UserUncheckedCreateWithoutRolesInput = {
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -697,6 +933,16 @@ export type UserUpdateWithoutRolesInput = {
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -717,6 +963,16 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserCreateWithoutPropertiesInput = {
@@ -737,6 +993,16 @@ export type UserCreateWithoutPropertiesInput = {
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserUncheckedCreateWithoutPropertiesInput = {
@@ -757,6 +1023,16 @@ export type UserUncheckedCreateWithoutPropertiesInput = {
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserCreateOrConnectWithoutPropertiesInput = {
@@ -793,6 +1069,16 @@ export type UserUpdateWithoutPropertiesInput = {
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPropertiesInput = {
@@ -813,6 +1099,560 @@ export type UserUncheckedUpdateWithoutPropertiesInput = {
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserCreateWithoutInspectionRequestsAsTenantInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserUncheckedCreateWithoutInspectionRequestsAsTenantInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserCreateOrConnectWithoutInspectionRequestsAsTenantInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutInspectionRequestsAsTenantInput, Prisma.UserUncheckedCreateWithoutInspectionRequestsAsTenantInput>
+}
+
+export type UserCreateWithoutInspectionRequestsAsLandlordInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserUncheckedCreateWithoutInspectionRequestsAsLandlordInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserCreateOrConnectWithoutInspectionRequestsAsLandlordInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutInspectionRequestsAsLandlordInput, Prisma.UserUncheckedCreateWithoutInspectionRequestsAsLandlordInput>
+}
+
+export type UserUpsertWithoutInspectionRequestsAsTenantInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutInspectionRequestsAsTenantInput, Prisma.UserUncheckedUpdateWithoutInspectionRequestsAsTenantInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutInspectionRequestsAsTenantInput, Prisma.UserUncheckedCreateWithoutInspectionRequestsAsTenantInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutInspectionRequestsAsTenantInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutInspectionRequestsAsTenantInput, Prisma.UserUncheckedUpdateWithoutInspectionRequestsAsTenantInput>
+}
+
+export type UserUpdateWithoutInspectionRequestsAsTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutInspectionRequestsAsTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUpsertWithoutInspectionRequestsAsLandlordInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutInspectionRequestsAsLandlordInput, Prisma.UserUncheckedUpdateWithoutInspectionRequestsAsLandlordInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutInspectionRequestsAsLandlordInput, Prisma.UserUncheckedCreateWithoutInspectionRequestsAsLandlordInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutInspectionRequestsAsLandlordInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutInspectionRequestsAsLandlordInput, Prisma.UserUncheckedUpdateWithoutInspectionRequestsAsLandlordInput>
+}
+
+export type UserUpdateWithoutInspectionRequestsAsLandlordInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutInspectionRequestsAsLandlordInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserCreateWithoutPropertyFavouritesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserUncheckedCreateWithoutPropertyFavouritesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserCreateOrConnectWithoutPropertyFavouritesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPropertyFavouritesInput, Prisma.UserUncheckedCreateWithoutPropertyFavouritesInput>
+}
+
+export type UserUpsertWithoutPropertyFavouritesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPropertyFavouritesInput, Prisma.UserUncheckedUpdateWithoutPropertyFavouritesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPropertyFavouritesInput, Prisma.UserUncheckedCreateWithoutPropertyFavouritesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPropertyFavouritesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPropertyFavouritesInput, Prisma.UserUncheckedUpdateWithoutPropertyFavouritesInput>
+}
+
+export type UserUpdateWithoutPropertyFavouritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPropertyFavouritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserCreateWithoutRecentlyViewedPropertiesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserUncheckedCreateWithoutRecentlyViewedPropertiesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserCreateOrConnectWithoutRecentlyViewedPropertiesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecentlyViewedPropertiesInput, Prisma.UserUncheckedCreateWithoutRecentlyViewedPropertiesInput>
+}
+
+export type UserUpsertWithoutRecentlyViewedPropertiesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRecentlyViewedPropertiesInput, Prisma.UserUncheckedUpdateWithoutRecentlyViewedPropertiesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecentlyViewedPropertiesInput, Prisma.UserUncheckedCreateWithoutRecentlyViewedPropertiesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRecentlyViewedPropertiesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRecentlyViewedPropertiesInput, Prisma.UserUncheckedUpdateWithoutRecentlyViewedPropertiesInput>
+}
+
+export type UserUpdateWithoutRecentlyViewedPropertiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRecentlyViewedPropertiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserCreateWithoutUploadedPropertyImagesInput = {
@@ -833,6 +1673,16 @@ export type UserCreateWithoutUploadedPropertyImagesInput = {
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserUncheckedCreateWithoutUploadedPropertyImagesInput = {
@@ -853,6 +1703,16 @@ export type UserUncheckedCreateWithoutUploadedPropertyImagesInput = {
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedPropertyImagesInput = {
@@ -889,6 +1749,16 @@ export type UserUpdateWithoutUploadedPropertyImagesInput = {
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedPropertyImagesInput = {
@@ -909,6 +1779,16 @@ export type UserUncheckedUpdateWithoutUploadedPropertyImagesInput = {
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserCreateWithoutPropertyReviewsInput = {
@@ -929,6 +1809,16 @@ export type UserCreateWithoutPropertyReviewsInput = {
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserUncheckedCreateWithoutPropertyReviewsInput = {
@@ -949,6 +1839,16 @@ export type UserUncheckedCreateWithoutPropertyReviewsInput = {
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserCreateOrConnectWithoutPropertyReviewsInput = {
@@ -985,6 +1885,16 @@ export type UserUpdateWithoutPropertyReviewsInput = {
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPropertyReviewsInput = {
@@ -1005,6 +1915,16 @@ export type UserUncheckedUpdateWithoutPropertyReviewsInput = {
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserCreateWithoutImageReviewsInput = {
@@ -1025,6 +1945,16 @@ export type UserCreateWithoutImageReviewsInput = {
   uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
   accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserUncheckedCreateWithoutImageReviewsInput = {
@@ -1045,6 +1975,16 @@ export type UserUncheckedCreateWithoutImageReviewsInput = {
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserCreateOrConnectWithoutImageReviewsInput = {
@@ -1081,6 +2021,16 @@ export type UserUpdateWithoutImageReviewsInput = {
   uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImageReviewsInput = {
@@ -1101,6 +2051,16 @@ export type UserUncheckedUpdateWithoutImageReviewsInput = {
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserCreateWithoutAccountStatusChangesInput = {
@@ -1121,6 +2081,16 @@ export type UserCreateWithoutAccountStatusChangesInput = {
   uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
   accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountStatusChangesInput = {
@@ -1141,6 +2111,16 @@ export type UserUncheckedCreateWithoutAccountStatusChangesInput = {
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountStatusChangesInput = {
@@ -1166,6 +2146,16 @@ export type UserCreateWithoutAccountStatusActionsInput = {
   uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountStatusActionsInput = {
@@ -1186,6 +2176,16 @@ export type UserUncheckedCreateWithoutAccountStatusActionsInput = {
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountStatusActionsInput = {
@@ -1222,6 +2222,16 @@ export type UserUpdateWithoutAccountStatusChangesInput = {
   uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountStatusChangesInput = {
@@ -1242,6 +2252,16 @@ export type UserUncheckedUpdateWithoutAccountStatusChangesInput = {
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
   accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserUpsertWithoutAccountStatusActionsInput = {
@@ -1273,6 +2293,16 @@ export type UserUpdateWithoutAccountStatusActionsInput = {
   uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountStatusActionsInput = {
@@ -1293,6 +2323,832 @@ export type UserUncheckedUpdateWithoutAccountStatusActionsInput = {
   uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
   imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
   accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserCreateWithoutRentalDealsAsTenantInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserUncheckedCreateWithoutRentalDealsAsTenantInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserCreateOrConnectWithoutRentalDealsAsTenantInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRentalDealsAsTenantInput, Prisma.UserUncheckedCreateWithoutRentalDealsAsTenantInput>
+}
+
+export type UserCreateWithoutRentalDealsAsLandlordInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserUncheckedCreateWithoutRentalDealsAsLandlordInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserCreateOrConnectWithoutRentalDealsAsLandlordInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRentalDealsAsLandlordInput, Prisma.UserUncheckedCreateWithoutRentalDealsAsLandlordInput>
+}
+
+export type UserUpsertWithoutRentalDealsAsTenantInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRentalDealsAsTenantInput, Prisma.UserUncheckedUpdateWithoutRentalDealsAsTenantInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRentalDealsAsTenantInput, Prisma.UserUncheckedCreateWithoutRentalDealsAsTenantInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRentalDealsAsTenantInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRentalDealsAsTenantInput, Prisma.UserUncheckedUpdateWithoutRentalDealsAsTenantInput>
+}
+
+export type UserUpdateWithoutRentalDealsAsTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRentalDealsAsTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUpsertWithoutRentalDealsAsLandlordInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRentalDealsAsLandlordInput, Prisma.UserUncheckedUpdateWithoutRentalDealsAsLandlordInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRentalDealsAsLandlordInput, Prisma.UserUncheckedCreateWithoutRentalDealsAsLandlordInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRentalDealsAsLandlordInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRentalDealsAsLandlordInput, Prisma.UserUncheckedUpdateWithoutRentalDealsAsLandlordInput>
+}
+
+export type UserUpdateWithoutRentalDealsAsLandlordInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRentalDealsAsLandlordInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserCreateWithoutCommissionsPaidInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserUncheckedCreateWithoutCommissionsPaidInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserCreateOrConnectWithoutCommissionsPaidInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionsPaidInput, Prisma.UserUncheckedCreateWithoutCommissionsPaidInput>
+}
+
+export type UserCreateWithoutCommissionsWaivedInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+}
+
+export type UserUncheckedCreateWithoutCommissionsWaivedInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+}
+
+export type UserCreateOrConnectWithoutCommissionsWaivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionsWaivedInput, Prisma.UserUncheckedCreateWithoutCommissionsWaivedInput>
+}
+
+export type UserUpsertWithoutCommissionsPaidInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommissionsPaidInput, Prisma.UserUncheckedUpdateWithoutCommissionsPaidInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionsPaidInput, Prisma.UserUncheckedCreateWithoutCommissionsPaidInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommissionsPaidInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommissionsPaidInput, Prisma.UserUncheckedUpdateWithoutCommissionsPaidInput>
+}
+
+export type UserUpdateWithoutCommissionsPaidInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommissionsPaidInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUpsertWithoutCommissionsWaivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommissionsWaivedInput, Prisma.UserUncheckedUpdateWithoutCommissionsWaivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionsWaivedInput, Prisma.UserUncheckedCreateWithoutCommissionsWaivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommissionsWaivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommissionsWaivedInput, Prisma.UserUncheckedUpdateWithoutCommissionsWaivedInput>
+}
+
+export type UserUpdateWithoutCommissionsWaivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommissionsWaivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+}
+
+export type UserCreateWithoutCommissionSettingsUpdatesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryCreateNestedManyWithoutActorInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserUncheckedCreateWithoutCommissionSettingsUpdatesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutActorInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserCreateOrConnectWithoutCommissionSettingsUpdatesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionSettingsUpdatesInput, Prisma.UserUncheckedCreateWithoutCommissionSettingsUpdatesInput>
+}
+
+export type UserUpsertWithoutCommissionSettingsUpdatesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommissionSettingsUpdatesInput, Prisma.UserUncheckedUpdateWithoutCommissionSettingsUpdatesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionSettingsUpdatesInput, Prisma.UserUncheckedCreateWithoutCommissionSettingsUpdatesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommissionSettingsUpdatesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommissionSettingsUpdatesInput, Prisma.UserUncheckedUpdateWithoutCommissionSettingsUpdatesInput>
+}
+
+export type UserUpdateWithoutCommissionSettingsUpdatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUpdateManyWithoutActorNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommissionSettingsUpdatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealHistoryActions?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutActorNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserCreateWithoutRentalDealHistoryActionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealCreateNestedManyWithoutLandlordInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserUncheckedCreateWithoutRentalDealHistoryActionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  passwordHash: string
+  status?: $Enums.AccountStatus
+  emailVerified?: boolean
+  phoneVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandlordInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedCreateNestedManyWithoutUploadedByInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedCreateNestedManyWithoutReviewerInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedCreateNestedManyWithoutAdministratorInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedCreateNestedManyWithoutUserInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedCreateNestedManyWithoutUserInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutTenantInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedCreateNestedManyWithoutLandlordInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedCreateNestedManyWithoutTenantInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedCreateNestedManyWithoutLandlordInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutPaidByInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedCreateNestedManyWithoutWaivedByInput
+}
+
+export type UserCreateOrConnectWithoutRentalDealHistoryActionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRentalDealHistoryActionsInput, Prisma.UserUncheckedCreateWithoutRentalDealHistoryActionsInput>
+}
+
+export type UserUpsertWithoutRentalDealHistoryActionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRentalDealHistoryActionsInput, Prisma.UserUncheckedUpdateWithoutRentalDealHistoryActionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRentalDealHistoryActionsInput, Prisma.UserUncheckedCreateWithoutRentalDealHistoryActionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRentalDealHistoryActionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRentalDealHistoryActionsInput, Prisma.UserUncheckedUpdateWithoutRentalDealHistoryActionsInput>
+}
+
+export type UserUpdateWithoutRentalDealHistoryActionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUpdateManyWithoutLandlordNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUpdateManyWithoutWaivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRentalDealHistoryActionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phoneVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandlordNestedInput
+  propertyReviews?: Prisma.PropertyReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedPropertyImages?: Prisma.PropertyImageUncheckedUpdateManyWithoutUploadedByNestedInput
+  imageReviews?: Prisma.PropertyImageReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  accountStatusChanges?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  accountStatusActions?: Prisma.AccountStatusHistoryUncheckedUpdateManyWithoutAdministratorNestedInput
+  propertyFavourites?: Prisma.PropertyFavouriteUncheckedUpdateManyWithoutUserNestedInput
+  recentlyViewedProperties?: Prisma.PropertyViewUncheckedUpdateManyWithoutUserNestedInput
+  inspectionRequestsAsTenant?: Prisma.InspectionRequestUncheckedUpdateManyWithoutTenantNestedInput
+  inspectionRequestsAsLandlord?: Prisma.InspectionRequestUncheckedUpdateManyWithoutLandlordNestedInput
+  rentalDealsAsTenant?: Prisma.RentalDealUncheckedUpdateManyWithoutTenantNestedInput
+  rentalDealsAsLandlord?: Prisma.RentalDealUncheckedUpdateManyWithoutLandlordNestedInput
+  commissionSettingsUpdates?: Prisma.CommissionSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  commissionsPaid?: Prisma.CommissionRecordUncheckedUpdateManyWithoutPaidByNestedInput
+  commissionsWaived?: Prisma.CommissionRecordUncheckedUpdateManyWithoutWaivedByNestedInput
 }
 
 
@@ -1308,6 +3164,16 @@ export type UserCountOutputType = {
   imageReviews: number
   accountStatusChanges: number
   accountStatusActions: number
+  propertyFavourites: number
+  recentlyViewedProperties: number
+  inspectionRequestsAsTenant: number
+  inspectionRequestsAsLandlord: number
+  rentalDealsAsTenant: number
+  rentalDealsAsLandlord: number
+  rentalDealHistoryActions: number
+  commissionSettingsUpdates: number
+  commissionsPaid: number
+  commissionsWaived: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1318,6 +3184,16 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   imageReviews?: boolean | UserCountOutputTypeCountImageReviewsArgs
   accountStatusChanges?: boolean | UserCountOutputTypeCountAccountStatusChangesArgs
   accountStatusActions?: boolean | UserCountOutputTypeCountAccountStatusActionsArgs
+  propertyFavourites?: boolean | UserCountOutputTypeCountPropertyFavouritesArgs
+  recentlyViewedProperties?: boolean | UserCountOutputTypeCountRecentlyViewedPropertiesArgs
+  inspectionRequestsAsTenant?: boolean | UserCountOutputTypeCountInspectionRequestsAsTenantArgs
+  inspectionRequestsAsLandlord?: boolean | UserCountOutputTypeCountInspectionRequestsAsLandlordArgs
+  rentalDealsAsTenant?: boolean | UserCountOutputTypeCountRentalDealsAsTenantArgs
+  rentalDealsAsLandlord?: boolean | UserCountOutputTypeCountRentalDealsAsLandlordArgs
+  rentalDealHistoryActions?: boolean | UserCountOutputTypeCountRentalDealHistoryActionsArgs
+  commissionSettingsUpdates?: boolean | UserCountOutputTypeCountCommissionSettingsUpdatesArgs
+  commissionsPaid?: boolean | UserCountOutputTypeCountCommissionsPaidArgs
+  commissionsWaived?: boolean | UserCountOutputTypeCountCommissionsWaivedArgs
 }
 
 /**
@@ -1379,6 +3255,76 @@ export type UserCountOutputTypeCountAccountStatusActionsArgs<ExtArgs extends run
   where?: Prisma.AccountStatusHistoryWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPropertyFavouritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PropertyFavouriteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRecentlyViewedPropertiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PropertyViewWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountInspectionRequestsAsTenantArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InspectionRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountInspectionRequestsAsLandlordArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InspectionRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRentalDealsAsTenantArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RentalDealWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRentalDealsAsLandlordArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RentalDealWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRentalDealHistoryActionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RentalDealHistoryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommissionSettingsUpdatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionSettingsWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommissionsPaidArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionRecordWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommissionsWaivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionRecordWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1399,6 +3345,16 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   imageReviews?: boolean | Prisma.User$imageReviewsArgs<ExtArgs>
   accountStatusChanges?: boolean | Prisma.User$accountStatusChangesArgs<ExtArgs>
   accountStatusActions?: boolean | Prisma.User$accountStatusActionsArgs<ExtArgs>
+  propertyFavourites?: boolean | Prisma.User$propertyFavouritesArgs<ExtArgs>
+  recentlyViewedProperties?: boolean | Prisma.User$recentlyViewedPropertiesArgs<ExtArgs>
+  inspectionRequestsAsTenant?: boolean | Prisma.User$inspectionRequestsAsTenantArgs<ExtArgs>
+  inspectionRequestsAsLandlord?: boolean | Prisma.User$inspectionRequestsAsLandlordArgs<ExtArgs>
+  rentalDealsAsTenant?: boolean | Prisma.User$rentalDealsAsTenantArgs<ExtArgs>
+  rentalDealsAsLandlord?: boolean | Prisma.User$rentalDealsAsLandlordArgs<ExtArgs>
+  rentalDealHistoryActions?: boolean | Prisma.User$rentalDealHistoryActionsArgs<ExtArgs>
+  commissionSettingsUpdates?: boolean | Prisma.User$commissionSettingsUpdatesArgs<ExtArgs>
+  commissionsPaid?: boolean | Prisma.User$commissionsPaidArgs<ExtArgs>
+  commissionsWaived?: boolean | Prisma.User$commissionsWaivedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1427,6 +3383,16 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   imageReviews?: boolean | Prisma.User$imageReviewsArgs<ExtArgs>
   accountStatusChanges?: boolean | Prisma.User$accountStatusChangesArgs<ExtArgs>
   accountStatusActions?: boolean | Prisma.User$accountStatusActionsArgs<ExtArgs>
+  propertyFavourites?: boolean | Prisma.User$propertyFavouritesArgs<ExtArgs>
+  recentlyViewedProperties?: boolean | Prisma.User$recentlyViewedPropertiesArgs<ExtArgs>
+  inspectionRequestsAsTenant?: boolean | Prisma.User$inspectionRequestsAsTenantArgs<ExtArgs>
+  inspectionRequestsAsLandlord?: boolean | Prisma.User$inspectionRequestsAsLandlordArgs<ExtArgs>
+  rentalDealsAsTenant?: boolean | Prisma.User$rentalDealsAsTenantArgs<ExtArgs>
+  rentalDealsAsLandlord?: boolean | Prisma.User$rentalDealsAsLandlordArgs<ExtArgs>
+  rentalDealHistoryActions?: boolean | Prisma.User$rentalDealHistoryActionsArgs<ExtArgs>
+  commissionSettingsUpdates?: boolean | Prisma.User$commissionSettingsUpdatesArgs<ExtArgs>
+  commissionsPaid?: boolean | Prisma.User$commissionsPaidArgs<ExtArgs>
+  commissionsWaived?: boolean | Prisma.User$commissionsWaivedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1440,6 +3406,16 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     imageReviews: Prisma.$PropertyImageReviewPayload<ExtArgs>[]
     accountStatusChanges: Prisma.$AccountStatusHistoryPayload<ExtArgs>[]
     accountStatusActions: Prisma.$AccountStatusHistoryPayload<ExtArgs>[]
+    propertyFavourites: Prisma.$PropertyFavouritePayload<ExtArgs>[]
+    recentlyViewedProperties: Prisma.$PropertyViewPayload<ExtArgs>[]
+    inspectionRequestsAsTenant: Prisma.$InspectionRequestPayload<ExtArgs>[]
+    inspectionRequestsAsLandlord: Prisma.$InspectionRequestPayload<ExtArgs>[]
+    rentalDealsAsTenant: Prisma.$RentalDealPayload<ExtArgs>[]
+    rentalDealsAsLandlord: Prisma.$RentalDealPayload<ExtArgs>[]
+    rentalDealHistoryActions: Prisma.$RentalDealHistoryPayload<ExtArgs>[]
+    commissionSettingsUpdates: Prisma.$CommissionSettingsPayload<ExtArgs>[]
+    commissionsPaid: Prisma.$CommissionRecordPayload<ExtArgs>[]
+    commissionsWaived: Prisma.$CommissionRecordPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1800,6 +3776,16 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   imageReviews<T extends Prisma.User$imageReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$imageReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyImageReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accountStatusChanges<T extends Prisma.User$accountStatusChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountStatusChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accountStatusActions<T extends Prisma.User$accountStatusActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountStatusActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  propertyFavourites<T extends Prisma.User$propertyFavouritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$propertyFavouritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyFavouritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recentlyViewedProperties<T extends Prisma.User$recentlyViewedPropertiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recentlyViewedPropertiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyViewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inspectionRequestsAsTenant<T extends Prisma.User$inspectionRequestsAsTenantArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$inspectionRequestsAsTenantArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InspectionRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inspectionRequestsAsLandlord<T extends Prisma.User$inspectionRequestsAsLandlordArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$inspectionRequestsAsLandlordArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InspectionRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rentalDealsAsTenant<T extends Prisma.User$rentalDealsAsTenantArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rentalDealsAsTenantArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RentalDealPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rentalDealsAsLandlord<T extends Prisma.User$rentalDealsAsLandlordArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rentalDealsAsLandlordArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RentalDealPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rentalDealHistoryActions<T extends Prisma.User$rentalDealHistoryActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rentalDealHistoryActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RentalDealHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionSettingsUpdates<T extends Prisma.User$commissionSettingsUpdatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commissionSettingsUpdatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionsPaid<T extends Prisma.User$commissionsPaidArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commissionsPaidArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionsWaived<T extends Prisma.User$commissionsWaivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commissionsWaivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2348,6 +4334,246 @@ export type User$accountStatusActionsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.AccountStatusHistoryScalarFieldEnum | Prisma.AccountStatusHistoryScalarFieldEnum[]
+}
+
+/**
+ * User.propertyFavourites
+ */
+export type User$propertyFavouritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PropertyFavourite
+   */
+  select?: Prisma.PropertyFavouriteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PropertyFavourite
+   */
+  omit?: Prisma.PropertyFavouriteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PropertyFavouriteInclude<ExtArgs> | null
+  where?: Prisma.PropertyFavouriteWhereInput
+  orderBy?: Prisma.PropertyFavouriteOrderByWithRelationInput | Prisma.PropertyFavouriteOrderByWithRelationInput[]
+  cursor?: Prisma.PropertyFavouriteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PropertyFavouriteScalarFieldEnum | Prisma.PropertyFavouriteScalarFieldEnum[]
+}
+
+/**
+ * User.recentlyViewedProperties
+ */
+export type User$recentlyViewedPropertiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PropertyView
+   */
+  select?: Prisma.PropertyViewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PropertyView
+   */
+  omit?: Prisma.PropertyViewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PropertyViewInclude<ExtArgs> | null
+  where?: Prisma.PropertyViewWhereInput
+  orderBy?: Prisma.PropertyViewOrderByWithRelationInput | Prisma.PropertyViewOrderByWithRelationInput[]
+  cursor?: Prisma.PropertyViewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PropertyViewScalarFieldEnum | Prisma.PropertyViewScalarFieldEnum[]
+}
+
+/**
+ * User.inspectionRequestsAsTenant
+ */
+export type User$inspectionRequestsAsTenantArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InspectionRequest
+   */
+  select?: Prisma.InspectionRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InspectionRequest
+   */
+  omit?: Prisma.InspectionRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InspectionRequestInclude<ExtArgs> | null
+  where?: Prisma.InspectionRequestWhereInput
+  orderBy?: Prisma.InspectionRequestOrderByWithRelationInput | Prisma.InspectionRequestOrderByWithRelationInput[]
+  cursor?: Prisma.InspectionRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InspectionRequestScalarFieldEnum | Prisma.InspectionRequestScalarFieldEnum[]
+}
+
+/**
+ * User.inspectionRequestsAsLandlord
+ */
+export type User$inspectionRequestsAsLandlordArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InspectionRequest
+   */
+  select?: Prisma.InspectionRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InspectionRequest
+   */
+  omit?: Prisma.InspectionRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InspectionRequestInclude<ExtArgs> | null
+  where?: Prisma.InspectionRequestWhereInput
+  orderBy?: Prisma.InspectionRequestOrderByWithRelationInput | Prisma.InspectionRequestOrderByWithRelationInput[]
+  cursor?: Prisma.InspectionRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InspectionRequestScalarFieldEnum | Prisma.InspectionRequestScalarFieldEnum[]
+}
+
+/**
+ * User.rentalDealsAsTenant
+ */
+export type User$rentalDealsAsTenantArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RentalDeal
+   */
+  select?: Prisma.RentalDealSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RentalDeal
+   */
+  omit?: Prisma.RentalDealOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RentalDealInclude<ExtArgs> | null
+  where?: Prisma.RentalDealWhereInput
+  orderBy?: Prisma.RentalDealOrderByWithRelationInput | Prisma.RentalDealOrderByWithRelationInput[]
+  cursor?: Prisma.RentalDealWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RentalDealScalarFieldEnum | Prisma.RentalDealScalarFieldEnum[]
+}
+
+/**
+ * User.rentalDealsAsLandlord
+ */
+export type User$rentalDealsAsLandlordArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RentalDeal
+   */
+  select?: Prisma.RentalDealSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RentalDeal
+   */
+  omit?: Prisma.RentalDealOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RentalDealInclude<ExtArgs> | null
+  where?: Prisma.RentalDealWhereInput
+  orderBy?: Prisma.RentalDealOrderByWithRelationInput | Prisma.RentalDealOrderByWithRelationInput[]
+  cursor?: Prisma.RentalDealWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RentalDealScalarFieldEnum | Prisma.RentalDealScalarFieldEnum[]
+}
+
+/**
+ * User.rentalDealHistoryActions
+ */
+export type User$rentalDealHistoryActionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RentalDealHistory
+   */
+  select?: Prisma.RentalDealHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RentalDealHistory
+   */
+  omit?: Prisma.RentalDealHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RentalDealHistoryInclude<ExtArgs> | null
+  where?: Prisma.RentalDealHistoryWhereInput
+  orderBy?: Prisma.RentalDealHistoryOrderByWithRelationInput | Prisma.RentalDealHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.RentalDealHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RentalDealHistoryScalarFieldEnum | Prisma.RentalDealHistoryScalarFieldEnum[]
+}
+
+/**
+ * User.commissionSettingsUpdates
+ */
+export type User$commissionSettingsUpdatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionSettings
+   */
+  select?: Prisma.CommissionSettingsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionSettings
+   */
+  omit?: Prisma.CommissionSettingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionSettingsInclude<ExtArgs> | null
+  where?: Prisma.CommissionSettingsWhereInput
+  orderBy?: Prisma.CommissionSettingsOrderByWithRelationInput | Prisma.CommissionSettingsOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionSettingsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionSettingsScalarFieldEnum | Prisma.CommissionSettingsScalarFieldEnum[]
+}
+
+/**
+ * User.commissionsPaid
+ */
+export type User$commissionsPaidArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionRecord
+   */
+  select?: Prisma.CommissionRecordSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionRecord
+   */
+  omit?: Prisma.CommissionRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionRecordInclude<ExtArgs> | null
+  where?: Prisma.CommissionRecordWhereInput
+  orderBy?: Prisma.CommissionRecordOrderByWithRelationInput | Prisma.CommissionRecordOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionRecordWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionRecordScalarFieldEnum | Prisma.CommissionRecordScalarFieldEnum[]
+}
+
+/**
+ * User.commissionsWaived
+ */
+export type User$commissionsWaivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionRecord
+   */
+  select?: Prisma.CommissionRecordSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionRecord
+   */
+  omit?: Prisma.CommissionRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionRecordInclude<ExtArgs> | null
+  where?: Prisma.CommissionRecordWhereInput
+  orderBy?: Prisma.CommissionRecordOrderByWithRelationInput | Prisma.CommissionRecordOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionRecordWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionRecordScalarFieldEnum | Prisma.CommissionRecordScalarFieldEnum[]
 }
 
 /**

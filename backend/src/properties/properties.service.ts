@@ -1,4 +1,4 @@
-import {
+﻿import {
   Injectable,
   NotFoundException,
   ForbiddenException,
@@ -9,6 +9,8 @@ import { CreatePropertyDto } from './dto/create-property.dto';
 import { UpdatePropertyDto } from './dto/update-property.dto';
 import { SearchPropertiesDto } from './dto/search-properties.dto';
 import { CreatePropertyImageDto } from './dto/create-property-image.dto';
+import { CreateInspectionRequestDto } from './dto/create-inspection-request.dto';
+import { RespondInspectionRequestDto } from './dto/respond-inspection-request.dto';
 import { TenantInspectionResponseDto } from './dto/tenant-inspection-response.dto';
 import { CreateRentalDealDto } from './dto/create-rental-deal.dto';
 import { ConfirmRentalDealDto } from './dto/confirm-rental-deal.dto';
@@ -1062,7 +1064,7 @@ export class PropertiesService {
       );
     }
 
-    const allowedStatuses = [
+    const allowedStatuses: InspectionRequestStatus[] = [
       InspectionRequestStatus.ACCEPTED,
       InspectionRequestStatus.DECLINED,
       InspectionRequestStatus.RESCHEDULE_PROPOSED,
@@ -1685,11 +1687,7 @@ export class PropertiesService {
 
     if (dto.action === 'CANCEL') {
       if (
-        ![
-          InspectionRequestStatus.REQUESTED,
-          InspectionRequestStatus.ACCEPTED,
-          InspectionRequestStatus.RESCHEDULE_PROPOSED,
-        ].includes(request.status)
+        !([InspectionRequestStatus.REQUESTED, InspectionRequestStatus.ACCEPTED, InspectionRequestStatus.RESCHEDULE_PROPOSED] as InspectionRequestStatus[]).includes(request.status)
       ) {
         throw new BadRequestException(
           'This inspection request can no longer be cancelled.',
@@ -1810,5 +1808,9 @@ export class PropertiesService {
     });
   }
 }
+
+
+
+
 
 

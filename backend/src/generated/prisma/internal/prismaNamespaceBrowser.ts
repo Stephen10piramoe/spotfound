@@ -54,12 +54,19 @@ export const ModelName = {
   UserRole: 'UserRole',
   Location: 'Location',
   Property: 'Property',
+  InspectionRequest: 'InspectionRequest',
+  PropertyFavourite: 'PropertyFavourite',
+  PropertyView: 'PropertyView',
   PropertyImage: 'PropertyImage',
   Amenity: 'Amenity',
   PropertyAmenity: 'PropertyAmenity',
   PropertyReview: 'PropertyReview',
   PropertyImageReview: 'PropertyImageReview',
-  AccountStatusHistory: 'AccountStatusHistory'
+  AccountStatusHistory: 'AccountStatusHistory',
+  RentalDeal: 'RentalDeal',
+  CommissionRecord: 'CommissionRecord',
+  CommissionSettings: 'CommissionSettings',
+  RentalDealHistory: 'RentalDealHistory'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -156,6 +163,42 @@ export const PropertyScalarFieldEnum = {
 export type PropertyScalarFieldEnum = (typeof PropertyScalarFieldEnum)[keyof typeof PropertyScalarFieldEnum]
 
 
+export const InspectionRequestScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  tenantId: 'tenantId',
+  landlordId: 'landlordId',
+  preferredDateTime: 'preferredDateTime',
+  proposedDateTime: 'proposedDateTime',
+  status: 'status',
+  tenantMessage: 'tenantMessage',
+  landlordResponse: 'landlordResponse',
+  respondedAt: 'respondedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InspectionRequestScalarFieldEnum = (typeof InspectionRequestScalarFieldEnum)[keyof typeof InspectionRequestScalarFieldEnum]
+
+
+export const PropertyFavouriteScalarFieldEnum = {
+  userId: 'userId',
+  propertyId: 'propertyId',
+  createdAt: 'createdAt'
+} as const
+
+export type PropertyFavouriteScalarFieldEnum = (typeof PropertyFavouriteScalarFieldEnum)[keyof typeof PropertyFavouriteScalarFieldEnum]
+
+
+export const PropertyViewScalarFieldEnum = {
+  userId: 'userId',
+  propertyId: 'propertyId',
+  viewedAt: 'viewedAt'
+} as const
+
+export type PropertyViewScalarFieldEnum = (typeof PropertyViewScalarFieldEnum)[keyof typeof PropertyViewScalarFieldEnum]
+
+
 export const PropertyImageScalarFieldEnum = {
   id: 'id',
   propertyId: 'propertyId',
@@ -228,6 +271,78 @@ export const AccountStatusHistoryScalarFieldEnum = {
 export type AccountStatusHistoryScalarFieldEnum = (typeof AccountStatusHistoryScalarFieldEnum)[keyof typeof AccountStatusHistoryScalarFieldEnum]
 
 
+export const RentalDealScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  inspectionRequestId: 'inspectionRequestId',
+  tenantId: 'tenantId',
+  landlordId: 'landlordId',
+  agreedRentalAmount: 'agreedRentalAmount',
+  currency: 'currency',
+  rentalPeriod: 'rentalPeriod',
+  status: 'status',
+  tenantConfirmedAt: 'tenantConfirmedAt',
+  landlordConfirmedAt: 'landlordConfirmedAt',
+  confirmedAt: 'confirmedAt',
+  cancellationReason: 'cancellationReason',
+  disputeReason: 'disputeReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RentalDealScalarFieldEnum = (typeof RentalDealScalarFieldEnum)[keyof typeof RentalDealScalarFieldEnum]
+
+
+export const CommissionRecordScalarFieldEnum = {
+  id: 'id',
+  rentalDealId: 'rentalDealId',
+  rentalAmount: 'rentalAmount',
+  commissionRate: 'commissionRate',
+  commissionAmount: 'commissionAmount',
+  currency: 'currency',
+  status: 'status',
+  paymentReference: 'paymentReference',
+  paidAt: 'paidAt',
+  paidById: 'paidById',
+  waivedAt: 'waivedAt',
+  waivedById: 'waivedById',
+  waiverReason: 'waiverReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommissionRecordScalarFieldEnum = (typeof CommissionRecordScalarFieldEnum)[keyof typeof CommissionRecordScalarFieldEnum]
+
+
+export const CommissionSettingsScalarFieldEnum = {
+  id: 'id',
+  commissionRate: 'commissionRate',
+  isEnabled: 'isEnabled',
+  currency: 'currency',
+  minimumCommission: 'minimumCommission',
+  maximumCommission: 'maximumCommission',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommissionSettingsScalarFieldEnum = (typeof CommissionSettingsScalarFieldEnum)[keyof typeof CommissionSettingsScalarFieldEnum]
+
+
+export const RentalDealHistoryScalarFieldEnum = {
+  id: 'id',
+  rentalDealId: 'rentalDealId',
+  actorId: 'actorId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  action: 'action',
+  description: 'description',
+  createdAt: 'createdAt'
+} as const
+
+export type RentalDealHistoryScalarFieldEnum = (typeof RentalDealHistoryScalarFieldEnum)[keyof typeof RentalDealHistoryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -295,6 +410,34 @@ export const PropertyOrderByRelevanceFieldEnum = {
 export type PropertyOrderByRelevanceFieldEnum = (typeof PropertyOrderByRelevanceFieldEnum)[keyof typeof PropertyOrderByRelevanceFieldEnum]
 
 
+export const InspectionRequestOrderByRelevanceFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  tenantId: 'tenantId',
+  landlordId: 'landlordId',
+  tenantMessage: 'tenantMessage',
+  landlordResponse: 'landlordResponse'
+} as const
+
+export type InspectionRequestOrderByRelevanceFieldEnum = (typeof InspectionRequestOrderByRelevanceFieldEnum)[keyof typeof InspectionRequestOrderByRelevanceFieldEnum]
+
+
+export const PropertyFavouriteOrderByRelevanceFieldEnum = {
+  userId: 'userId',
+  propertyId: 'propertyId'
+} as const
+
+export type PropertyFavouriteOrderByRelevanceFieldEnum = (typeof PropertyFavouriteOrderByRelevanceFieldEnum)[keyof typeof PropertyFavouriteOrderByRelevanceFieldEnum]
+
+
+export const PropertyViewOrderByRelevanceFieldEnum = {
+  userId: 'userId',
+  propertyId: 'propertyId'
+} as const
+
+export type PropertyViewOrderByRelevanceFieldEnum = (typeof PropertyViewOrderByRelevanceFieldEnum)[keyof typeof PropertyViewOrderByRelevanceFieldEnum]
+
+
 export const PropertyImageOrderByRelevanceFieldEnum = {
   id: 'id',
   propertyId: 'propertyId',
@@ -352,4 +495,51 @@ export const AccountStatusHistoryOrderByRelevanceFieldEnum = {
 } as const
 
 export type AccountStatusHistoryOrderByRelevanceFieldEnum = (typeof AccountStatusHistoryOrderByRelevanceFieldEnum)[keyof typeof AccountStatusHistoryOrderByRelevanceFieldEnum]
+
+
+export const RentalDealOrderByRelevanceFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  inspectionRequestId: 'inspectionRequestId',
+  tenantId: 'tenantId',
+  landlordId: 'landlordId',
+  currency: 'currency',
+  cancellationReason: 'cancellationReason',
+  disputeReason: 'disputeReason'
+} as const
+
+export type RentalDealOrderByRelevanceFieldEnum = (typeof RentalDealOrderByRelevanceFieldEnum)[keyof typeof RentalDealOrderByRelevanceFieldEnum]
+
+
+export const CommissionRecordOrderByRelevanceFieldEnum = {
+  id: 'id',
+  rentalDealId: 'rentalDealId',
+  currency: 'currency',
+  paymentReference: 'paymentReference',
+  paidById: 'paidById',
+  waivedById: 'waivedById',
+  waiverReason: 'waiverReason'
+} as const
+
+export type CommissionRecordOrderByRelevanceFieldEnum = (typeof CommissionRecordOrderByRelevanceFieldEnum)[keyof typeof CommissionRecordOrderByRelevanceFieldEnum]
+
+
+export const CommissionSettingsOrderByRelevanceFieldEnum = {
+  id: 'id',
+  currency: 'currency',
+  updatedById: 'updatedById'
+} as const
+
+export type CommissionSettingsOrderByRelevanceFieldEnum = (typeof CommissionSettingsOrderByRelevanceFieldEnum)[keyof typeof CommissionSettingsOrderByRelevanceFieldEnum]
+
+
+export const RentalDealHistoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  rentalDealId: 'rentalDealId',
+  actorId: 'actorId',
+  action: 'action',
+  description: 'description'
+} as const
+
+export type RentalDealHistoryOrderByRelevanceFieldEnum = (typeof RentalDealHistoryOrderByRelevanceFieldEnum)[keyof typeof RentalDealHistoryOrderByRelevanceFieldEnum]
 

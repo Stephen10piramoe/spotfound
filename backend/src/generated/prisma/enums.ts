@@ -81,3 +81,34 @@ export const PropertyImageStatus = {
 } as const
 
 export type PropertyImageStatus = (typeof PropertyImageStatus)[keyof typeof PropertyImageStatus]
+
+
+export const InspectionRequestStatus = {
+  REQUESTED: 'REQUESTED',
+  ACCEPTED: 'ACCEPTED',
+  DECLINED: 'DECLINED',
+  RESCHEDULE_PROPOSED: 'RESCHEDULE_PROPOSED',
+  CANCELLED: 'CANCELLED',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type InspectionRequestStatus = (typeof InspectionRequestStatus)[keyof typeof InspectionRequestStatus]
+
+
+export const RentalDealStatus = {
+  PENDING_CONFIRMATION: 'PENDING_CONFIRMATION',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  DISPUTED: 'DISPUTED'
+} as const
+
+export type RentalDealStatus = (typeof RentalDealStatus)[keyof typeof RentalDealStatus]
+
+
+export const CommissionStatus = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  WAIVED: 'WAIVED'
+} as const
+
+export type CommissionStatus = (typeof CommissionStatus)[keyof typeof CommissionStatus]

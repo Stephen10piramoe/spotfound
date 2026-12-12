@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -30,7 +30,7 @@ function LoginForm() {
     setIsSubmitting(true);
 
     try {
-      await login({
+      const authenticatedUser = await login({
         identifier: identifier.trim(),
         password,
       });
@@ -39,9 +39,13 @@ function LoginForm() {
       const safeReturnUrl =
         returnUrl && returnUrl.startsWith("/") && !returnUrl.startsWith("//")
           ? returnUrl
-          : "/";
+          : null;
 
-      router.push(safeReturnUrl);
+      const destination =
+        safeReturnUrl ??
+        (authenticatedUser.roles.includes("ADMINISTRATOR") ? "/admin" : "/");
+
+      router.push(destination);
       router.refresh();
     } catch (err) {
       setError(

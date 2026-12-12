@@ -43,6 +43,21 @@ export type Location = Prisma.LocationModel
  */
 export type Property = Prisma.PropertyModel
 /**
+ * Model InspectionRequest
+ * 
+ */
+export type InspectionRequest = Prisma.InspectionRequestModel
+/**
+ * Model PropertyFavourite
+ * 
+ */
+export type PropertyFavourite = Prisma.PropertyFavouriteModel
+/**
+ * Model PropertyView
+ * 
+ */
+export type PropertyView = Prisma.PropertyViewModel
+/**
  * Model PropertyImage
  * 
  */
@@ -72,3 +87,23 @@ export type PropertyImageReview = Prisma.PropertyImageReviewModel
  * 
  */
 export type AccountStatusHistory = Prisma.AccountStatusHistoryModel
+/**
+ * Model RentalDeal
+ * 
+ */
+export type RentalDeal = Prisma.RentalDealModel
+/**
+ * Model CommissionRecord
+ * 
+ */
+export type CommissionRecord = Prisma.CommissionRecordModel
+/**
+ * Model CommissionSettings
+ * 
+ */
+export type CommissionSettings = Prisma.CommissionSettingsModel
+/**
+ * Model RentalDealHistory
+ * 
+ */
+export type RentalDealHistory = Prisma.RentalDealHistoryModel

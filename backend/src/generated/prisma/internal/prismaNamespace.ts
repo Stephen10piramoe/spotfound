@@ -395,12 +395,19 @@ export const ModelName = {
   UserRole: 'UserRole',
   Location: 'Location',
   Property: 'Property',
+  InspectionRequest: 'InspectionRequest',
+  PropertyFavourite: 'PropertyFavourite',
+  PropertyView: 'PropertyView',
   PropertyImage: 'PropertyImage',
   Amenity: 'Amenity',
   PropertyAmenity: 'PropertyAmenity',
   PropertyReview: 'PropertyReview',
   PropertyImageReview: 'PropertyImageReview',
-  AccountStatusHistory: 'AccountStatusHistory'
+  AccountStatusHistory: 'AccountStatusHistory',
+  RentalDeal: 'RentalDeal',
+  CommissionRecord: 'CommissionRecord',
+  CommissionSettings: 'CommissionSettings',
+  RentalDealHistory: 'RentalDealHistory'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -416,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "role" | "userRole" | "location" | "property" | "propertyImage" | "amenity" | "propertyAmenity" | "propertyReview" | "propertyImageReview" | "accountStatusHistory"
+    modelProps: "user" | "role" | "userRole" | "location" | "property" | "inspectionRequest" | "propertyFavourite" | "propertyView" | "propertyImage" | "amenity" | "propertyAmenity" | "propertyReview" | "propertyImageReview" | "accountStatusHistory" | "rentalDeal" | "commissionRecord" | "commissionSettings" | "rentalDealHistory"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -747,6 +754,204 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PropertyCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PropertyCountAggregateOutputType> | number
+        }
+      }
+    }
+    InspectionRequest: {
+      payload: Prisma.$InspectionRequestPayload<ExtArgs>
+      fields: Prisma.InspectionRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InspectionRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InspectionRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.InspectionRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InspectionRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionRequestPayload>
+        }
+        findMany: {
+          args: Prisma.InspectionRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionRequestPayload>[]
+        }
+        create: {
+          args: Prisma.InspectionRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionRequestPayload>
+        }
+        createMany: {
+          args: Prisma.InspectionRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.InspectionRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionRequestPayload>
+        }
+        update: {
+          args: Prisma.InspectionRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.InspectionRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InspectionRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.InspectionRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.InspectionRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInspectionRequest>
+        }
+        groupBy: {
+          args: Prisma.InspectionRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InspectionRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InspectionRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InspectionRequestCountAggregateOutputType> | number
+        }
+      }
+    }
+    PropertyFavourite: {
+      payload: Prisma.$PropertyFavouritePayload<ExtArgs>
+      fields: Prisma.PropertyFavouriteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PropertyFavouriteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyFavouritePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PropertyFavouriteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyFavouritePayload>
+        }
+        findFirst: {
+          args: Prisma.PropertyFavouriteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyFavouritePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PropertyFavouriteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyFavouritePayload>
+        }
+        findMany: {
+          args: Prisma.PropertyFavouriteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyFavouritePayload>[]
+        }
+        create: {
+          args: Prisma.PropertyFavouriteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyFavouritePayload>
+        }
+        createMany: {
+          args: Prisma.PropertyFavouriteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PropertyFavouriteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyFavouritePayload>
+        }
+        update: {
+          args: Prisma.PropertyFavouriteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyFavouritePayload>
+        }
+        deleteMany: {
+          args: Prisma.PropertyFavouriteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PropertyFavouriteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PropertyFavouriteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyFavouritePayload>
+        }
+        aggregate: {
+          args: Prisma.PropertyFavouriteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePropertyFavourite>
+        }
+        groupBy: {
+          args: Prisma.PropertyFavouriteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertyFavouriteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PropertyFavouriteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertyFavouriteCountAggregateOutputType> | number
+        }
+      }
+    }
+    PropertyView: {
+      payload: Prisma.$PropertyViewPayload<ExtArgs>
+      fields: Prisma.PropertyViewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PropertyViewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyViewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PropertyViewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyViewPayload>
+        }
+        findFirst: {
+          args: Prisma.PropertyViewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyViewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PropertyViewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyViewPayload>
+        }
+        findMany: {
+          args: Prisma.PropertyViewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyViewPayload>[]
+        }
+        create: {
+          args: Prisma.PropertyViewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyViewPayload>
+        }
+        createMany: {
+          args: Prisma.PropertyViewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PropertyViewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyViewPayload>
+        }
+        update: {
+          args: Prisma.PropertyViewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyViewPayload>
+        }
+        deleteMany: {
+          args: Prisma.PropertyViewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PropertyViewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PropertyViewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyViewPayload>
+        }
+        aggregate: {
+          args: Prisma.PropertyViewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePropertyView>
+        }
+        groupBy: {
+          args: Prisma.PropertyViewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertyViewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PropertyViewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertyViewCountAggregateOutputType> | number
         }
       }
     }
@@ -1146,6 +1351,270 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RentalDeal: {
+      payload: Prisma.$RentalDealPayload<ExtArgs>
+      fields: Prisma.RentalDealFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RentalDealFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RentalDealFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealPayload>
+        }
+        findFirst: {
+          args: Prisma.RentalDealFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RentalDealFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealPayload>
+        }
+        findMany: {
+          args: Prisma.RentalDealFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealPayload>[]
+        }
+        create: {
+          args: Prisma.RentalDealCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealPayload>
+        }
+        createMany: {
+          args: Prisma.RentalDealCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.RentalDealDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealPayload>
+        }
+        update: {
+          args: Prisma.RentalDealUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealPayload>
+        }
+        deleteMany: {
+          args: Prisma.RentalDealDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RentalDealUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.RentalDealUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealPayload>
+        }
+        aggregate: {
+          args: Prisma.RentalDealAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRentalDeal>
+        }
+        groupBy: {
+          args: Prisma.RentalDealGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RentalDealGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RentalDealCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RentalDealCountAggregateOutputType> | number
+        }
+      }
+    }
+    CommissionRecord: {
+      payload: Prisma.$CommissionRecordPayload<ExtArgs>
+      fields: Prisma.CommissionRecordFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommissionRecordFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecordPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommissionRecordFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecordPayload>
+        }
+        findFirst: {
+          args: Prisma.CommissionRecordFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecordPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommissionRecordFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecordPayload>
+        }
+        findMany: {
+          args: Prisma.CommissionRecordFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecordPayload>[]
+        }
+        create: {
+          args: Prisma.CommissionRecordCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecordPayload>
+        }
+        createMany: {
+          args: Prisma.CommissionRecordCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.CommissionRecordDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecordPayload>
+        }
+        update: {
+          args: Prisma.CommissionRecordUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecordPayload>
+        }
+        deleteMany: {
+          args: Prisma.CommissionRecordDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommissionRecordUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.CommissionRecordUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecordPayload>
+        }
+        aggregate: {
+          args: Prisma.CommissionRecordAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommissionRecord>
+        }
+        groupBy: {
+          args: Prisma.CommissionRecordGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionRecordGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommissionRecordCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionRecordCountAggregateOutputType> | number
+        }
+      }
+    }
+    CommissionSettings: {
+      payload: Prisma.$CommissionSettingsPayload<ExtArgs>
+      fields: Prisma.CommissionSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommissionSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommissionSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.CommissionSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommissionSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.CommissionSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.CommissionSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.CommissionSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.CommissionSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionSettingsPayload>
+        }
+        update: {
+          args: Prisma.CommissionSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.CommissionSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommissionSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.CommissionSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.CommissionSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommissionSettings>
+        }
+        groupBy: {
+          args: Prisma.CommissionSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommissionSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    RentalDealHistory: {
+      payload: Prisma.$RentalDealHistoryPayload<ExtArgs>
+      fields: Prisma.RentalDealHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RentalDealHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RentalDealHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.RentalDealHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RentalDealHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.RentalDealHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.RentalDealHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.RentalDealHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.RentalDealHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealHistoryPayload>
+        }
+        update: {
+          args: Prisma.RentalDealHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.RentalDealHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RentalDealHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.RentalDealHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RentalDealHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.RentalDealHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRentalDealHistory>
+        }
+        groupBy: {
+          args: Prisma.RentalDealHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RentalDealHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RentalDealHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RentalDealHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1263,6 +1732,42 @@ export const PropertyScalarFieldEnum = {
 export type PropertyScalarFieldEnum = (typeof PropertyScalarFieldEnum)[keyof typeof PropertyScalarFieldEnum]
 
 
+export const InspectionRequestScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  tenantId: 'tenantId',
+  landlordId: 'landlordId',
+  preferredDateTime: 'preferredDateTime',
+  proposedDateTime: 'proposedDateTime',
+  status: 'status',
+  tenantMessage: 'tenantMessage',
+  landlordResponse: 'landlordResponse',
+  respondedAt: 'respondedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InspectionRequestScalarFieldEnum = (typeof InspectionRequestScalarFieldEnum)[keyof typeof InspectionRequestScalarFieldEnum]
+
+
+export const PropertyFavouriteScalarFieldEnum = {
+  userId: 'userId',
+  propertyId: 'propertyId',
+  createdAt: 'createdAt'
+} as const
+
+export type PropertyFavouriteScalarFieldEnum = (typeof PropertyFavouriteScalarFieldEnum)[keyof typeof PropertyFavouriteScalarFieldEnum]
+
+
+export const PropertyViewScalarFieldEnum = {
+  userId: 'userId',
+  propertyId: 'propertyId',
+  viewedAt: 'viewedAt'
+} as const
+
+export type PropertyViewScalarFieldEnum = (typeof PropertyViewScalarFieldEnum)[keyof typeof PropertyViewScalarFieldEnum]
+
+
 export const PropertyImageScalarFieldEnum = {
   id: 'id',
   propertyId: 'propertyId',
@@ -1335,6 +1840,78 @@ export const AccountStatusHistoryScalarFieldEnum = {
 export type AccountStatusHistoryScalarFieldEnum = (typeof AccountStatusHistoryScalarFieldEnum)[keyof typeof AccountStatusHistoryScalarFieldEnum]
 
 
+export const RentalDealScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  inspectionRequestId: 'inspectionRequestId',
+  tenantId: 'tenantId',
+  landlordId: 'landlordId',
+  agreedRentalAmount: 'agreedRentalAmount',
+  currency: 'currency',
+  rentalPeriod: 'rentalPeriod',
+  status: 'status',
+  tenantConfirmedAt: 'tenantConfirmedAt',
+  landlordConfirmedAt: 'landlordConfirmedAt',
+  confirmedAt: 'confirmedAt',
+  cancellationReason: 'cancellationReason',
+  disputeReason: 'disputeReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RentalDealScalarFieldEnum = (typeof RentalDealScalarFieldEnum)[keyof typeof RentalDealScalarFieldEnum]
+
+
+export const CommissionRecordScalarFieldEnum = {
+  id: 'id',
+  rentalDealId: 'rentalDealId',
+  rentalAmount: 'rentalAmount',
+  commissionRate: 'commissionRate',
+  commissionAmount: 'commissionAmount',
+  currency: 'currency',
+  status: 'status',
+  paymentReference: 'paymentReference',
+  paidAt: 'paidAt',
+  paidById: 'paidById',
+  waivedAt: 'waivedAt',
+  waivedById: 'waivedById',
+  waiverReason: 'waiverReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommissionRecordScalarFieldEnum = (typeof CommissionRecordScalarFieldEnum)[keyof typeof CommissionRecordScalarFieldEnum]
+
+
+export const CommissionSettingsScalarFieldEnum = {
+  id: 'id',
+  commissionRate: 'commissionRate',
+  isEnabled: 'isEnabled',
+  currency: 'currency',
+  minimumCommission: 'minimumCommission',
+  maximumCommission: 'maximumCommission',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommissionSettingsScalarFieldEnum = (typeof CommissionSettingsScalarFieldEnum)[keyof typeof CommissionSettingsScalarFieldEnum]
+
+
+export const RentalDealHistoryScalarFieldEnum = {
+  id: 'id',
+  rentalDealId: 'rentalDealId',
+  actorId: 'actorId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  action: 'action',
+  description: 'description',
+  createdAt: 'createdAt'
+} as const
+
+export type RentalDealHistoryScalarFieldEnum = (typeof RentalDealHistoryScalarFieldEnum)[keyof typeof RentalDealHistoryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1402,6 +1979,34 @@ export const PropertyOrderByRelevanceFieldEnum = {
 export type PropertyOrderByRelevanceFieldEnum = (typeof PropertyOrderByRelevanceFieldEnum)[keyof typeof PropertyOrderByRelevanceFieldEnum]
 
 
+export const InspectionRequestOrderByRelevanceFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  tenantId: 'tenantId',
+  landlordId: 'landlordId',
+  tenantMessage: 'tenantMessage',
+  landlordResponse: 'landlordResponse'
+} as const
+
+export type InspectionRequestOrderByRelevanceFieldEnum = (typeof InspectionRequestOrderByRelevanceFieldEnum)[keyof typeof InspectionRequestOrderByRelevanceFieldEnum]
+
+
+export const PropertyFavouriteOrderByRelevanceFieldEnum = {
+  userId: 'userId',
+  propertyId: 'propertyId'
+} as const
+
+export type PropertyFavouriteOrderByRelevanceFieldEnum = (typeof PropertyFavouriteOrderByRelevanceFieldEnum)[keyof typeof PropertyFavouriteOrderByRelevanceFieldEnum]
+
+
+export const PropertyViewOrderByRelevanceFieldEnum = {
+  userId: 'userId',
+  propertyId: 'propertyId'
+} as const
+
+export type PropertyViewOrderByRelevanceFieldEnum = (typeof PropertyViewOrderByRelevanceFieldEnum)[keyof typeof PropertyViewOrderByRelevanceFieldEnum]
+
+
 export const PropertyImageOrderByRelevanceFieldEnum = {
   id: 'id',
   propertyId: 'propertyId',
@@ -1459,6 +2064,53 @@ export const AccountStatusHistoryOrderByRelevanceFieldEnum = {
 } as const
 
 export type AccountStatusHistoryOrderByRelevanceFieldEnum = (typeof AccountStatusHistoryOrderByRelevanceFieldEnum)[keyof typeof AccountStatusHistoryOrderByRelevanceFieldEnum]
+
+
+export const RentalDealOrderByRelevanceFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  inspectionRequestId: 'inspectionRequestId',
+  tenantId: 'tenantId',
+  landlordId: 'landlordId',
+  currency: 'currency',
+  cancellationReason: 'cancellationReason',
+  disputeReason: 'disputeReason'
+} as const
+
+export type RentalDealOrderByRelevanceFieldEnum = (typeof RentalDealOrderByRelevanceFieldEnum)[keyof typeof RentalDealOrderByRelevanceFieldEnum]
+
+
+export const CommissionRecordOrderByRelevanceFieldEnum = {
+  id: 'id',
+  rentalDealId: 'rentalDealId',
+  currency: 'currency',
+  paymentReference: 'paymentReference',
+  paidById: 'paidById',
+  waivedById: 'waivedById',
+  waiverReason: 'waiverReason'
+} as const
+
+export type CommissionRecordOrderByRelevanceFieldEnum = (typeof CommissionRecordOrderByRelevanceFieldEnum)[keyof typeof CommissionRecordOrderByRelevanceFieldEnum]
+
+
+export const CommissionSettingsOrderByRelevanceFieldEnum = {
+  id: 'id',
+  currency: 'currency',
+  updatedById: 'updatedById'
+} as const
+
+export type CommissionSettingsOrderByRelevanceFieldEnum = (typeof CommissionSettingsOrderByRelevanceFieldEnum)[keyof typeof CommissionSettingsOrderByRelevanceFieldEnum]
+
+
+export const RentalDealHistoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  rentalDealId: 'rentalDealId',
+  actorId: 'actorId',
+  action: 'action',
+  description: 'description'
+} as const
+
+export type RentalDealHistoryOrderByRelevanceFieldEnum = (typeof RentalDealHistoryOrderByRelevanceFieldEnum)[keyof typeof RentalDealHistoryOrderByRelevanceFieldEnum]
 
 
 
@@ -1538,6 +2190,13 @@ export type EnumRentalPeriodFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
 
 
 /**
+ * Reference to a field of type 'InspectionRequestStatus'
+ */
+export type EnumInspectionRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InspectionRequestStatus'>
+    
+
+
+/**
  * Reference to a field of type 'PropertyImageStatus'
  */
 export type EnumPropertyImageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PropertyImageStatus'>
@@ -1548,6 +2207,20 @@ export type EnumPropertyImageStatusFieldRefInput<$PrismaModel> = FieldRefInputTy
  * Reference to a field of type 'PropertyReviewDecision'
  */
 export type EnumPropertyReviewDecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PropertyReviewDecision'>
+    
+
+
+/**
+ * Reference to a field of type 'RentalDealStatus'
+ */
+export type EnumRentalDealStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RentalDealStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionStatus'
+ */
+export type EnumCommissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionStatus'>
     
 
 
@@ -1649,12 +2322,19 @@ export type GlobalOmitConfig = {
   userRole?: Prisma.UserRoleOmit
   location?: Prisma.LocationOmit
   property?: Prisma.PropertyOmit
+  inspectionRequest?: Prisma.InspectionRequestOmit
+  propertyFavourite?: Prisma.PropertyFavouriteOmit
+  propertyView?: Prisma.PropertyViewOmit
   propertyImage?: Prisma.PropertyImageOmit
   amenity?: Prisma.AmenityOmit
   propertyAmenity?: Prisma.PropertyAmenityOmit
   propertyReview?: Prisma.PropertyReviewOmit
   propertyImageReview?: Prisma.PropertyImageReviewOmit
   accountStatusHistory?: Prisma.AccountStatusHistoryOmit
+  rentalDeal?: Prisma.RentalDealOmit
+  commissionRecord?: Prisma.CommissionRecordOmit
+  commissionSettings?: Prisma.CommissionSettingsOmit
+  rentalDealHistory?: Prisma.RentalDealHistoryOmit
 }
 
 /* Types for Logging */

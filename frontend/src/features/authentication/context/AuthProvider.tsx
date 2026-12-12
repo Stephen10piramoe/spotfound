@@ -29,7 +29,7 @@ interface AuthContextValue {
   isLoading: boolean;
   isAuthenticated: boolean;
   error: string | null;
-  login: (data: LoginRequest) => Promise<void>;
+  login: (data: LoginRequest) => Promise<AuthUser>;
   register: (data: RegisterRequest) => Promise<AuthUser>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
@@ -78,6 +78,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const result = await loginUser(data);
 
     setUser(result.user);
+
+    return result.user;
   }, []);
 
   const register = useCallback(
