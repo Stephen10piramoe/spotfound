@@ -9,11 +9,13 @@ import { useAuth } from "@/features/authentication/context/AuthProvider";
 import {
   getMyInspectionRequests,
   respondToProposedInspection,
+  createRentalDeal,
 } from "@/features/properties/services/property.service";
 
 import type {
   InspectionRequest,
   InspectionRequestStatus,
+  RentalPeriod,
 } from "@/features/properties/types/property.types";
 
 function formatDate(value: string) {
@@ -63,6 +65,10 @@ export default function TenantInspectionRequestsPage() {
   const [busyRequestId, setBusyRequestId] = useState("");
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
+
+  const [dealFormRequestId, setDealFormRequestId] = useState("");
+  const [agreedRentalAmount, setAgreedRentalAmount] = useState("");
+  const [rentalPeriod, setRentalPeriod] = useState<RentalPeriod>("MONTHLY");
 
   const loadRequests = useCallback(async () => {
     try {
@@ -147,6 +153,45 @@ export default function TenantInspectionRequestsPage() {
         err instanceof Error
           ? err.message
           : "Unable to update the inspection request.",
+      );
+    } finally {
+      setBusyRequestId("");
+    }
+  }
+
+  async function handleCreateRentalDeal(request: InspectionRequest) {
+    if (busyRequestId) return;
+
+    const amount = Number(agreedRentalAmount);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setError("Enter a valid rental amount greater than zero.");
+      return;
+    }
+
+    try {
+      setBusyRequestId(request.id);
+      setError("");
+      setFeedback("");
+
+      await createRentalDeal(request.id, {
+        agreedRentalAmount: amount,
+        rentalPeriod,
+      });
+
+      setFeedback(
+        "Rental deal created successfully. You and the landlord can now review and confirm its terms.",
+      );
+
+      setDealFormRequestId("");
+      setAgreedRentalAmount("");
+
+      await loadRequests();
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to create the rental deal.",
       );
     } finally {
       setBusyRequestId("");
@@ -330,6 +375,115 @@ export default function TenantInspectionRequestsPage() {
                       <p className="mt-2 whitespace-pre-wrap text-sm text-blue-900">
                         {request.landlordResponse}
                       </p>
+                    </div>
+                  )}
+
+                  {request.status === "COMPLETED" && (
+                    <div className="mt-5 rounded-xl border border-green-200 bg-green-50 p-5">
+                      <h3 className="font-semibold text-green-900">
+                        Inspection completed
+                      </h3>
+
+                      <p className="mt-2 text-sm text-green-800">
+                        If you and the landlord have agreed to rent this property,
+                        create a rental deal with the agreed amount and payment period.
+                      </p>
+
+                      {dealFormRequestId === request.id ? (
+                        <div className="mt-4 space-y-4">
+                          <div>
+                            <label
+                              htmlFor={`rental-amount-${request.id}`}
+                              className="block text-sm font-medium text-gray-700"
+                            >
+                              Agreed rental amount
+                            </label>
+
+                            <input
+                              id={`rental-amount-${request.id}`}
+                              type="number"
+                              min="0.01"
+                              step="0.01"
+                              value={agreedRentalAmount}
+                              onChange={(event) =>
+                                setAgreedRentalAmount(event.target.value)
+                              }
+                              placeholder="Enter the agreed amount"
+                              className="mt-2 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 sm:max-w-md"
+                            />
+                          </div>
+
+                          <div>
+                            <label
+                              htmlFor={`rental-period-${request.id}`}
+                              className="block text-sm font-medium text-gray-700"
+                            >
+                              Rental period
+                            </label>
+
+                            <select
+                              id={`rental-period-${request.id}`}
+                              value={rentalPeriod}
+                              onChange={(event) =>
+                                setRentalPeriod(event.target.value as RentalPeriod)
+                              }
+                              className="mt-2 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 sm:max-w-md"
+                            >
+                              <option value="DAILY">Daily</option>
+                              <option value="WEEKLY">Weekly</option>
+                              <option value="MONTHLY">Monthly</option>
+                              <option value="YEARLY">Yearly</option>
+                            </select>
+                          </div>
+
+                          <div className="flex flex-wrap gap-3">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                void handleCreateRentalDeal(request)
+                              }
+                              disabled={Boolean(busyRequestId)}
+                              className="rounded-lg bg-green-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-800 disabled:opacity-50"
+                            >
+                              {busyRequestId === request.id
+                                ? "Creating deal..."
+                                : "Create rental deal"}
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setDealFormRequestId("");
+                                setAgreedRentalAmount("");
+                                setError("");
+                              }}
+                              disabled={Boolean(busyRequestId)}
+                              className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDealFormRequestId(request.id);
+                            setAgreedRentalAmount(
+                              request.property.rentalAmount != null
+                                ? String(request.property.rentalAmount)
+                                : "",
+                            );
+                            setRentalPeriod(
+                              request.property.rentalPeriod ?? "MONTHLY",
+                            );
+                            setError("");
+                          }}
+                          className="mt-4 rounded-lg bg-green-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-800"
+                        >
+                          Start rental deal
+                        </button>
+                      )}
                     </div>
                   )}
 

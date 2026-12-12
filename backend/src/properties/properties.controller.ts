@@ -21,6 +21,9 @@ import { SearchPropertiesDto } from './dto/search-properties.dto';
 import { TenantInspectionResponseDto } from './dto/tenant-inspection-response.dto';
 import { CreateInspectionRequestDto } from './dto/create-inspection-request.dto';
 import { RespondInspectionRequestDto } from './dto/respond-inspection-request.dto';
+import { CreateRentalDealDto } from './dto/create-rental-deal.dto';
+import { ConfirmRentalDealDto } from './dto/confirm-rental-deal.dto';
+import { UpdateRentalDealStatusDto } from './dto/update-rental-deal-status.dto';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -125,6 +128,78 @@ export class PropertiesController {
       propertyId,
     );
   }
+
+  @Post('inspection-requests/:requestId/rental-deal')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT, Role.LANDLORD)
+  @HttpCode(HttpStatus.CREATED)
+  async createRentalDeal(
+    @Req() request: AuthenticatedRequest,
+    @Param('requestId') requestId: string,
+    @Body() dto: CreateRentalDealDto,
+  ) {
+    return this.propertiesService.createRentalDeal(
+      request.user.sub,
+      requestId,
+      dto,
+    );
+  }
+
+  @Get('rental-deals/tenant')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT)
+  @HttpCode(HttpStatus.OK)
+  async findTenantRentalDeals(
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return this.propertiesService.findTenantRentalDeals(
+      request.user.sub,
+    );
+  }
+
+  @Get('rental-deals/landlord')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LANDLORD)
+  @HttpCode(HttpStatus.OK)
+  async findLandlordRentalDeals(
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return this.propertiesService.findLandlordRentalDeals(
+      request.user.sub,
+    );
+  }
+
+  @Patch('rental-deals/:dealId/confirm')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT, Role.LANDLORD)
+  @HttpCode(HttpStatus.OK)
+  async confirmRentalDeal(
+    @Req() request: AuthenticatedRequest,
+    @Param('dealId') dealId: string,
+    @Body() dto: ConfirmRentalDealDto,
+  ) {
+    return this.propertiesService.confirmRentalDeal(
+      request.user.sub,
+      dealId,
+      dto,
+    );
+  }
+
+  @Patch('rental-deals/:dealId/status')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT, Role.LANDLORD)
+  @HttpCode(HttpStatus.OK)
+  async updateRentalDealStatus(
+    @Req() request: AuthenticatedRequest,
+    @Param('dealId') dealId: string,
+    @Body() dto: UpdateRentalDealStatusDto,
+  ) {
+    return this.propertiesService.updateRentalDealStatus(
+      request.user.sub,
+      dealId,
+      dto,
+    );
+  }
   @Post(':id/inspection-requests')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.TENANT)
@@ -178,6 +253,19 @@ export class PropertiesController {
       request.user.sub,
       requestId,
       dto,
+    );
+  }
+  @Patch('inspection-requests/:requestId/complete')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LANDLORD)
+  @HttpCode(HttpStatus.OK)
+  async completeInspectionRequest(
+    @Req() request: AuthenticatedRequest,
+    @Param('requestId') requestId: string,
+  ) {
+    return this.propertiesService.completeInspectionRequest(
+      request.user.sub,
+      requestId,
     );
   }
   @Patch('inspection-requests/:requestId/respond')

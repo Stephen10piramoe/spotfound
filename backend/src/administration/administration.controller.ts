@@ -1,4 +1,4 @@
-﻿import {
+import {
   Controller,
   Get,
   Patch,
@@ -15,6 +15,10 @@ import { SearchUsersDto } from './dto/search-users.dto';
 import { UpdateAccountStatusDto } from './dto/update-account-status.dto';
 import { RejectPropertyDto } from './dto/reject-property.dto';
 import { RejectPropertyImageDto } from './dto/reject-property-image.dto';
+import { UpdateCommissionSettingsDto } from './dto/update-commission-settings.dto';
+import { SearchCommissionsDto } from './dto/search-commissions.dto';
+import { MarkCommissionPaidDto } from './dto/mark-commission-paid.dto';
+import { WaiveCommissionDto } from './dto/waive-commission.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -36,6 +40,58 @@ export class AdministrationController {
     private readonly administrationService: AdministrationService,
   ) {}
 
+  @Get('commission-settings')
+  @HttpCode(HttpStatus.OK)
+  async getCommissionSettings() {
+    return this.administrationService.getCommissionSettings();
+  }
+
+  @Patch('commission-settings')
+  @HttpCode(HttpStatus.OK)
+  async updateCommissionSettings(
+    @Req() request: AuthenticatedRequest,
+    @Body() dto: UpdateCommissionSettingsDto,
+  ) {
+    return this.administrationService.updateCommissionSettings(
+      request.user.sub,
+      dto,
+    );
+  }
+  @Get('commissions')
+  @HttpCode(HttpStatus.OK)
+  async findCommissionRecords(
+    @Query() dto: SearchCommissionsDto,
+  ) {
+    return this.administrationService.findCommissionRecords(dto);
+  }
+
+  @Patch('commissions/:id/paid')
+  @HttpCode(HttpStatus.OK)
+  async markCommissionPaid(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') commissionId: string,
+    @Body() dto: MarkCommissionPaidDto,
+  ) {
+    return this.administrationService.markCommissionPaid(
+      request.user.sub,
+      commissionId,
+      dto,
+    );
+  }
+
+  @Patch('commissions/:id/waive')
+  @HttpCode(HttpStatus.OK)
+  async waiveCommission(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') commissionId: string,
+    @Body() dto: WaiveCommissionDto,
+  ) {
+    return this.administrationService.waiveCommission(
+      request.user.sub,
+      commissionId,
+      dto,
+    );
+  }
   @Get('dashboard')
   @HttpCode(HttpStatus.OK)
   async getDashboardStats() {

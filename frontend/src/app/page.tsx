@@ -165,6 +165,12 @@ export default function Home() {
                 >
                   My Inspections
                 </Link>
+                <Link
+                  href="/tenant/rental-deals"
+                  className="rounded-lg border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+                >
+                  My Rental Deals
+                </Link>
               </>
             )}
 
@@ -175,6 +181,12 @@ export default function Home() {
                   className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
                 >
                   Inspection Requests
+                </Link>
+                <Link
+                  href="/landlord/rental-deals"
+                  className="rounded-lg border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+                >
+                  Rental Deals
                 </Link>
                 <Link
                   href="/landlord/properties/new"

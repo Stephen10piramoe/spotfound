@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect } from "react";
 import Link from "next/link";
@@ -21,6 +21,14 @@ const navigation = [
   {
     label: "User management",
     href: "/admin/users",
+  },
+  {
+    label: "Commission management",
+    href: "/admin/commissions",
+  },
+  {
+    label: "Commission settings",
+    href: "/admin/commission-settings",
   },
 ];
 

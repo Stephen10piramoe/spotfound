@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -304,6 +304,35 @@ export default function AdminDashboardPage() {
                 </p>
                 <span className="mt-4 inline-block text-sm font-semibold text-blue-700">
                   Open image moderation
+                </span>
+              </Link>
+              <Link
+                href="/admin/commissions"
+                className="rounded-lg border border-slate-200 p-5 transition hover:border-blue-300 hover:bg-blue-50"
+              >
+                <h3 className="font-semibold text-slate-900">
+                  Commission management
+                </h3>
+                <p className="mt-2 text-sm text-slate-500">
+                  Track rental commissions, record payments and manage waivers.
+                </p>
+                <span className="mt-4 inline-block text-sm font-semibold text-blue-700">
+                  Open commission management
+                </span>
+              </Link>
+
+              <Link
+                href="/admin/commission-settings"
+                className="rounded-lg border border-slate-200 p-5 transition hover:border-blue-300 hover:bg-blue-50"
+              >
+                <h3 className="font-semibold text-slate-900">
+                  Commission settings
+                </h3>
+                <p className="mt-2 text-sm text-slate-500">
+                  Configure the commission rate, currency and collection limits.
+                </p>
+                <span className="mt-4 inline-block text-sm font-semibold text-blue-700">
+                  Configure commissions
                 </span>
               </Link>
             </div>

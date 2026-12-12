@@ -5,6 +5,14 @@ import type {
   PropertyImage,
   PropertySearchParams,
   PropertySearchResponse,
+  CreateInspectionRequestInput,
+  InspectionRequest,
+  RespondToInspectionRequestInput,
+  TenantInspectionResponseInput,
+  CreateRentalDealInput,
+  ConfirmRentalDealInput,
+  UpdateRentalDealStatusInput,
+  RentalDeal,
 } from "../types/property.types";
 
 const API_BASE_URL = "/api/properties";
@@ -409,6 +417,22 @@ export async function respondToInspectionRequest(
   return handleResponse<InspectionRequest>(response);
 }
 
+export async function completeInspectionRequest(
+  requestId: string,
+): Promise<InspectionRequest> {
+  const response = await fetch(
+    `${API_BASE_URL}/inspection-requests/${encodeURIComponent(requestId)}/complete`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<InspectionRequest>(response);
+}
 export async function respondToProposedInspection(
   requestId: string,
   input: TenantInspectionResponseInput,
@@ -427,4 +451,87 @@ export async function respondToProposedInspection(
   );
 
   return handleResponse<InspectionRequest>(response);
+}
+export async function createRentalDeal(
+  requestId: string,
+  input: CreateRentalDealInput,
+): Promise<RentalDeal> {
+  const response = await fetch(
+    `${API_BASE_URL}/inspection-requests/${encodeURIComponent(requestId)}/rental-deal`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(input),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<RentalDeal>(response);
+}
+
+export async function getTenantRentalDeals(): Promise<RentalDeal[]> {
+  const response = await fetch(`${API_BASE_URL}/rental-deals/tenant`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  });
+
+  return handleResponse<RentalDeal[]>(response);
+}
+
+export async function getLandlordRentalDeals(): Promise<RentalDeal[]> {
+  const response = await fetch(`${API_BASE_URL}/rental-deals/landlord`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  });
+
+  return handleResponse<RentalDeal[]>(response);
+}
+
+export async function confirmRentalDeal(
+  dealId: string,
+  input: ConfirmRentalDealInput = {},
+): Promise<RentalDeal> {
+  const response = await fetch(
+    `${API_BASE_URL}/rental-deals/${encodeURIComponent(dealId)}/confirm`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(input),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<RentalDeal>(response);
+}
+
+export async function updateRentalDealStatus(
+  dealId: string,
+  input: UpdateRentalDealStatusInput,
+): Promise<RentalDeal> {
+  const response = await fetch(
+    `${API_BASE_URL}/rental-deals/${encodeURIComponent(dealId)}/status`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(input),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<RentalDeal>(response);
 }

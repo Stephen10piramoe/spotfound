@@ -266,3 +266,108 @@ export interface AccountStatusHistoryEntry {
     email: string | null;
   };
 }
+
+// COMMISSION SETTINGS
+
+export interface CommissionSettingsAdministrator {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string | null;
+}
+
+export interface CommissionSettings {
+  id: string;
+  commissionRate: number | string;
+  isEnabled: boolean;
+  currency: string;
+  minimumCommission: number | string;
+  maximumCommission: number | string | null;
+  updatedById: string | null;
+  createdAt: string;
+  updatedAt: string;
+  updatedBy: CommissionSettingsAdministrator | null;
+}
+
+export interface UpdateCommissionSettingsRequest {
+  commissionRate: number;
+  isEnabled: boolean;
+  currency: string;
+  minimumCommission: number;
+  maximumCommission: number | null;
+}
+
+
+// COMMISSION RECORD MANAGEMENT
+
+export type AdministrationCommissionStatus =
+  | "PENDING"
+  | "PAID"
+  | "WAIVED";
+
+export interface AdministrationCommissionParty {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string | null;
+  phone?: string | null;
+}
+
+export interface AdministrationCommissionRentalDeal {
+  id: string;
+  agreedRentalAmount: number | string;
+  currency: string;
+  rentalPeriod: string;
+  status: string;
+  property: {
+    id: string;
+    title: string;
+    addressLine: string | null;
+  };
+  tenant: AdministrationCommissionParty;
+  landlord: AdministrationCommissionParty;
+}
+
+export interface AdministrationCommission {
+  id: string;
+  rentalDealId: string;
+  rentalAmount: number | string;
+  commissionRate: number | string;
+  commissionAmount: number | string;
+  currency: string;
+  status: AdministrationCommissionStatus;
+  paymentReference: string | null;
+  paidAt: string | null;
+  waivedAt: string | null;
+  waiverReason: string | null;
+  paidBy?: AdministrationCommissionParty | null;
+  waivedBy?: AdministrationCommissionParty | null;
+  createdAt: string;
+  updatedAt: string;
+  rentalDeal: AdministrationCommissionRentalDeal;
+}
+
+export interface AdministrationCommissionsQuery {
+  status?: AdministrationCommissionStatus;
+  keyword?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface AdministrationCommissionsResponse {
+  data: AdministrationCommission[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+export interface MarkCommissionPaidRequest {
+  paymentReference: string;
+}
+
+export interface WaiveCommissionRequest {
+  reason: string;
+}

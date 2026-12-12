@@ -1,16 +1,21 @@
-﻿import {
+import {
   BadRequestException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import {
   AccountStatus,
+  CommissionStatus,
   PropertyImageStatus,
   PropertyReviewDecision,
   PropertyStatus,
 } from '../generated/prisma/client';
 import { PrismaService } from '../database/prisma.service';
 import { SearchUsersDto } from './dto/search-users.dto';
+import { UpdateCommissionSettingsDto } from './dto/update-commission-settings.dto';
+import { SearchCommissionsDto } from './dto/search-commissions.dto';
+import { MarkCommissionPaidDto } from './dto/mark-commission-paid.dto';
+import { WaiveCommissionDto } from './dto/waive-commission.dto';
 import { Prisma } from '../generated/prisma/client';
 
 @Injectable()
@@ -602,6 +607,349 @@ export class AdministrationService {
     };
   }
 
+
+  async getCommissionSettings() {
+    return this.prisma.commissionSettings.upsert({
+      where: { id: 'default' },
+      create: {
+        id: 'default',
+        commissionRate: 0,
+        isEnabled: false,
+        currency: 'UGX',
+        minimumCommission: 0,
+        maximumCommission: null,
+      },
+      update: {},
+      include: {
+        updatedBy: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+      },
+    });
+  }
+
+  async updateCommissionSettings(
+    administratorId: string,
+    dto: UpdateCommissionSettingsDto,
+  ) {
+    const minimumCommission = dto.minimumCommission;
+    const maximumCommission = dto.maximumCommission ?? null;
+
+    if (
+      maximumCommission !== null &&
+      minimumCommission > maximumCommission
+    ) {
+      throw new BadRequestException(
+        'Minimum commission cannot exceed maximum commission.',
+      );
+    }
+
+    if (dto.isEnabled && dto.commissionRate <= 0) {
+      throw new BadRequestException(
+        'A commission rate greater than zero is required when commission collection is enabled.',
+      );
+    }
+
+    return this.prisma.commissionSettings.upsert({
+      where: { id: 'default' },
+      create: {
+        id: 'default',
+        commissionRate: dto.commissionRate,
+        isEnabled: dto.isEnabled,
+        currency: dto.currency ?? 'UGX',
+        minimumCommission,
+        maximumCommission,
+        updatedById: administratorId,
+      },
+      update: {
+        commissionRate: dto.commissionRate,
+        isEnabled: dto.isEnabled,
+        currency: dto.currency ?? 'UGX',
+        minimumCommission,
+        maximumCommission,
+        updatedById: administratorId,
+      },
+      include: {
+        updatedBy: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+      },
+    });
+  }
+  async findCommissionRecords(dto: SearchCommissionsDto) {
+    const page = dto.page ?? 1;
+    const limit = dto.limit ?? 20;
+    const skip = (page - 1) * limit;
+
+    const conditions: Prisma.CommissionRecordWhereInput[] = [];
+
+    if (dto.status) {
+      conditions.push({ status: dto.status });
+    }
+
+    if (dto.keyword?.trim()) {
+      const keyword = dto.keyword.trim();
+
+      conditions.push({
+        OR: [
+          { paymentReference: { contains: keyword } },
+          {
+            rentalDeal: {
+              property: { title: { contains: keyword } },
+            },
+          },
+          {
+            rentalDeal: {
+              tenant: {
+                OR: [
+                  { firstName: { contains: keyword } },
+                  { lastName: { contains: keyword } },
+                  { email: { contains: keyword } },
+                ],
+              },
+            },
+          },
+          {
+            rentalDeal: {
+              landlord: {
+                OR: [
+                  { firstName: { contains: keyword } },
+                  { lastName: { contains: keyword } },
+                  { email: { contains: keyword } },
+                ],
+              },
+            },
+          },
+        ],
+      });
+    }
+
+    const where: Prisma.CommissionRecordWhereInput = {
+      AND: conditions,
+    };
+
+    const [records, total] = await Promise.all([
+      this.prisma.commissionRecord.findMany({
+        where,
+        skip,
+        take: limit,
+        orderBy: { createdAt: 'desc' },
+        include: {
+          paidBy: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+            },
+          },
+          waivedBy: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+            },
+          },
+          rentalDeal: {
+            include: {
+              property: {
+                select: {
+                  id: true,
+                  title: true,
+                  addressLine: true,
+                  status: true,
+                },
+              },
+              tenant: {
+                select: {
+                  id: true,
+                  firstName: true,
+                  lastName: true,
+                  email: true,
+                  phone: true,
+                },
+              },
+              landlord: {
+                select: {
+                  id: true,
+                  firstName: true,
+                  lastName: true,
+                  email: true,
+                  phone: true,
+                },
+              },
+            },
+          },
+        },
+      }),
+      this.prisma.commissionRecord.count({ where }),
+    ]);
+
+    return {
+      data: records,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
+  }
+
+  async markCommissionPaid(
+    administratorId: string,
+    commissionId: string,
+    dto: MarkCommissionPaidDto,
+  ) {
+    const existing = await this.prisma.commissionRecord.findUnique({
+      where: { id: commissionId },
+      select: { id: true, status: true },
+    });
+
+    if (!existing) {
+      throw new NotFoundException('Commission record not found.');
+    }
+
+    if (existing.status !== CommissionStatus.PENDING) {
+      throw new BadRequestException(
+        'Only pending commissions can be marked as paid.',
+      );
+    }
+
+    const result = await this.prisma.commissionRecord.updateMany({
+      where: {
+        id: commissionId,
+        status: CommissionStatus.PENDING,
+      },
+      data: {
+        status: CommissionStatus.PAID,
+        paymentReference: dto.paymentReference.trim(),
+        paidAt: new Date(),
+        paidById: administratorId,
+        waivedAt: null,
+        waivedById: null,
+        waiverReason: null,
+      },
+    });
+
+    if (result.count !== 1) {
+      throw new BadRequestException(
+        'This commission has already been processed. Refresh and try again.',
+      );
+    }
+
+    return this.prisma.commissionRecord.findUnique({
+      where: { id: commissionId },
+      include: {
+        paidBy: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+        waivedBy: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+        rentalDeal: {
+          include: {
+            property: true,
+            tenant: true,
+            landlord: true,
+          },
+        },
+      },
+    });
+  }
+
+  async waiveCommission(
+    administratorId: string,
+    commissionId: string,
+    dto: WaiveCommissionDto,
+  ) {
+    const existing = await this.prisma.commissionRecord.findUnique({
+      where: { id: commissionId },
+      select: { id: true, status: true },
+    });
+
+    if (!existing) {
+      throw new NotFoundException('Commission record not found.');
+    }
+
+    if (existing.status !== CommissionStatus.PENDING) {
+      throw new BadRequestException(
+        'Only pending commissions can be waived.',
+      );
+    }
+
+    const result = await this.prisma.commissionRecord.updateMany({
+      where: {
+        id: commissionId,
+        status: CommissionStatus.PENDING,
+      },
+      data: {
+        status: CommissionStatus.WAIVED,
+        waivedAt: new Date(),
+        waivedById: administratorId,
+        waiverReason: dto.reason.trim(),
+        paymentReference: null,
+        paidAt: null,
+        paidById: null,
+      },
+    });
+
+    if (result.count !== 1) {
+      throw new BadRequestException(
+        'This commission has already been processed. Refresh and try again.',
+      );
+    }
+
+    return this.prisma.commissionRecord.findUnique({
+      where: { id: commissionId },
+      include: {
+        paidBy: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+        waivedBy: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+          },
+        },
+        rentalDeal: {
+          include: {
+            property: true,
+            tenant: true,
+            landlord: true,
+          },
+        },
+      },
+    });
+  }
   async getDashboardStats() {
     const [
       totalUsers,

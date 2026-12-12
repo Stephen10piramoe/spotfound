@@ -1,10 +1,19 @@
 import type {
+  AdministrationCommissionsQuery,
+  AdministrationCommissionsResponse,
+  AdministrationCommission,
+  MarkCommissionPaidRequest,
+  WaiveCommissionRequest,
+} from "../types/administration.types";
+import type {
   AccountStatusHistoryEntry,
   AdministrationDashboardStats,
   AdministrationUsersQuery,
   AdministrationUsersResponse,
   UpdateAccountStatusRequest,
   UpdateAccountStatusResult,
+  CommissionSettings,
+  UpdateCommissionSettingsRequest,
   PendingProperty,
   PendingPropertyImage,
   PropertyModerationResult,
@@ -265,4 +274,122 @@ export async function getAdministrationUserStatusHistory(
   );
 
   return handleResponse<AccountStatusHistoryEntry[]>(response);
+}
+
+// COMMISSION SETTINGS
+
+export async function getCommissionSettings(): Promise<
+  CommissionSettings
+> {
+  const response = await fetch(
+    `${API_BASE_URL}/commission-settings`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<CommissionSettings>(response);
+}
+
+export async function updateCommissionSettings(
+  request: UpdateCommissionSettingsRequest,
+): Promise<CommissionSettings> {
+  const response = await fetch(
+    `${API_BASE_URL}/commission-settings`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(request),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<CommissionSettings>(response);
+}
+
+
+// COMMISSION RECORD MANAGEMENT
+
+export async function getAdministrationCommissions(
+  query: AdministrationCommissionsQuery = {},
+): Promise<AdministrationCommissionsResponse> {
+  const searchParams = new URLSearchParams();
+
+  if (query.status) {
+    searchParams.set("status", query.status);
+  }
+
+  if (query.keyword?.trim()) {
+    searchParams.set("keyword", query.keyword.trim());
+  }
+
+  if (query.page !== undefined) {
+    searchParams.set("page", String(query.page));
+  }
+
+  if (query.limit !== undefined) {
+    searchParams.set("limit", String(query.limit));
+  }
+
+  const queryString = searchParams.toString();
+
+  const response = await fetch(
+    `${API_BASE_URL}/commissions${queryString ? `?${queryString}` : ""}`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<AdministrationCommissionsResponse>(response);
+}
+
+export async function markAdministrationCommissionPaid(
+  commissionId: string,
+  request: MarkCommissionPaidRequest,
+): Promise<AdministrationCommission> {
+  const response = await fetch(
+    `${API_BASE_URL}/commissions/${encodeURIComponent(commissionId)}/paid`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(request),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<AdministrationCommission>(response);
+}
+
+export async function waiveAdministrationCommission(
+  commissionId: string,
+  request: WaiveCommissionRequest,
+): Promise<AdministrationCommission> {
+  const response = await fetch(
+    `${API_BASE_URL}/commissions/${encodeURIComponent(commissionId)}/waive`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(request),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<AdministrationCommission>(response);
 }

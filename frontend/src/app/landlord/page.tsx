@@ -166,6 +166,13 @@ export default function LandlordDashboardPage() {
           </Link>
 
           <Link
+            href="/landlord/rental-deals"
+            className="inline-flex items-center justify-center rounded-lg border border-blue-300 bg-white px-5 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+          >
+            Rental Deals
+          </Link>
+
+          <Link
             href="/landlord/properties/new"
             className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
           >

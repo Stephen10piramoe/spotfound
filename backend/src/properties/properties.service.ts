@@ -10,6 +10,9 @@ import { UpdatePropertyDto } from './dto/update-property.dto';
 import { SearchPropertiesDto } from './dto/search-properties.dto';
 import { CreatePropertyImageDto } from './dto/create-property-image.dto';
 import { TenantInspectionResponseDto } from './dto/tenant-inspection-response.dto';
+import { CreateRentalDealDto } from './dto/create-rental-deal.dto';
+import { ConfirmRentalDealDto } from './dto/confirm-rental-deal.dto';
+import { UpdateRentalDealStatusDto } from './dto/update-rental-deal-status.dto';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
 import {
   InspectionRequestStatus,
@@ -1102,6 +1105,547 @@ export class PropertiesService {
         proposedDateTime,
         landlordResponse: dto.landlordResponse?.trim() || null,
         respondedAt: new Date(),
+      },
+      include: {
+        property: {
+          select: {
+            id: true,
+            title: true,
+          },
+        },
+        tenant: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
+      },
+    });
+  }
+
+  async createRentalDeal(actorId: string, inspectionRequestId: string, dto: CreateRentalDealDto) {
+    const inspection = await this.prisma.inspectionRequest.findUnique({
+      where: { id: inspectionRequestId },
+      include: {
+        property: {
+          select: {
+            id: true,
+            landlordId: true,
+            status: true,
+            currency: true,
+          },
+        },
+      },
+    });
+
+    if (!inspection) {
+      throw new NotFoundException('Inspection request not found.');
+    }
+
+    if (inspection.tenantId !== actorId && inspection.landlordId !== actorId) {
+      throw new ForbiddenException('You are not a party to this inspection request.');
+    }
+
+    if (inspection.status !== InspectionRequestStatus.COMPLETED) {
+      throw new BadRequestException('A rental deal can only be created after the inspection is completed.');
+    }
+
+    if (inspection.property.status !== PropertyStatus.PUBLISHED) {
+      throw new BadRequestException('This property is no longer available for rental.');
+    }
+
+    const existingDeal = await this.prisma.rentalDeal.findUnique({
+      where: { inspectionRequestId },
+    });
+
+    if (existingDeal) {
+      throw new BadRequestException('A rental deal already exists for this inspection.');
+    }
+
+    const activeDeal = await this.prisma.rentalDeal.findFirst({
+      where: {
+        propertyId: inspection.propertyId,
+        status: {
+          in: ['PENDING_CONFIRMATION', 'CONFIRMED'],
+        },
+      },
+    });
+
+    if (activeDeal) {
+      throw new BadRequestException('Another active rental deal already exists for this property.');
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const deal = await tx.rentalDeal.create({
+        data: {
+          propertyId: inspection.propertyId,
+          inspectionRequestId: inspection.id,
+          tenantId: inspection.tenantId,
+          landlordId: inspection.landlordId,
+          agreedRentalAmount: dto.agreedRentalAmount,
+          currency: inspection.property.currency,
+          rentalPeriod: dto.rentalPeriod,
+          status: 'PENDING_CONFIRMATION',
+        },
+        include: {
+          property: {
+            select: {
+              id: true,
+              title: true,
+              addressLine: true,
+            },
+          },
+          tenant: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+            },
+          },
+          landlord: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+            },
+          },
+        },
+      });
+
+      await tx.rentalDealHistory.create({
+        data: {
+          rentalDealId: deal.id,
+          actorId,
+          previousStatus: null,
+          newStatus: 'PENDING_CONFIRMATION',
+          action: 'DEAL_CREATED',
+          description: 'Rental agreement proposed for confirmation by both parties.',
+        },
+      });
+
+      return deal;
+    });
+  }
+
+  async confirmRentalDeal(
+    actorId: string,
+    dealId: string,
+    dto: ConfirmRentalDealDto,
+  ) {
+    const existingDeal = await this.prisma.rentalDeal.findUnique({
+      where: { id: dealId },
+    });
+
+    if (!existingDeal) {
+      throw new NotFoundException('Rental deal not found.');
+    }
+
+    const isTenant = existingDeal.tenantId === actorId;
+    const isLandlord = existingDeal.landlordId === actorId;
+
+    if (!isTenant && !isLandlord) {
+      throw new ForbiddenException('You are not a party to this rental deal.');
+    }
+
+    if (existingDeal.status !== 'PENDING_CONFIRMATION') {
+      throw new BadRequestException('This rental deal is no longer awaiting confirmation.');
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const now = new Date();
+
+      const confirmationUpdate = await tx.rentalDeal.updateMany({
+        where: {
+          id: dealId,
+          status: 'PENDING_CONFIRMATION',
+          ...(isTenant
+            ? { tenantConfirmedAt: null }
+            : { landlordConfirmedAt: null }),
+        },
+        data: isTenant
+          ? { tenantConfirmedAt: now }
+          : { landlordConfirmedAt: now },
+      });
+
+      if (confirmationUpdate.count !== 1) {
+        throw new BadRequestException('You have already confirmed this rental deal, or it is no longer awaiting confirmation.');
+      }
+
+      const deal = await tx.rentalDeal.findUnique({
+        where: { id: dealId },
+      });
+
+      if (!deal) {
+        throw new NotFoundException('Rental deal not found.');
+      }
+
+      const bothConfirmed = Boolean(
+        deal.tenantConfirmedAt && deal.landlordConfirmedAt,
+      );
+
+      let finalized = false;
+
+      if (bothConfirmed) {
+        const finalization = await tx.rentalDeal.updateMany({
+          where: {
+            id: dealId,
+            status: 'PENDING_CONFIRMATION',
+            tenantConfirmedAt: { not: null },
+            landlordConfirmedAt: { not: null },
+          },
+          data: {
+            status: 'CONFIRMED',
+            confirmedAt: now,
+          },
+        });
+
+        finalized = finalization.count === 1;
+
+        if (finalized) {
+          const propertyUpdate = await tx.property.updateMany({
+            where: {
+              id: deal.propertyId,
+              status: 'PUBLISHED',
+            },
+            data: {
+              status: 'RENTED',
+            },
+          });
+
+          if (propertyUpdate.count !== 1) {
+            throw new BadRequestException(
+              'The property is no longer available. The rental deal could not be finalized.',
+            );
+          }
+
+          const settings = await tx.commissionSettings.findUnique({
+            where: { id: 'default' },
+          });
+
+          if (settings?.isEnabled && Number(settings.commissionRate) > 0) {
+            const rentalAmount = Number(deal.agreedRentalAmount);
+            const rate = Number(settings.commissionRate);
+
+            let commissionAmount = Math.round(
+              rentalAmount * rate / 100 * 100,
+            ) / 100;
+
+            commissionAmount = Math.max(
+              commissionAmount,
+              Number(settings.minimumCommission),
+            );
+
+            if (settings.maximumCommission !== null) {
+              commissionAmount = Math.min(
+                commissionAmount,
+                Number(settings.maximumCommission),
+              );
+            }
+
+            await tx.commissionRecord.create({
+              data: {
+                rentalDealId: deal.id,
+                rentalAmount: deal.agreedRentalAmount,
+                commissionRate: settings.commissionRate,
+                commissionAmount,
+                currency: deal.currency,
+                status: 'PENDING',
+              },
+            });
+          }
+        }
+      }
+
+      await tx.rentalDealHistory.create({
+        data: {
+          rentalDealId: deal.id,
+          actorId,
+          previousStatus: 'PENDING_CONFIRMATION',
+          newStatus: finalized ? 'CONFIRMED' : 'PENDING_CONFIRMATION',
+          action: finalized ? 'DEAL_CONFIRMED' : 'PARTY_CONFIRMED',
+          description: finalized
+            ? 'Both parties confirmed the rental agreement. The property is now marked as rented.'
+            : dto.confirmationMessage?.trim() ||
+              (isTenant
+                ? 'The tenant confirmed the rental agreement.'
+                : 'The landlord confirmed the rental agreement.'),
+        },
+      });
+
+      return tx.rentalDeal.findUnique({
+        where: { id: deal.id },
+        include: {
+          property: {
+            select: {
+              id: true,
+              title: true,
+              status: true,
+            },
+          },
+          tenant: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+            },
+          },
+          landlord: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+            },
+          },
+          commission: true,
+        },
+      });
+    });
+  }
+
+
+  async findTenantRentalDeals(tenantId: string) {
+    return this.prisma.rentalDeal.findMany({
+      where: {
+        tenantId,
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+      include: {
+        property: {
+          select: {
+            id: true,
+            title: true,
+            addressLine: true,
+            status: true,
+            rentalAmount: true,
+            currency: true,
+            rentalPeriod: true,
+          },
+        },
+        landlord: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            phone: true,
+          },
+        },
+        inspectionRequest: {
+          select: {
+            id: true,
+            preferredDateTime: true,
+            status: true,
+          },
+        },
+        commission: true,
+        history: {
+          orderBy: {
+            createdAt: 'desc',
+          },
+          include: {
+            actor: {
+              select: {
+                id: true,
+                firstName: true,
+                lastName: true,
+              },
+            },
+          },
+        },
+      },
+    });
+  }
+
+  async findLandlordRentalDeals(landlordId: string) {
+    return this.prisma.rentalDeal.findMany({
+      where: {
+        landlordId,
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+      include: {
+        property: {
+          select: {
+            id: true,
+            title: true,
+            addressLine: true,
+            status: true,
+            rentalAmount: true,
+            currency: true,
+            rentalPeriod: true,
+          },
+        },
+        tenant: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            phone: true,
+          },
+        },
+        inspectionRequest: {
+          select: {
+            id: true,
+            preferredDateTime: true,
+            status: true,
+          },
+        },
+        commission: true,
+        history: {
+          orderBy: {
+            createdAt: 'desc',
+          },
+          include: {
+            actor: {
+              select: {
+                id: true,
+                firstName: true,
+                lastName: true,
+              },
+            },
+          },
+        },
+      },
+    });
+  }
+  async updateRentalDealStatus(
+    actorId: string,
+    dealId: string,
+    dto: UpdateRentalDealStatusDto,
+  ) {
+    const existingDeal = await this.prisma.rentalDeal.findUnique({
+      where: { id: dealId },
+    });
+
+    if (!existingDeal) {
+      throw new NotFoundException('Rental deal not found.');
+    }
+
+    if (
+      existingDeal.tenantId !== actorId &&
+      existingDeal.landlordId !== actorId
+    ) {
+      throw new ForbiddenException('You are not a party to this rental deal.');
+    }
+
+    const previousStatus = existingDeal.status;
+
+    if (dto.status === 'CANCELLED') {
+      if (previousStatus !== 'PENDING_CONFIRMATION') {
+        throw new BadRequestException(
+          'Only rental deals awaiting confirmation can be cancelled.',
+        );
+      }
+    }
+
+    if (dto.status === 'DISPUTED') {
+      if (!['PENDING_CONFIRMATION', 'CONFIRMED'].includes(previousStatus)) {
+        throw new BadRequestException(
+          'This rental deal cannot be disputed in its current status.',
+        );
+      }
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const update = await tx.rentalDeal.updateMany({
+        where: {
+          id: dealId,
+          status: previousStatus,
+        },
+        data: dto.status === 'CANCELLED'
+          ? {
+              status: 'CANCELLED',
+              cancellationReason: dto.reason.trim(),
+            }
+          : {
+              status: 'DISPUTED',
+              disputeReason: dto.reason.trim(),
+            },
+      });
+
+      if (update.count !== 1) {
+        throw new BadRequestException(
+          'The rental deal status has changed. Refresh and try again.',
+        );
+      }
+
+      await tx.rentalDealHistory.create({
+        data: {
+          rentalDealId: dealId,
+          actorId,
+          previousStatus,
+          newStatus: dto.status,
+          action: dto.status === 'CANCELLED'
+            ? 'DEAL_CANCELLED'
+            : 'DEAL_DISPUTED',
+          description: dto.reason.trim(),
+        },
+      });
+
+      return tx.rentalDeal.findUnique({
+        where: { id: dealId },
+        include: {
+          property: {
+            select: {
+              id: true,
+              title: true,
+              status: true,
+            },
+          },
+          tenant: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+            },
+          },
+          landlord: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+            },
+          },
+          commission: true,
+        },
+      });
+    });
+  }
+  async completeInspectionRequest(
+    landlordId: string,
+    requestId: string,
+  ) {
+    const request = await this.prisma.inspectionRequest.findUnique({
+      where: { id: requestId },
+    });
+
+    if (!request) {
+      throw new NotFoundException(
+        'Inspection request not found.',
+      );
+    }
+
+    if (request.landlordId !== landlordId) {
+      throw new ForbiddenException(
+        'You cannot complete an inspection request belonging to another landlord.',
+      );
+    }
+
+    if (request.status !== InspectionRequestStatus.ACCEPTED) {
+      throw new BadRequestException(
+        'Only accepted inspection requests can be marked as completed.',
+      );
+    }
+
+    return this.prisma.inspectionRequest.update({
+      where: { id: requestId },
+      data: {
+        status: InspectionRequestStatus.COMPLETED,
       },
       include: {
         property: {

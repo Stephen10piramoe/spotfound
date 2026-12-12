@@ -69,6 +69,18 @@ enum InspectionRequestStatus {
   CANCELLED
   COMPLETED
 }
+enum RentalDealStatus {
+  PENDING_CONFIRMATION
+  CONFIRMED
+  CANCELLED
+  DISPUTED
+}
+
+enum CommissionStatus {
+  PENDING
+  PAID
+  WAIVED
+}
 
 model User {
   id              String        @id @default(cuid()) @db.VarChar(30)
@@ -94,6 +106,12 @@ model User {
   recentlyViewedProperties PropertyView[]
   inspectionRequestsAsTenant InspectionRequest[] @relation("InspectionTenant")
   inspectionRequestsAsLandlord InspectionRequest[] @relation("InspectionLandlord")
+  rentalDealsAsTenant RentalDeal[] @relation("RentalDealTenant")
+  rentalDealsAsLandlord RentalDeal[] @relation("RentalDealLandlord")
+  rentalDealHistoryActions RentalDealHistory[] @relation("RentalDealHistoryActor")
+  commissionSettingsUpdates CommissionSettings[] @relation("CommissionSettingsUpdater")
+  commissionsPaid CommissionRecord[] @relation("CommissionPaidBy")
+  commissionsWaived CommissionRecord[] @relation("CommissionWaivedBy")
 
   @@index([status])
   @@index([createdAt])
@@ -177,6 +195,7 @@ model Property {
   favourites PropertyFavourite[]
   inspectionRequests InspectionRequest[]
   propertyViews PropertyView[]
+  rentalDeals RentalDeal[]
 
   @@index([landlordId])
   @@index([locationId])
@@ -207,6 +226,7 @@ model InspectionRequest {
   property          Property                @relation(fields: [propertyId], references: [id], onDelete: Restrict)
   tenant            User                    @relation("InspectionTenant", fields: [tenantId], references: [id], onDelete: Restrict)
   landlord          User                    @relation("InspectionLandlord", fields: [landlordId], references: [id], onDelete: Restrict)
+  rentalDeal        RentalDeal?
 
   @@index([tenantId, createdAt])
   @@index([landlordId, status, createdAt])
@@ -329,3 +349,103 @@ model AccountStatusHistory {
   @@index([changedAt])
 }
 
+
+model RentalDeal {
+  id                   String          @id @default(cuid()) @db.VarChar(30)
+  propertyId           String          @db.VarChar(30)
+  inspectionRequestId  String          @unique @db.VarChar(30)
+  tenantId             String          @db.VarChar(30)
+  landlordId           String          @db.VarChar(30)
+
+  agreedRentalAmount   Decimal         @db.Decimal(12, 2)
+  currency             String          @default("UGX") @db.VarChar(3)
+  rentalPeriod         RentalPeriod
+
+  status               RentalDealStatus @default(PENDING_CONFIRMATION)
+
+  tenantConfirmedAt    DateTime?       @db.DateTime(3)
+  landlordConfirmedAt  DateTime?       @db.DateTime(3)
+  confirmedAt          DateTime?       @db.DateTime(3)
+
+  cancellationReason   String?         @db.Text
+  disputeReason        String?         @db.Text
+
+  createdAt            DateTime        @default(now()) @db.DateTime(3)
+  updatedAt            DateTime        @updatedAt @db.DateTime(3)
+
+  property             Property        @relation(fields: [propertyId], references: [id], onDelete: Restrict)
+  inspectionRequest    InspectionRequest @relation(fields: [inspectionRequestId], references: [id], onDelete: Restrict)
+  tenant               User            @relation("RentalDealTenant", fields: [tenantId], references: [id], onDelete: Restrict)
+  landlord             User            @relation("RentalDealLandlord", fields: [landlordId], references: [id], onDelete: Restrict)
+
+  commission           CommissionRecord?
+  history              RentalDealHistory[]
+
+  @@index([propertyId, status])
+  @@index([tenantId, createdAt])
+  @@index([landlordId, createdAt])
+  @@index([status, createdAt])
+}
+model CommissionRecord {
+  id                 String           @id @default(cuid()) @db.VarChar(30)
+  rentalDealId       String           @unique @db.VarChar(30)
+
+  rentalAmount       Decimal          @db.Decimal(12, 2)
+  commissionRate     Decimal          @db.Decimal(5, 2)
+  commissionAmount   Decimal          @db.Decimal(12, 2)
+
+  currency           String           @default("UGX") @db.VarChar(3)
+  status             CommissionStatus @default(PENDING)
+
+  paymentReference   String?          @db.VarChar(191)
+  paidAt             DateTime?        @db.DateTime(3)
+  paidById           String?          @db.VarChar(30)
+  waivedAt           DateTime?        @db.DateTime(3)
+  waivedById         String?          @db.VarChar(30)
+  waiverReason       String?          @db.Text
+
+  createdAt          DateTime         @default(now()) @db.DateTime(3)
+  updatedAt          DateTime         @updatedAt @db.DateTime(3)
+
+  rentalDeal         RentalDeal       @relation(fields: [rentalDealId], references: [id], onDelete: Restrict)
+  paidBy             User?            @relation("CommissionPaidBy", fields: [paidById], references: [id], onDelete: SetNull)
+  waivedBy           User?            @relation("CommissionWaivedBy", fields: [waivedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([paidAt])
+}
+model CommissionSettings {
+  id                  String   @id @default(cuid()) @db.VarChar(30)
+  commissionRate      Decimal  @default(0.00) @db.Decimal(5, 2)
+  isEnabled            Boolean  @default(false)
+  currency             String   @default("UGX") @db.VarChar(3)
+  minimumCommission    Decimal  @default(0.00) @db.Decimal(12, 2)
+  maximumCommission    Decimal? @db.Decimal(12, 2)
+
+  updatedById          String?  @db.VarChar(30)
+  createdAt            DateTime @default(now()) @db.DateTime(3)
+  updatedAt            DateTime @updatedAt @db.DateTime(3)
+
+  updatedBy            User?    @relation("CommissionSettingsUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@index([updatedById])
+}
+model RentalDealHistory {
+  id                String           @id @default(cuid()) @db.VarChar(30)
+  rentalDealId      String           @db.VarChar(30)
+  actorId           String           @db.VarChar(30)
+
+  previousStatus    RentalDealStatus?
+  newStatus         RentalDealStatus
+  action            String           @db.VarChar(100)
+  description       String?          @db.Text
+
+  createdAt         DateTime         @default(now()) @db.DateTime(3)
+
+  rentalDeal        RentalDeal       @relation(fields: [rentalDealId], references: [id], onDelete: Restrict)
+  actor             User             @relation("RentalDealHistoryActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([rentalDealId, createdAt])
+  @@index([actorId, createdAt])
+  @@index([newStatus, createdAt])
+}

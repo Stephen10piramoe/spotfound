@@ -212,3 +212,86 @@ export interface TenantInspectionResponseInput {
   action: "ACCEPT_PROPOSAL" | "DECLINE_PROPOSAL" | "CANCEL";
   tenantMessage?: string;
 }
+export type RentalDealStatus =
+  | "PENDING_CONFIRMATION"
+  | "CONFIRMED"
+  | "CANCELLED"
+  | "DISPUTED";
+
+export type CommissionStatus =
+  | "PENDING"
+  | "PAID"
+  | "WAIVED";
+
+export interface CommissionRecord {
+  id: string;
+  rentalDealId: string;
+  rentalAmount: string | number;
+  commissionRate: string | number;
+  commissionAmount: string | number;
+  currency: string;
+  status: CommissionStatus;
+  paymentReference: string | null;
+  paidAt: string | null;
+  waivedAt: string | null;
+  waiverReason: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface RentalDealHistoryEntry {
+  id: string;
+  rentalDealId: string;
+  actorId: string;
+  previousStatus: RentalDealStatus | null;
+  newStatus: RentalDealStatus;
+  action: string;
+  description: string | null;
+  createdAt: string;
+  actor: InspectionRequestPerson;
+}
+
+export interface RentalDeal {
+  id: string;
+  propertyId: string;
+  inspectionRequestId: string;
+  tenantId: string;
+  landlordId: string;
+  agreedRentalAmount: string | number;
+  currency: string;
+  rentalPeriod: RentalPeriod;
+  status: RentalDealStatus;
+  tenantConfirmedAt: string | null;
+  landlordConfirmedAt: string | null;
+  confirmedAt: string | null;
+  cancellationReason: string | null;
+  disputeReason: string | null;
+  createdAt: string;
+  updatedAt: string;
+  property: InspectionRequestProperty & {
+    status?: PropertyStatus;
+  };
+  tenant?: InspectionRequestPerson;
+  landlord?: InspectionRequestPerson;
+  inspectionRequest?: {
+    id: string;
+    preferredDateTime: string;
+    status: InspectionRequestStatus;
+  };
+  commission?: CommissionRecord | null;
+  history?: RentalDealHistoryEntry[];
+}
+
+export interface CreateRentalDealInput {
+  agreedRentalAmount: number;
+  rentalPeriod: RentalPeriod;
+}
+
+export interface ConfirmRentalDealInput {
+  confirmationMessage?: string;
+}
+
+export interface UpdateRentalDealStatusInput {
+  status: "CANCELLED" | "DISPUTED";
+  reason: string;
+}
