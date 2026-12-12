@@ -411,7 +411,7 @@ export default function Home() {
           </p>
 
           <p>
-            A NAPIRIA rental marketplace initiative.
+            FLORIDA rental marketplace initiative.
           </p>
         </div>
       </footer>
