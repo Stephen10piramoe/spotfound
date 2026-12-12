@@ -35,7 +35,13 @@ function LoginForm() {
         password,
       });
 
-      router.push("/");
+      const returnUrl = searchParams.get("returnUrl");
+      const safeReturnUrl =
+        returnUrl && returnUrl.startsWith("/") && !returnUrl.startsWith("//")
+          ? returnUrl
+          : "/";
+
+      router.push(safeReturnUrl);
       router.refresh();
     } catch (err) {
       setError(

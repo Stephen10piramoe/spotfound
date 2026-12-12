@@ -75,6 +75,10 @@ export async function searchProperties(
     params.set("furnished", String(filters.furnished));
   }
 
+  if (filters.sortBy) {
+    params.set("sortBy", filters.sortBy);
+  }
+
   params.set("page", String(filters.page ?? 1));
   params.set("limit", String(filters.limit ?? 10));
 
@@ -258,4 +262,169 @@ export async function deletePropertyImage(
   );
 
   return handleResponse<{ message: string; imageId: string }>(response);
+}
+
+
+export async function getMyFavourites(): Promise<Property[]> {
+  const response = await fetch(`${API_BASE_URL}/my-favourites`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  });
+
+  return handleResponse<Property[]>(response);
+}
+
+export async function addFavourite(
+  propertyId: string,
+): Promise<{ message: string; propertyId: string }> {
+  const response = await fetch(
+    `${API_BASE_URL}/${encodeURIComponent(propertyId)}/favourite`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<{ message: string; propertyId: string }>(response);
+}
+
+export async function removeFavourite(
+  propertyId: string,
+): Promise<{ message: string; propertyId: string }> {
+  const response = await fetch(
+    `${API_BASE_URL}/${encodeURIComponent(propertyId)}/favourite`,
+    {
+      method: "DELETE",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<{ message: string; propertyId: string }>(response);
+}
+export async function getRecentlyViewed(): Promise<Property[]> {
+  const response = await fetch(`${API_BASE_URL}/recently-viewed`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  });
+
+  return handleResponse<Property[]>(response);
+}
+
+export async function recordPropertyView(
+  propertyId: string,
+): Promise<{ message: string; propertyId: string }> {
+  const response = await fetch(
+    `${API_BASE_URL}/${encodeURIComponent(propertyId)}/view`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<{ message: string; propertyId: string }>(response);
+}
+
+export async function createInspectionRequest(
+  propertyId: string,
+  input: CreateInspectionRequestInput,
+): Promise<InspectionRequest> {
+  const response = await fetch(
+    `${API_BASE_URL}/${encodeURIComponent(propertyId)}/inspection-requests`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(input),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<InspectionRequest>(response);
+}
+
+export async function getMyInspectionRequests(): Promise<InspectionRequest[]> {
+  const response = await fetch(
+    `${API_BASE_URL}/inspection-requests/tenant`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<InspectionRequest[]>(response);
+}
+
+export async function getLandlordInspectionRequests(): Promise<InspectionRequest[]> {
+  const response = await fetch(
+    `${API_BASE_URL}/inspection-requests/landlord`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<InspectionRequest[]>(response);
+}
+
+export async function respondToInspectionRequest(
+  requestId: string,
+  input: RespondToInspectionRequestInput,
+): Promise<InspectionRequest> {
+  const response = await fetch(
+    `${API_BASE_URL}/inspection-requests/${encodeURIComponent(requestId)}/landlord-response`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(input),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<InspectionRequest>(response);
+}
+
+export async function respondToProposedInspection(
+  requestId: string,
+  input: TenantInspectionResponseInput,
+): Promise<InspectionRequest> {
+  const response = await fetch(
+    `${API_BASE_URL}/inspection-requests/${encodeURIComponent(requestId)}/respond`,
+    {
+      method: "PATCH",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(input),
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<InspectionRequest>(response);
 }

@@ -14,6 +14,7 @@ import PropertyListings from "@/features/properties/components/PropertyListings"
 import type {
   PropertySearchParams,
   PropertyType,
+  RentalPeriod,
 } from "@/features/properties/types/property.types";
 
 const PROPERTY_TYPES: {
@@ -42,6 +43,11 @@ export default function Home() {
   const [keyword, setKeyword] = useState("");
   const [locationId, setLocationId] = useState("");
   const [propertyType, setPropertyType] = useState("");
+  const [minRent, setMinRent] = useState("");
+  const [maxRent, setMaxRent] = useState("");
+  const [rentalPeriod, setRentalPeriod] = useState("");
+  const [minBedrooms, setMinBedrooms] = useState("");
+  const [furnished, setFurnished] = useState(false);
 
   const [appliedFilters, setAppliedFilters] =
     useState<PropertySearchParams>({
@@ -60,6 +66,15 @@ export default function Home() {
       propertyType: propertyType
         ? (propertyType as PropertyType)
         : undefined,
+      minRent: minRent.trim() ? Number(minRent) : undefined,
+      maxRent: maxRent.trim() ? Number(maxRent) : undefined,
+      rentalPeriod: rentalPeriod
+        ? (rentalPeriod as RentalPeriod)
+        : undefined,
+      minBedrooms: minBedrooms.trim()
+        ? Number(minBedrooms)
+        : undefined,
+      furnished: furnished ? true : undefined,
       page: 1,
       limit: 12,
     });
@@ -130,13 +145,44 @@ export default function Home() {
           </Link>
 
           <div className="flex items-center gap-4">
+            {user?.roles.includes("TENANT") && (
+              <>
+                <Link
+                  href="/tenant/favourites"
+                  className="rounded-lg border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+                >
+                  Saved Properties
+                </Link>
+                <Link
+                  href="/tenant/recently-viewed"
+                  className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                >
+                  Recently Viewed
+                </Link>
+                <Link
+                  href="/tenant/inspection-requests"
+                  className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                >
+                  My Inspections
+                </Link>
+              </>
+            )}
+
             {user?.roles.includes("LANDLORD") && (
-              <Link
-                href="/landlord/properties/new"
-                className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-800"
-              >
-                + Add Property
-              </Link>
+              <>
+                <Link
+                  href="/landlord/inspection-requests"
+                  className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                >
+                  Inspection Requests
+                </Link>
+                <Link
+                  href="/landlord/properties/new"
+                  className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-800"
+                >
+                  + Add Property
+                </Link>
+              </>
             )}
 
             <span className="hidden text-sm text-gray-600 sm:block">
@@ -229,6 +275,103 @@ export default function Home() {
               value={locationId}
               onChange={setLocationId}
             />
+          </div>
+
+          <div>
+            <label
+              htmlFor="minimum-rent"
+              className="mb-2 block text-sm font-semibold text-gray-700"
+            >
+              Minimum rent (UGX)
+            </label>
+
+            <input
+              id="minimum-rent"
+              type="number"
+              min="0"
+              step="1000"
+              value={minRent}
+              onChange={(event) => setMinRent(event.target.value)}
+              placeholder="e.g. 100000"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="maximum-rent"
+              className="mb-2 block text-sm font-semibold text-gray-700"
+            >
+              Maximum rent (UGX)
+            </label>
+
+            <input
+              id="maximum-rent"
+              type="number"
+              min="0"
+              step="1000"
+              value={maxRent}
+              onChange={(event) => setMaxRent(event.target.value)}
+              placeholder="e.g. 1000000"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="rental-period"
+              className="mb-2 block text-sm font-semibold text-gray-700"
+            >
+              Rental period
+            </label>
+
+            <select
+              id="rental-period"
+              value={rentalPeriod}
+              onChange={(event) => setRentalPeriod(event.target.value)}
+              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="">Any rental period</option>
+              <option value="DAILY">Daily</option>
+              <option value="WEEKLY">Weekly</option>
+              <option value="MONTHLY">Monthly</option>
+              <option value="YEARLY">Yearly</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="minimum-bedrooms"
+              className="mb-2 block text-sm font-semibold text-gray-700"
+            >
+              Minimum bedrooms
+            </label>
+
+            <select
+              id="minimum-bedrooms"
+              value={minBedrooms}
+              onChange={(event) => setMinBedrooms(event.target.value)}
+              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+            >
+              <option value="">Any number</option>
+              <option value="1">1 or more</option>
+              <option value="2">2 or more</option>
+              <option value="3">3 or more</option>
+              <option value="4">4 or more</option>
+              <option value="5">5 or more</option>
+            </select>
+          </div>
+
+          <div className="flex items-center">
+            <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-gray-700">
+              <input
+                type="checkbox"
+                checked={furnished}
+                onChange={(event) => setFurnished(event.target.checked)}
+                className="h-4 w-4 rounded border-gray-300 text-blue-700 focus:ring-blue-600"
+              />
+              Furnished properties only
+            </label>
           </div>
 
           <div className="flex items-end">

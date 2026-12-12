@@ -58,6 +58,15 @@ export class SearchPropertiesDto {
   furnished?: string;
 
   @IsOptional()
+  @IsIn([
+    'NEWEST',
+    'OLDEST',
+    'PRICE_LOW_TO_HIGH',
+    'PRICE_HIGH_TO_LOW',
+  ])
+  sortBy?: string;
+
+  @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(1)

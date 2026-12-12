@@ -18,6 +18,9 @@ import { CreatePropertyDto } from './dto/create-property.dto';
 import { UpdatePropertyDto } from './dto/update-property.dto';
 import { CreatePropertyImageDto } from './dto/create-property-image.dto';
 import { SearchPropertiesDto } from './dto/search-properties.dto';
+import { TenantInspectionResponseDto } from './dto/tenant-inspection-response.dto';
+import { CreateInspectionRequestDto } from './dto/create-inspection-request.dto';
+import { RespondInspectionRequestDto } from './dto/respond-inspection-request.dto';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -58,6 +61,140 @@ export class PropertiesController {
     );
   }
 
+  @Get('recently-viewed')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT)
+  @HttpCode(HttpStatus.OK)
+  async findRecentlyViewed(
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return this.propertiesService.findRecentlyViewed(
+      request.user.sub,
+    );
+  }
+
+  @Post(':id/view')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT)
+  @HttpCode(HttpStatus.OK)
+  async recordPropertyView(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') propertyId: string,
+  ) {
+    return this.propertiesService.recordPropertyView(
+      request.user.sub,
+      propertyId,
+    );
+  }
+  @Get('my-favourites')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT)
+  @HttpCode(HttpStatus.OK)
+  async findMyFavourites(
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return this.propertiesService.findMyFavourites(
+      request.user.sub,
+    );
+  }
+
+  @Post(':id/favourite')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT)
+  @HttpCode(HttpStatus.OK)
+  async addFavourite(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') propertyId: string,
+  ) {
+    return this.propertiesService.addFavourite(
+      request.user.sub,
+      propertyId,
+    );
+  }
+
+  @Delete(':id/favourite')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT)
+  @HttpCode(HttpStatus.OK)
+  async removeFavourite(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') propertyId: string,
+  ) {
+    return this.propertiesService.removeFavourite(
+      request.user.sub,
+      propertyId,
+    );
+  }
+  @Post(':id/inspection-requests')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT)
+  @HttpCode(HttpStatus.CREATED)
+  async createInspectionRequest(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') propertyId: string,
+    @Body() dto: CreateInspectionRequestDto,
+  ) {
+    return this.propertiesService.createInspectionRequest(
+      request.user.sub,
+      propertyId,
+      dto,
+    );
+  }
+
+  @Get('inspection-requests/tenant')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT)
+  @HttpCode(HttpStatus.OK)
+  async findMyInspectionRequests(
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return this.propertiesService.findMyInspectionRequests(
+      request.user.sub,
+    );
+  }
+
+  @Get('inspection-requests/landlord')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LANDLORD)
+  @HttpCode(HttpStatus.OK)
+  async findLandlordInspectionRequests(
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return this.propertiesService.findLandlordInspectionRequests(
+      request.user.sub,
+    );
+  }
+
+  @Patch('inspection-requests/:requestId/landlord-response')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LANDLORD)
+  @HttpCode(HttpStatus.OK)
+  async respondToInspectionRequest(
+    @Req() request: AuthenticatedRequest,
+    @Param('requestId') requestId: string,
+    @Body() dto: RespondInspectionRequestDto,
+  ) {
+    return this.propertiesService.respondToInspectionRequest(
+      request.user.sub,
+      requestId,
+      dto,
+    );
+  }
+  @Patch('inspection-requests/:requestId/respond')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TENANT)
+  @HttpCode(HttpStatus.OK)
+  async respondToProposedInspection(
+    @Req() request: AuthenticatedRequest,
+    @Param('requestId') requestId: string,
+    @Body() dto: TenantInspectionResponseDto,
+  ) {
+    return this.propertiesService.respondToProposedInspection(
+      request.user.sub,
+      requestId,
+      dto,
+    );
+  }
   @Get(':id')
   @HttpCode(HttpStatus.OK)
   async findPublishedProperty(

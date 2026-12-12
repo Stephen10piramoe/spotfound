@@ -61,6 +61,15 @@ enum PropertyImageStatus {
   REJECTED
 }
 
+enum InspectionRequestStatus {
+  REQUESTED
+  ACCEPTED
+  DECLINED
+  RESCHEDULE_PROPOSED
+  CANCELLED
+  COMPLETED
+}
+
 model User {
   id              String        @id @default(cuid()) @db.VarChar(30)
   firstName       String        @db.VarChar(100)
@@ -81,6 +90,10 @@ model User {
   imageReviews           PropertyImageReview[] @relation("PropertyImageReviewers")
   accountStatusChanges   AccountStatusHistory[] @relation("AccountStatusTarget")
   accountStatusActions   AccountStatusHistory[] @relation("AccountStatusActor")
+  propertyFavourites PropertyFavourite[]
+  recentlyViewedProperties PropertyView[]
+  inspectionRequestsAsTenant InspectionRequest[] @relation("InspectionTenant")
+  inspectionRequestsAsLandlord InspectionRequest[] @relation("InspectionLandlord")
 
   @@index([status])
   @@index([createdAt])
@@ -161,6 +174,9 @@ model Property {
   images         PropertyImage[]
   amenities      PropertyAmenity[]
   reviews        PropertyReview[]
+  favourites PropertyFavourite[]
+  inspectionRequests InspectionRequest[]
+  propertyViews PropertyView[]
 
   @@index([landlordId])
   @@index([locationId])
@@ -170,6 +186,57 @@ model Property {
   @@index([createdAt])
 }
 
+model InspectionRequest {
+  id                String                  @id @default(cuid()) @db.VarChar(30)
+  propertyId        String                  @db.VarChar(30)
+  tenantId          String                  @db.VarChar(30)
+  landlordId        String                  @db.VarChar(30)
+
+  preferredDateTime DateTime                @db.DateTime(3)
+  proposedDateTime  DateTime?               @db.DateTime(3)
+
+  status            InspectionRequestStatus @default(REQUESTED)
+
+  tenantMessage     String?                 @db.Text
+  landlordResponse  String?                 @db.Text
+
+  respondedAt       DateTime?               @db.DateTime(3)
+  createdAt         DateTime                @default(now()) @db.DateTime(3)
+  updatedAt         DateTime                @updatedAt @db.DateTime(3)
+
+  property          Property                @relation(fields: [propertyId], references: [id], onDelete: Restrict)
+  tenant            User                    @relation("InspectionTenant", fields: [tenantId], references: [id], onDelete: Restrict)
+  landlord          User                    @relation("InspectionLandlord", fields: [landlordId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, createdAt])
+  @@index([landlordId, status, createdAt])
+  @@index([propertyId, status])
+}
+model PropertyFavourite {
+  userId     String   @db.VarChar(30)
+  propertyId String   @db.VarChar(30)
+  createdAt  DateTime @default(now()) @db.DateTime(3)
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@id([userId, propertyId])
+  @@index([propertyId])
+  @@index([userId, createdAt])
+}
+
+model PropertyView {
+  userId     String   @db.VarChar(30)
+  propertyId String   @db.VarChar(30)
+  viewedAt   DateTime @default(now()) @db.DateTime(3)
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@id([userId, propertyId])
+  @@index([userId, viewedAt])
+  @@index([propertyId])
+}
 model PropertyImage {
   id           String             @id @default(cuid()) @db.VarChar(30)
   propertyId   String             @db.VarChar(30)

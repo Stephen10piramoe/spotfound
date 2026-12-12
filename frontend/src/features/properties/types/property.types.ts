@@ -1,4 +1,4 @@
-﻿export type PropertyType =
+export type PropertyType =
   | "ROOM"
   | "SELF_CONTAINED"
   | "APARTMENT"
@@ -100,6 +100,12 @@ export interface Property {
   reviews: PropertyReviewFeedback[];
 }
 
+export type PropertySortOption =
+  | "NEWEST"
+  | "OLDEST"
+  | "PRICE_LOW_TO_HIGH"
+  | "PRICE_HIGH_TO_LOW";
+
 export interface PropertySearchParams {
   keyword?: string;
   locationId?: string;
@@ -109,6 +115,7 @@ export interface PropertySearchParams {
   rentalPeriod?: RentalPeriod;
   minBedrooms?: number;
   furnished?: boolean;
+  sortBy?: PropertySortOption;
   page?: number;
   limit?: number;
 }
@@ -142,3 +149,66 @@ export interface CreatePropertyInput {
   availableFrom?: string;
 }
 
+
+
+export type InspectionRequestStatus =
+  | "REQUESTED"
+  | "ACCEPTED"
+  | "DECLINED"
+  | "RESCHEDULE_PROPOSED"
+  | "CANCELLED"
+  | "COMPLETED";
+
+export interface InspectionRequestProperty {
+  id: string;
+  title: string;
+  propertyType?: PropertyType;
+  rentalAmount?: string | number;
+  currency?: string;
+  rentalPeriod?: RentalPeriod | null;
+  addressLine?: string | null;
+  location?: PropertyLocation;
+  images?: PropertyImage[];
+}
+
+export interface InspectionRequestPerson {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email?: string | null;
+  phone?: string | null;
+}
+
+export interface InspectionRequest {
+  id: string;
+  propertyId: string;
+  tenantId: string;
+  landlordId: string;
+  preferredDateTime: string;
+  proposedDateTime: string | null;
+  status: InspectionRequestStatus;
+  tenantMessage: string | null;
+  landlordResponse: string | null;
+  respondedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  property: InspectionRequestProperty;
+  tenant?: InspectionRequestPerson;
+  landlord?: InspectionRequestPerson;
+}
+
+export interface CreateInspectionRequestInput {
+  preferredDateTime: string;
+  tenantMessage?: string;
+}
+
+export interface RespondToInspectionRequestInput {
+  status: "ACCEPTED" | "DECLINED" | "RESCHEDULE_PROPOSED";
+  proposedDateTime?: string;
+  landlordResponse?: string;
+}
+
+export interface TenantInspectionResponseInput {
+  action: "ACCEPT_PROPOSAL" | "DECLINE_PROPOSAL" | "CANCEL";
+  tenantMessage?: string;
+}

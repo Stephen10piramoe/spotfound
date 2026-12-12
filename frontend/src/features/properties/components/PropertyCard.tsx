@@ -1,7 +1,13 @@
-﻿import type { Property } from "../types/property.types";
+"use client";
+
+import type { Property } from "../types/property.types";
 
 interface PropertyCardProps {
   property: Property;
+  isFavourited?: boolean;
+  favouriteBusy?: boolean;
+  showFavourite?: boolean;
+  onToggleFavourite?: () => void;
 }
 
 function formatRent(property: Property): string {
@@ -31,6 +37,10 @@ function formatRentalPeriod(
 
 export default function PropertyCard({
   property,
+  isFavourited = false,
+  favouriteBusy = false,
+  showFavourite = false,
+  onToggleFavourite,
 }: PropertyCardProps) {
   const primaryImage =
     property.images.find((image) => image.isPrimary) ??
@@ -64,6 +74,20 @@ export default function PropertyCard({
           </div>
         )}
 
+        {showFavourite && (
+          <button
+            type="button"
+            onClick={onToggleFavourite}
+            disabled={favouriteBusy}
+            aria-label={isFavourited ? "Remove from saved properties" : "Save property"}
+            aria-pressed={isFavourited}
+            className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-2xl shadow-md transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <span className={isFavourited ? "text-red-600" : "text-gray-500"}>
+              {isFavourited ? "♥" : "♡"}
+            </span>
+          </button>
+        )}
         <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-gray-700 shadow-sm">
           {formatPropertyType(property.propertyType)}
         </span>

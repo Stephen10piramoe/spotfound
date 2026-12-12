@@ -9,8 +9,10 @@ import { CreatePropertyDto } from './dto/create-property.dto';
 import { UpdatePropertyDto } from './dto/update-property.dto';
 import { SearchPropertiesDto } from './dto/search-properties.dto';
 import { CreatePropertyImageDto } from './dto/create-property-image.dto';
+import { TenantInspectionResponseDto } from './dto/tenant-inspection-response.dto';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
 import {
+  InspectionRequestStatus,
   PropertyImageStatus,
   PropertyStatus,
 } from '../generated/prisma/client';
@@ -268,9 +270,14 @@ export class PropertiesService {
             },
           },
         },
-        orderBy: {
-          publishedAt: 'desc',
-        },
+        orderBy:
+          dto.sortBy === 'OLDEST'
+            ? { publishedAt: 'asc' }
+            : dto.sortBy === 'PRICE_LOW_TO_HIGH'
+              ? { rentalAmount: 'asc' }
+              : dto.sortBy === 'PRICE_HIGH_TO_LOW'
+                ? { rentalAmount: 'desc' }
+                : { publishedAt: 'desc' },
         skip,
         take: limit,
       }),
@@ -286,6 +293,246 @@ export class PropertiesService {
         totalPages: Math.ceil(total / limit),
       },
     };
+  }
+  async recordPropertyView(userId: string, propertyId: string) {
+    const property = await this.prisma.property.findFirst({
+      where: {
+        id: propertyId,
+        status: 'PUBLISHED',
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!property) {
+      throw new NotFoundException('Published property not found.');
+    }
+
+    await this.prisma.propertyView.upsert({
+      where: {
+        userId_propertyId: {
+          userId,
+          propertyId,
+        },
+      },
+      create: {
+        userId,
+        propertyId,
+        viewedAt: new Date(),
+      },
+      update: {
+        viewedAt: new Date(),
+      },
+    });
+
+    return {
+      message: 'Property view recorded.',
+      propertyId,
+    };
+  }
+
+  async findRecentlyViewed(userId: string) {
+    const views = await this.prisma.propertyView.findMany({
+      where: {
+        userId,
+        property: {
+          status: 'PUBLISHED',
+        },
+      },
+      orderBy: {
+        viewedAt: 'desc',
+      },
+      take: 20,
+      select: {
+        viewedAt: true,
+        property: {
+          select: {
+            id: true,
+            title: true,
+            description: true,
+            propertyType: true,
+            rentalAmount: true,
+            currency: true,
+            rentalPeriod: true,
+            bedrooms: true,
+            bathrooms: true,
+            toilets: true,
+            furnished: true,
+            areaSqm: true,
+            availableFrom: true,
+            publishedAt: true,
+            createdAt: true,
+            location: {
+              select: {
+                id: true,
+                name: true,
+                type: true,
+                parentId: true,
+              },
+            },
+            images: {
+              where: {
+                status: PropertyImageStatus.APPROVED,
+              },
+              select: {
+                id: true,
+                imageUrl: true,
+                altText: true,
+                displayOrder: true,
+                isPrimary: true,
+              },
+              orderBy: {
+                displayOrder: 'asc',
+              },
+            },
+            amenities: {
+              select: {
+                amenity: {
+                  select: {
+                    id: true,
+                    name: true,
+                    description: true,
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    return views.map((view) => ({
+      ...view.property,
+      viewedAt: view.viewedAt,
+    }));
+  }
+  async addFavourite(userId: string, propertyId: string) {
+    const property = await this.prisma.property.findFirst({
+      where: {
+        id: propertyId,
+        status: 'PUBLISHED',
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!property) {
+      throw new NotFoundException('Published property not found.');
+    }
+
+    await this.prisma.propertyFavourite.upsert({
+      where: {
+        userId_propertyId: {
+          userId,
+          propertyId,
+        },
+      },
+      create: {
+        userId,
+        propertyId,
+      },
+      update: {},
+    });
+
+    return {
+      message: 'Property added to favourites.',
+      propertyId,
+    };
+  }
+
+  async removeFavourite(userId: string, propertyId: string) {
+    const result = await this.prisma.propertyFavourite.deleteMany({
+      where: {
+        userId,
+        propertyId,
+      },
+    });
+
+    if (result.count === 0) {
+      throw new NotFoundException('Favourite property not found.');
+    }
+
+    return {
+      message: 'Property removed from favourites.',
+      propertyId,
+    };
+  }
+
+  async findMyFavourites(userId: string) {
+    const favourites = await this.prisma.propertyFavourite.findMany({
+      where: {
+        userId,
+        property: {
+          status: 'PUBLISHED',
+        },
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+      select: {
+        createdAt: true,
+        property: {
+          select: {
+            id: true,
+            title: true,
+            description: true,
+            propertyType: true,
+            rentalAmount: true,
+            currency: true,
+            rentalPeriod: true,
+            bedrooms: true,
+            bathrooms: true,
+            toilets: true,
+            furnished: true,
+            areaSqm: true,
+            availableFrom: true,
+            publishedAt: true,
+            createdAt: true,
+            location: {
+              select: {
+                id: true,
+                name: true,
+                type: true,
+                parentId: true,
+              },
+            },
+            images: {
+              where: {
+                status: PropertyImageStatus.APPROVED,
+              },
+              select: {
+                id: true,
+                imageUrl: true,
+                altText: true,
+                displayOrder: true,
+                isPrimary: true,
+              },
+              orderBy: {
+                displayOrder: 'asc',
+              },
+            },
+            amenities: {
+              select: {
+                amenity: {
+                  select: {
+                    id: true,
+                    name: true,
+                    description: true,
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    return favourites.map((favourite) => ({
+      ...favourite.property,
+      favouritedAt: favourite.createdAt,
+    }));
   }
   async findPublishedProperty(propertyId: string) {
     const property = await this.prisma.property.findFirst({
@@ -627,6 +874,333 @@ export class PropertiesService {
       message: 'Property image removed successfully.',
       imageId,
     };
+  }
+  async createInspectionRequest(
+    tenantId: string,
+    propertyId: string,
+    dto: CreateInspectionRequestDto,
+  ) {
+    const property = await this.prisma.property.findFirst({
+      where: {
+        id: propertyId,
+        status: PropertyStatus.PUBLISHED,
+      },
+      select: {
+        id: true,
+        landlordId: true,
+      },
+    });
+
+    if (!property) {
+      throw new NotFoundException('Published property not found.');
+    }
+
+    if (property.landlordId === tenantId) {
+      throw new ForbiddenException(
+        'You cannot request an inspection for your own property.',
+      );
+    }
+
+    const preferredDateTime = new Date(dto.preferredDateTime);
+
+    if (preferredDateTime <= new Date()) {
+      throw new BadRequestException(
+        'The preferred inspection date must be in the future.',
+      );
+    }
+
+    const existingRequest =
+      await this.prisma.inspectionRequest.findFirst({
+        where: {
+          tenantId,
+          propertyId,
+          status: {
+            in: [
+              InspectionRequestStatus.REQUESTED,
+              InspectionRequestStatus.ACCEPTED,
+              InspectionRequestStatus.RESCHEDULE_PROPOSED,
+            ],
+          },
+        },
+      });
+
+    if (existingRequest) {
+      throw new BadRequestException(
+        'You already have an active inspection request for this property.',
+      );
+    }
+
+    return this.prisma.inspectionRequest.create({
+      data: {
+        propertyId,
+        tenantId,
+        landlordId: property.landlordId,
+        preferredDateTime,
+        tenantMessage: dto.tenantMessage?.trim() || null,
+      },
+      include: {
+        property: {
+          select: {
+            id: true,
+            title: true,
+            addressLine: true,
+          },
+        },
+        landlord: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
+      },
+    });
+  }
+
+  async findMyInspectionRequests(tenantId: string) {
+    return this.prisma.inspectionRequest.findMany({
+      where: {
+        tenantId,
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+      include: {
+        property: {
+          select: {
+            id: true,
+            title: true,
+            propertyType: true,
+            rentalAmount: true,
+            currency: true,
+            rentalPeriod: true,
+            addressLine: true,
+            location: true,
+            images: {
+              where: {
+                status: PropertyImageStatus.APPROVED,
+              },
+              orderBy: {
+                displayOrder: 'asc',
+              },
+              take: 1,
+            },
+          },
+        },
+        landlord: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
+      },
+    });
+  }
+
+  async findLandlordInspectionRequests(landlordId: string) {
+    return this.prisma.inspectionRequest.findMany({
+      where: {
+        landlordId,
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+      include: {
+        property: {
+          select: {
+            id: true,
+            title: true,
+            propertyType: true,
+            addressLine: true,
+            location: true,
+          },
+        },
+        tenant: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            email: true,
+            phone: true,
+          },
+        },
+      },
+    });
+  }
+
+  async respondToInspectionRequest(
+    landlordId: string,
+    requestId: string,
+    dto: RespondInspectionRequestDto,
+  ) {
+    const request =
+      await this.prisma.inspectionRequest.findUnique({
+        where: {
+          id: requestId,
+        },
+      });
+
+    if (!request) {
+      throw new NotFoundException(
+        'Inspection request not found.',
+      );
+    }
+
+    if (request.landlordId !== landlordId) {
+      throw new ForbiddenException(
+        'You cannot respond to an inspection request for another landlord.',
+      );
+    }
+
+    if (request.status !== InspectionRequestStatus.REQUESTED) {
+      throw new BadRequestException(
+        'Only inspection requests awaiting a response can be updated.',
+      );
+    }
+
+    const allowedStatuses = [
+      InspectionRequestStatus.ACCEPTED,
+      InspectionRequestStatus.DECLINED,
+      InspectionRequestStatus.RESCHEDULE_PROPOSED,
+    ];
+
+    if (!allowedStatuses.includes(dto.status)) {
+      throw new BadRequestException(
+        'Invalid landlord inspection response.',
+      );
+    }
+
+    let proposedDateTime: Date | null = null;
+
+    if (dto.status === InspectionRequestStatus.RESCHEDULE_PROPOSED) {
+      if (!dto.proposedDateTime) {
+        throw new BadRequestException(
+          'A proposed date and time are required when rescheduling.',
+        );
+      }
+
+      proposedDateTime = new Date(dto.proposedDateTime);
+
+      if (proposedDateTime <= new Date()) {
+        throw new BadRequestException(
+          'The proposed inspection date must be in the future.',
+        );
+      }
+    } else if (dto.proposedDateTime) {
+      throw new BadRequestException(
+        'A proposed date is only allowed when rescheduling.',
+      );
+    }
+
+    return this.prisma.inspectionRequest.update({
+      where: {
+        id: requestId,
+      },
+      data: {
+        status: dto.status,
+        proposedDateTime,
+        landlordResponse: dto.landlordResponse?.trim() || null,
+        respondedAt: new Date(),
+      },
+      include: {
+        property: {
+          select: {
+            id: true,
+            title: true,
+          },
+        },
+        tenant: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
+      },
+    });
+  }
+  async respondToProposedInspection(
+    tenantId: string,
+    requestId: string,
+    dto: TenantInspectionResponseDto,
+  ) {
+    const request = await this.prisma.inspectionRequest.findUnique({
+      where: { id: requestId },
+    });
+
+    if (!request) {
+      throw new NotFoundException('Inspection request not found.');
+    }
+
+    if (request.tenantId !== tenantId) {
+      throw new ForbiddenException(
+        'You cannot modify another tenant inspection request.',
+      );
+    }
+
+    if (dto.action === 'CANCEL') {
+      if (
+        ![
+          InspectionRequestStatus.REQUESTED,
+          InspectionRequestStatus.ACCEPTED,
+          InspectionRequestStatus.RESCHEDULE_PROPOSED,
+        ].includes(request.status)
+      ) {
+        throw new BadRequestException(
+          'This inspection request can no longer be cancelled.',
+        );
+      }
+
+      return this.prisma.inspectionRequest.update({
+        where: { id: requestId },
+        data: {
+          status: InspectionRequestStatus.CANCELLED,
+          proposedDateTime: null,
+          tenantMessage: dto.tenantMessage?.trim() || request.tenantMessage,
+        },
+      });
+    }
+
+    if (
+      request.status !== InspectionRequestStatus.RESCHEDULE_PROPOSED
+    ) {
+      throw new BadRequestException(
+        'There is no proposed alternative date awaiting your response.',
+      );
+    }
+
+    if (!request.proposedDateTime) {
+      throw new BadRequestException(
+        'The proposed inspection date is missing.',
+      );
+    }
+
+    if (dto.action === 'ACCEPT_PROPOSAL') {
+      return this.prisma.inspectionRequest.update({
+        where: { id: requestId },
+        data: {
+          preferredDateTime: request.proposedDateTime,
+          proposedDateTime: null,
+          status: InspectionRequestStatus.ACCEPTED,
+          tenantMessage: dto.tenantMessage?.trim() || request.tenantMessage,
+        },
+      });
+    }
+
+    if (dto.action === 'DECLINE_PROPOSAL') {
+      return this.prisma.inspectionRequest.update({
+        where: { id: requestId },
+        data: {
+          proposedDateTime: null,
+          status: InspectionRequestStatus.REQUESTED,
+          landlordResponse: null,
+          tenantMessage: dto.tenantMessage?.trim() || request.tenantMessage,
+        },
+      });
+    }
+
+    throw new BadRequestException('Invalid tenant inspection response.');
   }
   async submitForReview(landlordId: string, propertyId: string) {
     const property = await this.prisma.property.findUnique({

@@ -157,12 +157,21 @@ export default function LandlordDashboardPage() {
           </p>
         </div>
 
-        <Link
-          href="/landlord/properties/new"
-          className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
-        >
-          + Add a property
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/landlord/inspection-requests"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            Inspection Requests
+          </Link>
+
+          <Link
+            href="/landlord/properties/new"
+            className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+          >
+            + Add a property
+          </Link>
+        </div>
       </section>
 
       {error && (
