@@ -1,4 +1,4 @@
-﻿import {
+import {
   Injectable,
   NotFoundException,
   ForbiddenException,
@@ -571,6 +571,62 @@ export class PropertiesService {
         status: PropertyImageStatus.PENDING,
       },
     });
+  }
+  async deletePropertyImage(
+    landlordId: string,
+    propertyId: string,
+    imageId: string,
+  ) {
+    await this.getPropertyForImageUpload(landlordId, propertyId);
+
+    const image = await this.prisma.propertyImage.findFirst({
+      where: {
+        id: imageId,
+        propertyId,
+      },
+      include: {
+        reviews: {
+          select: {
+            id: true,
+          },
+        },
+      },
+    });
+
+    if (!image) {
+      throw new NotFoundException('Property image not found.');
+    }
+
+    if (image.status !== PropertyImageStatus.PENDING) {
+      throw new BadRequestException(
+        'Only pending images without administrator review can be removed.',
+      );
+    }
+
+    if (image.reviews.length > 0) {
+      throw new BadRequestException(
+        'An image with administrator review history cannot be removed.',
+      );
+    }
+
+    if (!image.storageKey) {
+      throw new BadRequestException(
+        'This image cannot be safely removed because its storage identifier is missing.',
+      );
+    }
+
+    await this.cloudinaryService.deletePropertyImage(image.storageKey);
+
+    await this.prisma.propertyImage.delete({
+      where: {
+        id: imageId,
+      },
+    });
+
+    return {
+      message: 'Property image removed successfully.',
+      imageId,
+    };
   }
   async submitForReview(landlordId: string, propertyId: string) {
     const property = await this.prisma.property.findUnique({

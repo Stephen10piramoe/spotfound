@@ -1,5 +1,6 @@
-﻿import {
+import {
   Body,
+  Delete,
   Controller,
   Get,
   HttpCode,
@@ -124,6 +125,21 @@ export class PropertiesController {
     );
   }
 
+  @Delete(':id/images/:imageId')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.LANDLORD)
+  @HttpCode(HttpStatus.OK)
+  async deletePropertyImage(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') propertyId: string,
+    @Param('imageId') imageId: string,
+  ) {
+    return this.propertiesService.deletePropertyImage(
+      request.user.sub,
+      propertyId,
+      imageId,
+    );
+  }
   @Post(':id/submit')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.LANDLORD)

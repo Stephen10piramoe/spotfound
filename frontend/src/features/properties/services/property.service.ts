@@ -242,3 +242,20 @@ export async function getMyProperties(): Promise<Property[]> {
 
   return handleResponse<Property[]>(response);
 }
+export async function deletePropertyImage(
+  propertyId: string,
+  imageId: string,
+): Promise<{ message: string; imageId: string }> {
+  const response = await fetch(
+    `${API_BASE_URL}/${encodeURIComponent(propertyId)}/images/${encodeURIComponent(imageId)}`,
+    {
+      method: "DELETE",
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    },
+  );
+
+  return handleResponse<{ message: string; imageId: string }>(response);
+}

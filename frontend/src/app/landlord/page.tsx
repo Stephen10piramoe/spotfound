@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -264,7 +264,7 @@ export default function LandlordDashboardPage() {
                     </div>
 
                     <p className="mt-1 text-sm text-slate-500">
-                      {property.location.name} Â· {property.propertyType
+                      {property.location.name} · {property.propertyType
                         .toLowerCase()
                         .replace(/_/g, " ")}
                     </p>
@@ -352,13 +352,19 @@ export default function LandlordDashboardPage() {
                       >
                         View listing
                       </Link>
+                    ) : property.status === "DRAFT" ||
+                      property.status === "REJECTED" ? (
+                      <Link
+                        href={`/landlord/properties/${encodeURIComponent(property.id)}/edit`}
+                        className="rounded-lg border border-blue-300 px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+                      >
+                        {property.status === "REJECTED"
+                          ? "Edit and resubmit"
+                          : "Continue editing"}
+                      </Link>
                     ) : (
                       <span className="text-xs text-slate-400">
-                        {property.status === "REJECTED"
-                          ? "Review required"
-                          : property.status === "DRAFT"
-                            ? "Not yet published"
-                            : "Processing"}
+                        Processing
                       </span>
                     )}
                   </div>
