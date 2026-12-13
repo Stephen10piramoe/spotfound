@@ -372,6 +372,13 @@ export type EnumRentalDealStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumRentalDealStatusFilter<$PrismaModel> | $Enums.RentalDealStatus
 }
 
+export type EnumRentalDealResolutionNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.RentalDealResolution | Prisma.EnumRentalDealResolutionFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RentalDealResolution[] | null
+  notIn?: $Enums.RentalDealResolution[] | null
+  not?: Prisma.NestedEnumRentalDealResolutionNullableFilter<$PrismaModel> | $Enums.RentalDealResolution | null
+}
+
 export type EnumRentalDealStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.RentalDealStatus | Prisma.EnumRentalDealStatusFieldRefInput<$PrismaModel>
   in?: $Enums.RentalDealStatus[]
@@ -380,6 +387,16 @@ export type EnumRentalDealStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRentalDealStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRentalDealStatusFilter<$PrismaModel>
+}
+
+export type EnumRentalDealResolutionNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RentalDealResolution | Prisma.EnumRentalDealResolutionFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RentalDealResolution[] | null
+  notIn?: $Enums.RentalDealResolution[] | null
+  not?: Prisma.NestedEnumRentalDealResolutionNullableWithAggregatesFilter<$PrismaModel> | $Enums.RentalDealResolution | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRentalDealResolutionNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRentalDealResolutionNullableFilter<$PrismaModel>
 }
 
 export type EnumCommissionStatusFilter<$PrismaModel = never> = {
@@ -414,6 +431,23 @@ export type EnumRentalDealStatusNullableWithAggregatesFilter<$PrismaModel = neve
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRentalDealStatusNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRentalDealStatusNullableFilter<$PrismaModel>
+}
+
+export type EnumNotificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[]
+  notIn?: $Enums.NotificationType[]
+  not?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+}
+
+export type EnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[]
+  notIn?: $Enums.NotificationType[]
+  not?: Prisma.NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
 }
 
 export type NestedStringFilter<$PrismaModel = never> = {
@@ -791,6 +825,13 @@ export type NestedEnumRentalDealStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumRentalDealStatusFilter<$PrismaModel> | $Enums.RentalDealStatus
 }
 
+export type NestedEnumRentalDealResolutionNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.RentalDealResolution | Prisma.EnumRentalDealResolutionFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RentalDealResolution[] | null
+  notIn?: $Enums.RentalDealResolution[] | null
+  not?: Prisma.NestedEnumRentalDealResolutionNullableFilter<$PrismaModel> | $Enums.RentalDealResolution | null
+}
+
 export type NestedEnumRentalDealStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.RentalDealStatus | Prisma.EnumRentalDealStatusFieldRefInput<$PrismaModel>
   in?: $Enums.RentalDealStatus[]
@@ -799,6 +840,16 @@ export type NestedEnumRentalDealStatusWithAggregatesFilter<$PrismaModel = never>
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRentalDealStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRentalDealStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumRentalDealResolutionNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RentalDealResolution | Prisma.EnumRentalDealResolutionFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RentalDealResolution[] | null
+  notIn?: $Enums.RentalDealResolution[] | null
+  not?: Prisma.NestedEnumRentalDealResolutionNullableWithAggregatesFilter<$PrismaModel> | $Enums.RentalDealResolution | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRentalDealResolutionNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRentalDealResolutionNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumCommissionStatusFilter<$PrismaModel = never> = {
@@ -833,6 +884,23 @@ export type NestedEnumRentalDealStatusNullableWithAggregatesFilter<$PrismaModel 
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRentalDealStatusNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRentalDealStatusNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumNotificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[]
+  notIn?: $Enums.NotificationType[]
+  not?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+}
+
+export type NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.NotificationType | Prisma.EnumNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.NotificationType[]
+  notIn?: $Enums.NotificationType[]
+  not?: Prisma.NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumNotificationTypeFilter<$PrismaModel>
 }
 
 

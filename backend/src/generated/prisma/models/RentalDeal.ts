@@ -49,6 +49,10 @@ export type RentalDealMinAggregateOutputType = {
   confirmedAt: Date | null
   cancellationReason: string | null
   disputeReason: string | null
+  disputeResolution: $Enums.RentalDealResolution | null
+  disputeResolutionReason: string | null
+  disputeResolvedAt: Date | null
+  disputeResolvedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,6 +72,10 @@ export type RentalDealMaxAggregateOutputType = {
   confirmedAt: Date | null
   cancellationReason: string | null
   disputeReason: string | null
+  disputeResolution: $Enums.RentalDealResolution | null
+  disputeResolutionReason: string | null
+  disputeResolvedAt: Date | null
+  disputeResolvedById: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -87,6 +95,10 @@ export type RentalDealCountAggregateOutputType = {
   confirmedAt: number
   cancellationReason: number
   disputeReason: number
+  disputeResolution: number
+  disputeResolutionReason: number
+  disputeResolvedAt: number
+  disputeResolvedById: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -116,6 +128,10 @@ export type RentalDealMinAggregateInputType = {
   confirmedAt?: true
   cancellationReason?: true
   disputeReason?: true
+  disputeResolution?: true
+  disputeResolutionReason?: true
+  disputeResolvedAt?: true
+  disputeResolvedById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -135,6 +151,10 @@ export type RentalDealMaxAggregateInputType = {
   confirmedAt?: true
   cancellationReason?: true
   disputeReason?: true
+  disputeResolution?: true
+  disputeResolutionReason?: true
+  disputeResolvedAt?: true
+  disputeResolvedById?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -154,6 +174,10 @@ export type RentalDealCountAggregateInputType = {
   confirmedAt?: true
   cancellationReason?: true
   disputeReason?: true
+  disputeResolution?: true
+  disputeResolutionReason?: true
+  disputeResolvedAt?: true
+  disputeResolvedById?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -260,6 +284,10 @@ export type RentalDealGroupByOutputType = {
   confirmedAt: Date | null
   cancellationReason: string | null
   disputeReason: string | null
+  disputeResolution: $Enums.RentalDealResolution | null
+  disputeResolutionReason: string | null
+  disputeResolvedAt: Date | null
+  disputeResolvedById: string | null
   createdAt: Date
   updatedAt: Date
   _count: RentalDealCountAggregateOutputType | null
@@ -302,8 +330,13 @@ export type RentalDealWhereInput = {
   confirmedAt?: Prisma.DateTimeNullableFilter<"RentalDeal"> | Date | string | null
   cancellationReason?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
   disputeReason?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
+  disputeResolution?: Prisma.EnumRentalDealResolutionNullableFilter<"RentalDeal"> | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
+  disputeResolvedAt?: Prisma.DateTimeNullableFilter<"RentalDeal"> | Date | string | null
+  disputeResolvedById?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
   createdAt?: Prisma.DateTimeFilter<"RentalDeal"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RentalDeal"> | Date | string
+  disputeResolvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   property?: Prisma.XOR<Prisma.PropertyScalarRelationFilter, Prisma.PropertyWhereInput>
   inspectionRequest?: Prisma.XOR<Prisma.InspectionRequestScalarRelationFilter, Prisma.InspectionRequestWhereInput>
   tenant?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -327,8 +360,13 @@ export type RentalDealOrderByWithRelationInput = {
   confirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancellationReason?: Prisma.SortOrderInput | Prisma.SortOrder
   disputeReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  disputeResolution?: Prisma.SortOrderInput | Prisma.SortOrder
+  disputeResolutionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  disputeResolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  disputeResolvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  disputeResolvedBy?: Prisma.UserOrderByWithRelationInput
   property?: Prisma.PropertyOrderByWithRelationInput
   inspectionRequest?: Prisma.InspectionRequestOrderByWithRelationInput
   tenant?: Prisma.UserOrderByWithRelationInput
@@ -356,8 +394,13 @@ export type RentalDealWhereUniqueInput = Prisma.AtLeast<{
   confirmedAt?: Prisma.DateTimeNullableFilter<"RentalDeal"> | Date | string | null
   cancellationReason?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
   disputeReason?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
+  disputeResolution?: Prisma.EnumRentalDealResolutionNullableFilter<"RentalDeal"> | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
+  disputeResolvedAt?: Prisma.DateTimeNullableFilter<"RentalDeal"> | Date | string | null
+  disputeResolvedById?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
   createdAt?: Prisma.DateTimeFilter<"RentalDeal"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RentalDeal"> | Date | string
+  disputeResolvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   property?: Prisma.XOR<Prisma.PropertyScalarRelationFilter, Prisma.PropertyWhereInput>
   inspectionRequest?: Prisma.XOR<Prisma.InspectionRequestScalarRelationFilter, Prisma.InspectionRequestWhereInput>
   tenant?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -381,6 +424,10 @@ export type RentalDealOrderByWithAggregationInput = {
   confirmedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancellationReason?: Prisma.SortOrderInput | Prisma.SortOrder
   disputeReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  disputeResolution?: Prisma.SortOrderInput | Prisma.SortOrder
+  disputeResolutionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  disputeResolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  disputeResolvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.RentalDealCountOrderByAggregateInput
@@ -408,6 +455,10 @@ export type RentalDealScalarWhereWithAggregatesInput = {
   confirmedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RentalDeal"> | Date | string | null
   cancellationReason?: Prisma.StringNullableWithAggregatesFilter<"RentalDeal"> | string | null
   disputeReason?: Prisma.StringNullableWithAggregatesFilter<"RentalDeal"> | string | null
+  disputeResolution?: Prisma.EnumRentalDealResolutionNullableWithAggregatesFilter<"RentalDeal"> | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.StringNullableWithAggregatesFilter<"RentalDeal"> | string | null
+  disputeResolvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RentalDeal"> | Date | string | null
+  disputeResolvedById?: Prisma.StringNullableWithAggregatesFilter<"RentalDeal"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RentalDeal"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"RentalDeal"> | Date | string
 }
@@ -423,8 +474,12 @@ export type RentalDealCreateInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  disputeResolvedBy?: Prisma.UserCreateNestedOneWithoutRentalDealsResolvedInput
   property: Prisma.PropertyCreateNestedOneWithoutRentalDealsInput
   inspectionRequest: Prisma.InspectionRequestCreateNestedOneWithoutRentalDealInput
   tenant: Prisma.UserCreateNestedOneWithoutRentalDealsAsTenantInput
@@ -448,6 +503,10 @@ export type RentalDealUncheckedCreateInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  disputeResolvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   commission?: Prisma.CommissionRecordUncheckedCreateNestedOneWithoutRentalDealInput
@@ -465,8 +524,12 @@ export type RentalDealUpdateInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  disputeResolvedBy?: Prisma.UserUpdateOneWithoutRentalDealsResolvedNestedInput
   property?: Prisma.PropertyUpdateOneRequiredWithoutRentalDealsNestedInput
   inspectionRequest?: Prisma.InspectionRequestUpdateOneRequiredWithoutRentalDealNestedInput
   tenant?: Prisma.UserUpdateOneRequiredWithoutRentalDealsAsTenantNestedInput
@@ -490,6 +553,10 @@ export type RentalDealUncheckedUpdateInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disputeResolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   commission?: Prisma.CommissionRecordUncheckedUpdateOneWithoutRentalDealNestedInput
@@ -511,6 +578,10 @@ export type RentalDealCreateManyInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  disputeResolvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -526,6 +597,9 @@ export type RentalDealUpdateManyMutationInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -545,6 +619,10 @@ export type RentalDealUncheckedUpdateManyInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disputeResolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -585,6 +663,10 @@ export type RentalDealCountOrderByAggregateInput = {
   confirmedAt?: Prisma.SortOrder
   cancellationReason?: Prisma.SortOrder
   disputeReason?: Prisma.SortOrder
+  disputeResolution?: Prisma.SortOrder
+  disputeResolutionReason?: Prisma.SortOrder
+  disputeResolvedAt?: Prisma.SortOrder
+  disputeResolvedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -608,6 +690,10 @@ export type RentalDealMaxOrderByAggregateInput = {
   confirmedAt?: Prisma.SortOrder
   cancellationReason?: Prisma.SortOrder
   disputeReason?: Prisma.SortOrder
+  disputeResolution?: Prisma.SortOrder
+  disputeResolutionReason?: Prisma.SortOrder
+  disputeResolvedAt?: Prisma.SortOrder
+  disputeResolvedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -627,6 +713,10 @@ export type RentalDealMinOrderByAggregateInput = {
   confirmedAt?: Prisma.SortOrder
   cancellationReason?: Prisma.SortOrder
   disputeReason?: Prisma.SortOrder
+  disputeResolution?: Prisma.SortOrder
+  disputeResolutionReason?: Prisma.SortOrder
+  disputeResolvedAt?: Prisma.SortOrder
+  disputeResolvedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -654,6 +744,13 @@ export type RentalDealCreateNestedManyWithoutLandlordInput = {
   connect?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
 }
 
+export type RentalDealCreateNestedManyWithoutDisputeResolvedByInput = {
+  create?: Prisma.XOR<Prisma.RentalDealCreateWithoutDisputeResolvedByInput, Prisma.RentalDealUncheckedCreateWithoutDisputeResolvedByInput> | Prisma.RentalDealCreateWithoutDisputeResolvedByInput[] | Prisma.RentalDealUncheckedCreateWithoutDisputeResolvedByInput[]
+  connectOrCreate?: Prisma.RentalDealCreateOrConnectWithoutDisputeResolvedByInput | Prisma.RentalDealCreateOrConnectWithoutDisputeResolvedByInput[]
+  createMany?: Prisma.RentalDealCreateManyDisputeResolvedByInputEnvelope
+  connect?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
+}
+
 export type RentalDealUncheckedCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.RentalDealCreateWithoutTenantInput, Prisma.RentalDealUncheckedCreateWithoutTenantInput> | Prisma.RentalDealCreateWithoutTenantInput[] | Prisma.RentalDealUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.RentalDealCreateOrConnectWithoutTenantInput | Prisma.RentalDealCreateOrConnectWithoutTenantInput[]
@@ -665,6 +762,13 @@ export type RentalDealUncheckedCreateNestedManyWithoutLandlordInput = {
   create?: Prisma.XOR<Prisma.RentalDealCreateWithoutLandlordInput, Prisma.RentalDealUncheckedCreateWithoutLandlordInput> | Prisma.RentalDealCreateWithoutLandlordInput[] | Prisma.RentalDealUncheckedCreateWithoutLandlordInput[]
   connectOrCreate?: Prisma.RentalDealCreateOrConnectWithoutLandlordInput | Prisma.RentalDealCreateOrConnectWithoutLandlordInput[]
   createMany?: Prisma.RentalDealCreateManyLandlordInputEnvelope
+  connect?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
+}
+
+export type RentalDealUncheckedCreateNestedManyWithoutDisputeResolvedByInput = {
+  create?: Prisma.XOR<Prisma.RentalDealCreateWithoutDisputeResolvedByInput, Prisma.RentalDealUncheckedCreateWithoutDisputeResolvedByInput> | Prisma.RentalDealCreateWithoutDisputeResolvedByInput[] | Prisma.RentalDealUncheckedCreateWithoutDisputeResolvedByInput[]
+  connectOrCreate?: Prisma.RentalDealCreateOrConnectWithoutDisputeResolvedByInput | Prisma.RentalDealCreateOrConnectWithoutDisputeResolvedByInput[]
+  createMany?: Prisma.RentalDealCreateManyDisputeResolvedByInputEnvelope
   connect?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
 }
 
@@ -696,6 +800,20 @@ export type RentalDealUpdateManyWithoutLandlordNestedInput = {
   deleteMany?: Prisma.RentalDealScalarWhereInput | Prisma.RentalDealScalarWhereInput[]
 }
 
+export type RentalDealUpdateManyWithoutDisputeResolvedByNestedInput = {
+  create?: Prisma.XOR<Prisma.RentalDealCreateWithoutDisputeResolvedByInput, Prisma.RentalDealUncheckedCreateWithoutDisputeResolvedByInput> | Prisma.RentalDealCreateWithoutDisputeResolvedByInput[] | Prisma.RentalDealUncheckedCreateWithoutDisputeResolvedByInput[]
+  connectOrCreate?: Prisma.RentalDealCreateOrConnectWithoutDisputeResolvedByInput | Prisma.RentalDealCreateOrConnectWithoutDisputeResolvedByInput[]
+  upsert?: Prisma.RentalDealUpsertWithWhereUniqueWithoutDisputeResolvedByInput | Prisma.RentalDealUpsertWithWhereUniqueWithoutDisputeResolvedByInput[]
+  createMany?: Prisma.RentalDealCreateManyDisputeResolvedByInputEnvelope
+  set?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
+  disconnect?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
+  delete?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
+  connect?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
+  update?: Prisma.RentalDealUpdateWithWhereUniqueWithoutDisputeResolvedByInput | Prisma.RentalDealUpdateWithWhereUniqueWithoutDisputeResolvedByInput[]
+  updateMany?: Prisma.RentalDealUpdateManyWithWhereWithoutDisputeResolvedByInput | Prisma.RentalDealUpdateManyWithWhereWithoutDisputeResolvedByInput[]
+  deleteMany?: Prisma.RentalDealScalarWhereInput | Prisma.RentalDealScalarWhereInput[]
+}
+
 export type RentalDealUncheckedUpdateManyWithoutTenantNestedInput = {
   create?: Prisma.XOR<Prisma.RentalDealCreateWithoutTenantInput, Prisma.RentalDealUncheckedCreateWithoutTenantInput> | Prisma.RentalDealCreateWithoutTenantInput[] | Prisma.RentalDealUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.RentalDealCreateOrConnectWithoutTenantInput | Prisma.RentalDealCreateOrConnectWithoutTenantInput[]
@@ -721,6 +839,20 @@ export type RentalDealUncheckedUpdateManyWithoutLandlordNestedInput = {
   connect?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
   update?: Prisma.RentalDealUpdateWithWhereUniqueWithoutLandlordInput | Prisma.RentalDealUpdateWithWhereUniqueWithoutLandlordInput[]
   updateMany?: Prisma.RentalDealUpdateManyWithWhereWithoutLandlordInput | Prisma.RentalDealUpdateManyWithWhereWithoutLandlordInput[]
+  deleteMany?: Prisma.RentalDealScalarWhereInput | Prisma.RentalDealScalarWhereInput[]
+}
+
+export type RentalDealUncheckedUpdateManyWithoutDisputeResolvedByNestedInput = {
+  create?: Prisma.XOR<Prisma.RentalDealCreateWithoutDisputeResolvedByInput, Prisma.RentalDealUncheckedCreateWithoutDisputeResolvedByInput> | Prisma.RentalDealCreateWithoutDisputeResolvedByInput[] | Prisma.RentalDealUncheckedCreateWithoutDisputeResolvedByInput[]
+  connectOrCreate?: Prisma.RentalDealCreateOrConnectWithoutDisputeResolvedByInput | Prisma.RentalDealCreateOrConnectWithoutDisputeResolvedByInput[]
+  upsert?: Prisma.RentalDealUpsertWithWhereUniqueWithoutDisputeResolvedByInput | Prisma.RentalDealUpsertWithWhereUniqueWithoutDisputeResolvedByInput[]
+  createMany?: Prisma.RentalDealCreateManyDisputeResolvedByInputEnvelope
+  set?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
+  disconnect?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
+  delete?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
+  connect?: Prisma.RentalDealWhereUniqueInput | Prisma.RentalDealWhereUniqueInput[]
+  update?: Prisma.RentalDealUpdateWithWhereUniqueWithoutDisputeResolvedByInput | Prisma.RentalDealUpdateWithWhereUniqueWithoutDisputeResolvedByInput[]
+  updateMany?: Prisma.RentalDealUpdateManyWithWhereWithoutDisputeResolvedByInput | Prisma.RentalDealUpdateManyWithWhereWithoutDisputeResolvedByInput[]
   deleteMany?: Prisma.RentalDealScalarWhereInput | Prisma.RentalDealScalarWhereInput[]
 }
 
@@ -802,6 +934,10 @@ export type EnumRentalDealStatusFieldUpdateOperationsInput = {
   set?: $Enums.RentalDealStatus
 }
 
+export type NullableEnumRentalDealResolutionFieldUpdateOperationsInput = {
+  set?: $Enums.RentalDealResolution | null
+}
+
 export type RentalDealCreateNestedOneWithoutCommissionInput = {
   create?: Prisma.XOR<Prisma.RentalDealCreateWithoutCommissionInput, Prisma.RentalDealUncheckedCreateWithoutCommissionInput>
   connectOrCreate?: Prisma.RentalDealCreateOrConnectWithoutCommissionInput
@@ -841,8 +977,12 @@ export type RentalDealCreateWithoutTenantInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  disputeResolvedBy?: Prisma.UserCreateNestedOneWithoutRentalDealsResolvedInput
   property: Prisma.PropertyCreateNestedOneWithoutRentalDealsInput
   inspectionRequest: Prisma.InspectionRequestCreateNestedOneWithoutRentalDealInput
   landlord: Prisma.UserCreateNestedOneWithoutRentalDealsAsLandlordInput
@@ -864,6 +1004,10 @@ export type RentalDealUncheckedCreateWithoutTenantInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  disputeResolvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   commission?: Prisma.CommissionRecordUncheckedCreateNestedOneWithoutRentalDealInput
@@ -891,8 +1035,12 @@ export type RentalDealCreateWithoutLandlordInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  disputeResolvedBy?: Prisma.UserCreateNestedOneWithoutRentalDealsResolvedInput
   property: Prisma.PropertyCreateNestedOneWithoutRentalDealsInput
   inspectionRequest: Prisma.InspectionRequestCreateNestedOneWithoutRentalDealInput
   tenant: Prisma.UserCreateNestedOneWithoutRentalDealsAsTenantInput
@@ -914,6 +1062,10 @@ export type RentalDealUncheckedCreateWithoutLandlordInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  disputeResolvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   commission?: Prisma.CommissionRecordUncheckedCreateNestedOneWithoutRentalDealInput
@@ -927,6 +1079,64 @@ export type RentalDealCreateOrConnectWithoutLandlordInput = {
 
 export type RentalDealCreateManyLandlordInputEnvelope = {
   data: Prisma.RentalDealCreateManyLandlordInput | Prisma.RentalDealCreateManyLandlordInput[]
+  skipDuplicates?: boolean
+}
+
+export type RentalDealCreateWithoutDisputeResolvedByInput = {
+  id?: string
+  agreedRentalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  rentalPeriod: $Enums.RentalPeriod
+  status?: $Enums.RentalDealStatus
+  tenantConfirmedAt?: Date | string | null
+  landlordConfirmedAt?: Date | string | null
+  confirmedAt?: Date | string | null
+  cancellationReason?: string | null
+  disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  property: Prisma.PropertyCreateNestedOneWithoutRentalDealsInput
+  inspectionRequest: Prisma.InspectionRequestCreateNestedOneWithoutRentalDealInput
+  tenant: Prisma.UserCreateNestedOneWithoutRentalDealsAsTenantInput
+  landlord: Prisma.UserCreateNestedOneWithoutRentalDealsAsLandlordInput
+  commission?: Prisma.CommissionRecordCreateNestedOneWithoutRentalDealInput
+  history?: Prisma.RentalDealHistoryCreateNestedManyWithoutRentalDealInput
+}
+
+export type RentalDealUncheckedCreateWithoutDisputeResolvedByInput = {
+  id?: string
+  propertyId: string
+  inspectionRequestId: string
+  tenantId: string
+  landlordId: string
+  agreedRentalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  rentalPeriod: $Enums.RentalPeriod
+  status?: $Enums.RentalDealStatus
+  tenantConfirmedAt?: Date | string | null
+  landlordConfirmedAt?: Date | string | null
+  confirmedAt?: Date | string | null
+  cancellationReason?: string | null
+  disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  commission?: Prisma.CommissionRecordUncheckedCreateNestedOneWithoutRentalDealInput
+  history?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutRentalDealInput
+}
+
+export type RentalDealCreateOrConnectWithoutDisputeResolvedByInput = {
+  where: Prisma.RentalDealWhereUniqueInput
+  create: Prisma.XOR<Prisma.RentalDealCreateWithoutDisputeResolvedByInput, Prisma.RentalDealUncheckedCreateWithoutDisputeResolvedByInput>
+}
+
+export type RentalDealCreateManyDisputeResolvedByInputEnvelope = {
+  data: Prisma.RentalDealCreateManyDisputeResolvedByInput | Prisma.RentalDealCreateManyDisputeResolvedByInput[]
   skipDuplicates?: boolean
 }
 
@@ -964,6 +1174,10 @@ export type RentalDealScalarWhereInput = {
   confirmedAt?: Prisma.DateTimeNullableFilter<"RentalDeal"> | Date | string | null
   cancellationReason?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
   disputeReason?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
+  disputeResolution?: Prisma.EnumRentalDealResolutionNullableFilter<"RentalDeal"> | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
+  disputeResolvedAt?: Prisma.DateTimeNullableFilter<"RentalDeal"> | Date | string | null
+  disputeResolvedById?: Prisma.StringNullableFilter<"RentalDeal"> | string | null
   createdAt?: Prisma.DateTimeFilter<"RentalDeal"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RentalDeal"> | Date | string
 }
@@ -984,6 +1198,22 @@ export type RentalDealUpdateManyWithWhereWithoutLandlordInput = {
   data: Prisma.XOR<Prisma.RentalDealUpdateManyMutationInput, Prisma.RentalDealUncheckedUpdateManyWithoutLandlordInput>
 }
 
+export type RentalDealUpsertWithWhereUniqueWithoutDisputeResolvedByInput = {
+  where: Prisma.RentalDealWhereUniqueInput
+  update: Prisma.XOR<Prisma.RentalDealUpdateWithoutDisputeResolvedByInput, Prisma.RentalDealUncheckedUpdateWithoutDisputeResolvedByInput>
+  create: Prisma.XOR<Prisma.RentalDealCreateWithoutDisputeResolvedByInput, Prisma.RentalDealUncheckedCreateWithoutDisputeResolvedByInput>
+}
+
+export type RentalDealUpdateWithWhereUniqueWithoutDisputeResolvedByInput = {
+  where: Prisma.RentalDealWhereUniqueInput
+  data: Prisma.XOR<Prisma.RentalDealUpdateWithoutDisputeResolvedByInput, Prisma.RentalDealUncheckedUpdateWithoutDisputeResolvedByInput>
+}
+
+export type RentalDealUpdateManyWithWhereWithoutDisputeResolvedByInput = {
+  where: Prisma.RentalDealScalarWhereInput
+  data: Prisma.XOR<Prisma.RentalDealUpdateManyMutationInput, Prisma.RentalDealUncheckedUpdateManyWithoutDisputeResolvedByInput>
+}
+
 export type RentalDealCreateWithoutPropertyInput = {
   id?: string
   agreedRentalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -995,8 +1225,12 @@ export type RentalDealCreateWithoutPropertyInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  disputeResolvedBy?: Prisma.UserCreateNestedOneWithoutRentalDealsResolvedInput
   inspectionRequest: Prisma.InspectionRequestCreateNestedOneWithoutRentalDealInput
   tenant: Prisma.UserCreateNestedOneWithoutRentalDealsAsTenantInput
   landlord: Prisma.UserCreateNestedOneWithoutRentalDealsAsLandlordInput
@@ -1018,6 +1252,10 @@ export type RentalDealUncheckedCreateWithoutPropertyInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  disputeResolvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   commission?: Prisma.CommissionRecordUncheckedCreateNestedOneWithoutRentalDealInput
@@ -1061,8 +1299,12 @@ export type RentalDealCreateWithoutInspectionRequestInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  disputeResolvedBy?: Prisma.UserCreateNestedOneWithoutRentalDealsResolvedInput
   property: Prisma.PropertyCreateNestedOneWithoutRentalDealsInput
   tenant: Prisma.UserCreateNestedOneWithoutRentalDealsAsTenantInput
   landlord: Prisma.UserCreateNestedOneWithoutRentalDealsAsLandlordInput
@@ -1084,6 +1326,10 @@ export type RentalDealUncheckedCreateWithoutInspectionRequestInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  disputeResolvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   commission?: Prisma.CommissionRecordUncheckedCreateNestedOneWithoutRentalDealInput
@@ -1117,8 +1363,12 @@ export type RentalDealUpdateWithoutInspectionRequestInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  disputeResolvedBy?: Prisma.UserUpdateOneWithoutRentalDealsResolvedNestedInput
   property?: Prisma.PropertyUpdateOneRequiredWithoutRentalDealsNestedInput
   tenant?: Prisma.UserUpdateOneRequiredWithoutRentalDealsAsTenantNestedInput
   landlord?: Prisma.UserUpdateOneRequiredWithoutRentalDealsAsLandlordNestedInput
@@ -1140,6 +1390,10 @@ export type RentalDealUncheckedUpdateWithoutInspectionRequestInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disputeResolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   commission?: Prisma.CommissionRecordUncheckedUpdateOneWithoutRentalDealNestedInput
@@ -1157,8 +1411,12 @@ export type RentalDealCreateWithoutCommissionInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  disputeResolvedBy?: Prisma.UserCreateNestedOneWithoutRentalDealsResolvedInput
   property: Prisma.PropertyCreateNestedOneWithoutRentalDealsInput
   inspectionRequest: Prisma.InspectionRequestCreateNestedOneWithoutRentalDealInput
   tenant: Prisma.UserCreateNestedOneWithoutRentalDealsAsTenantInput
@@ -1181,6 +1439,10 @@ export type RentalDealUncheckedCreateWithoutCommissionInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  disputeResolvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   history?: Prisma.RentalDealHistoryUncheckedCreateNestedManyWithoutRentalDealInput
@@ -1213,8 +1475,12 @@ export type RentalDealUpdateWithoutCommissionInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  disputeResolvedBy?: Prisma.UserUpdateOneWithoutRentalDealsResolvedNestedInput
   property?: Prisma.PropertyUpdateOneRequiredWithoutRentalDealsNestedInput
   inspectionRequest?: Prisma.InspectionRequestUpdateOneRequiredWithoutRentalDealNestedInput
   tenant?: Prisma.UserUpdateOneRequiredWithoutRentalDealsAsTenantNestedInput
@@ -1237,6 +1503,10 @@ export type RentalDealUncheckedUpdateWithoutCommissionInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disputeResolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   history?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutRentalDealNestedInput
@@ -1253,8 +1523,12 @@ export type RentalDealCreateWithoutHistoryInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  disputeResolvedBy?: Prisma.UserCreateNestedOneWithoutRentalDealsResolvedInput
   property: Prisma.PropertyCreateNestedOneWithoutRentalDealsInput
   inspectionRequest: Prisma.InspectionRequestCreateNestedOneWithoutRentalDealInput
   tenant: Prisma.UserCreateNestedOneWithoutRentalDealsAsTenantInput
@@ -1277,6 +1551,10 @@ export type RentalDealUncheckedCreateWithoutHistoryInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  disputeResolvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   commission?: Prisma.CommissionRecordUncheckedCreateNestedOneWithoutRentalDealInput
@@ -1309,8 +1587,12 @@ export type RentalDealUpdateWithoutHistoryInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  disputeResolvedBy?: Prisma.UserUpdateOneWithoutRentalDealsResolvedNestedInput
   property?: Prisma.PropertyUpdateOneRequiredWithoutRentalDealsNestedInput
   inspectionRequest?: Prisma.InspectionRequestUpdateOneRequiredWithoutRentalDealNestedInput
   tenant?: Prisma.UserUpdateOneRequiredWithoutRentalDealsAsTenantNestedInput
@@ -1333,6 +1615,10 @@ export type RentalDealUncheckedUpdateWithoutHistoryInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disputeResolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   commission?: Prisma.CommissionRecordUncheckedUpdateOneWithoutRentalDealNestedInput
@@ -1352,6 +1638,10 @@ export type RentalDealCreateManyTenantInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  disputeResolvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1370,6 +1660,32 @@ export type RentalDealCreateManyLandlordInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  disputeResolvedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type RentalDealCreateManyDisputeResolvedByInput = {
+  id?: string
+  propertyId: string
+  inspectionRequestId: string
+  tenantId: string
+  landlordId: string
+  agreedRentalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  rentalPeriod: $Enums.RentalPeriod
+  status?: $Enums.RentalDealStatus
+  tenantConfirmedAt?: Date | string | null
+  landlordConfirmedAt?: Date | string | null
+  confirmedAt?: Date | string | null
+  cancellationReason?: string | null
+  disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1385,8 +1701,12 @@ export type RentalDealUpdateWithoutTenantInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  disputeResolvedBy?: Prisma.UserUpdateOneWithoutRentalDealsResolvedNestedInput
   property?: Prisma.PropertyUpdateOneRequiredWithoutRentalDealsNestedInput
   inspectionRequest?: Prisma.InspectionRequestUpdateOneRequiredWithoutRentalDealNestedInput
   landlord?: Prisma.UserUpdateOneRequiredWithoutRentalDealsAsLandlordNestedInput
@@ -1408,6 +1728,10 @@ export type RentalDealUncheckedUpdateWithoutTenantInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disputeResolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   commission?: Prisma.CommissionRecordUncheckedUpdateOneWithoutRentalDealNestedInput
@@ -1428,6 +1752,10 @@ export type RentalDealUncheckedUpdateManyWithoutTenantInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disputeResolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1443,8 +1771,12 @@ export type RentalDealUpdateWithoutLandlordInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  disputeResolvedBy?: Prisma.UserUpdateOneWithoutRentalDealsResolvedNestedInput
   property?: Prisma.PropertyUpdateOneRequiredWithoutRentalDealsNestedInput
   inspectionRequest?: Prisma.InspectionRequestUpdateOneRequiredWithoutRentalDealNestedInput
   tenant?: Prisma.UserUpdateOneRequiredWithoutRentalDealsAsTenantNestedInput
@@ -1466,6 +1798,10 @@ export type RentalDealUncheckedUpdateWithoutLandlordInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disputeResolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   commission?: Prisma.CommissionRecordUncheckedUpdateOneWithoutRentalDealNestedInput
@@ -1486,6 +1822,80 @@ export type RentalDealUncheckedUpdateManyWithoutLandlordInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disputeResolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RentalDealUpdateWithoutDisputeResolvedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  agreedRentalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  rentalPeriod?: Prisma.EnumRentalPeriodFieldUpdateOperationsInput | $Enums.RentalPeriod
+  status?: Prisma.EnumRentalDealStatusFieldUpdateOperationsInput | $Enums.RentalDealStatus
+  tenantConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  landlordConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  property?: Prisma.PropertyUpdateOneRequiredWithoutRentalDealsNestedInput
+  inspectionRequest?: Prisma.InspectionRequestUpdateOneRequiredWithoutRentalDealNestedInput
+  tenant?: Prisma.UserUpdateOneRequiredWithoutRentalDealsAsTenantNestedInput
+  landlord?: Prisma.UserUpdateOneRequiredWithoutRentalDealsAsLandlordNestedInput
+  commission?: Prisma.CommissionRecordUpdateOneWithoutRentalDealNestedInput
+  history?: Prisma.RentalDealHistoryUpdateManyWithoutRentalDealNestedInput
+}
+
+export type RentalDealUncheckedUpdateWithoutDisputeResolvedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyId?: Prisma.StringFieldUpdateOperationsInput | string
+  inspectionRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  landlordId?: Prisma.StringFieldUpdateOperationsInput | string
+  agreedRentalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  rentalPeriod?: Prisma.EnumRentalPeriodFieldUpdateOperationsInput | $Enums.RentalPeriod
+  status?: Prisma.EnumRentalDealStatusFieldUpdateOperationsInput | $Enums.RentalDealStatus
+  tenantConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  landlordConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  commission?: Prisma.CommissionRecordUncheckedUpdateOneWithoutRentalDealNestedInput
+  history?: Prisma.RentalDealHistoryUncheckedUpdateManyWithoutRentalDealNestedInput
+}
+
+export type RentalDealUncheckedUpdateManyWithoutDisputeResolvedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyId?: Prisma.StringFieldUpdateOperationsInput | string
+  inspectionRequestId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  landlordId?: Prisma.StringFieldUpdateOperationsInput | string
+  agreedRentalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  rentalPeriod?: Prisma.EnumRentalPeriodFieldUpdateOperationsInput | $Enums.RentalPeriod
+  status?: Prisma.EnumRentalDealStatusFieldUpdateOperationsInput | $Enums.RentalDealStatus
+  tenantConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  landlordConfirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1504,6 +1914,10 @@ export type RentalDealCreateManyPropertyInput = {
   confirmedAt?: Date | string | null
   cancellationReason?: string | null
   disputeReason?: string | null
+  disputeResolution?: $Enums.RentalDealResolution | null
+  disputeResolutionReason?: string | null
+  disputeResolvedAt?: Date | string | null
+  disputeResolvedById?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1519,8 +1933,12 @@ export type RentalDealUpdateWithoutPropertyInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  disputeResolvedBy?: Prisma.UserUpdateOneWithoutRentalDealsResolvedNestedInput
   inspectionRequest?: Prisma.InspectionRequestUpdateOneRequiredWithoutRentalDealNestedInput
   tenant?: Prisma.UserUpdateOneRequiredWithoutRentalDealsAsTenantNestedInput
   landlord?: Prisma.UserUpdateOneRequiredWithoutRentalDealsAsLandlordNestedInput
@@ -1542,6 +1960,10 @@ export type RentalDealUncheckedUpdateWithoutPropertyInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disputeResolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   commission?: Prisma.CommissionRecordUncheckedUpdateOneWithoutRentalDealNestedInput
@@ -1562,6 +1984,10 @@ export type RentalDealUncheckedUpdateManyWithoutPropertyInput = {
   confirmedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   disputeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolution?: Prisma.NullableEnumRentalDealResolutionFieldUpdateOperationsInput | $Enums.RentalDealResolution | null
+  disputeResolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disputeResolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  disputeResolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1612,8 +2038,13 @@ export type RentalDealSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   confirmedAt?: boolean
   cancellationReason?: boolean
   disputeReason?: boolean
+  disputeResolution?: boolean
+  disputeResolutionReason?: boolean
+  disputeResolvedAt?: boolean
+  disputeResolvedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  disputeResolvedBy?: boolean | Prisma.RentalDeal$disputeResolvedByArgs<ExtArgs>
   property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
   inspectionRequest?: boolean | Prisma.InspectionRequestDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1640,12 +2071,17 @@ export type RentalDealSelectScalar = {
   confirmedAt?: boolean
   cancellationReason?: boolean
   disputeReason?: boolean
+  disputeResolution?: boolean
+  disputeResolutionReason?: boolean
+  disputeResolvedAt?: boolean
+  disputeResolvedById?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type RentalDealOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "propertyId" | "inspectionRequestId" | "tenantId" | "landlordId" | "agreedRentalAmount" | "currency" | "rentalPeriod" | "status" | "tenantConfirmedAt" | "landlordConfirmedAt" | "confirmedAt" | "cancellationReason" | "disputeReason" | "createdAt" | "updatedAt", ExtArgs["result"]["rentalDeal"]>
+export type RentalDealOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "propertyId" | "inspectionRequestId" | "tenantId" | "landlordId" | "agreedRentalAmount" | "currency" | "rentalPeriod" | "status" | "tenantConfirmedAt" | "landlordConfirmedAt" | "confirmedAt" | "cancellationReason" | "disputeReason" | "disputeResolution" | "disputeResolutionReason" | "disputeResolvedAt" | "disputeResolvedById" | "createdAt" | "updatedAt", ExtArgs["result"]["rentalDeal"]>
 export type RentalDealInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  disputeResolvedBy?: boolean | Prisma.RentalDeal$disputeResolvedByArgs<ExtArgs>
   property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
   inspectionRequest?: boolean | Prisma.InspectionRequestDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1658,6 +2094,7 @@ export type RentalDealInclude<ExtArgs extends runtime.Types.Extensions.InternalA
 export type $RentalDealPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "RentalDeal"
   objects: {
+    disputeResolvedBy: Prisma.$UserPayload<ExtArgs> | null
     property: Prisma.$PropertyPayload<ExtArgs>
     inspectionRequest: Prisma.$InspectionRequestPayload<ExtArgs>
     tenant: Prisma.$UserPayload<ExtArgs>
@@ -1680,6 +2117,10 @@ export type $RentalDealPayload<ExtArgs extends runtime.Types.Extensions.Internal
     confirmedAt: Date | null
     cancellationReason: string | null
     disputeReason: string | null
+    disputeResolution: $Enums.RentalDealResolution | null
+    disputeResolutionReason: string | null
+    disputeResolvedAt: Date | null
+    disputeResolvedById: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["rentalDeal"]>
@@ -2022,6 +2463,7 @@ readonly fields: RentalDealFieldRefs;
  */
 export interface Prisma__RentalDealClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  disputeResolvedBy<T extends Prisma.RentalDeal$disputeResolvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RentalDeal$disputeResolvedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   property<T extends Prisma.PropertyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PropertyDefaultArgs<ExtArgs>>): Prisma.Prisma__PropertyClient<runtime.Types.Result.GetResult<Prisma.$PropertyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   inspectionRequest<T extends Prisma.InspectionRequestDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InspectionRequestDefaultArgs<ExtArgs>>): Prisma.Prisma__InspectionRequestClient<runtime.Types.Result.GetResult<Prisma.$InspectionRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   tenant<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -2071,6 +2513,10 @@ export interface RentalDealFieldRefs {
   readonly confirmedAt: Prisma.FieldRef<"RentalDeal", 'DateTime'>
   readonly cancellationReason: Prisma.FieldRef<"RentalDeal", 'String'>
   readonly disputeReason: Prisma.FieldRef<"RentalDeal", 'String'>
+  readonly disputeResolution: Prisma.FieldRef<"RentalDeal", 'RentalDealResolution'>
+  readonly disputeResolutionReason: Prisma.FieldRef<"RentalDeal", 'String'>
+  readonly disputeResolvedAt: Prisma.FieldRef<"RentalDeal", 'DateTime'>
+  readonly disputeResolvedById: Prisma.FieldRef<"RentalDeal", 'String'>
   readonly createdAt: Prisma.FieldRef<"RentalDeal", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"RentalDeal", 'DateTime'>
 }
@@ -2413,6 +2859,25 @@ export type RentalDealDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many RentalDeals to delete.
    */
   limit?: number
+}
+
+/**
+ * RentalDeal.disputeResolvedBy
+ */
+export type RentalDeal$disputeResolvedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

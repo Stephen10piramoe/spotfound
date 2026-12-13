@@ -132,3 +132,8 @@ export type CommissionSettings = Prisma.CommissionSettingsModel
  * 
  */
 export type RentalDealHistory = Prisma.RentalDealHistoryModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel

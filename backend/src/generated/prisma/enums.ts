@@ -99,10 +99,19 @@ export const RentalDealStatus = {
   PENDING_CONFIRMATION: 'PENDING_CONFIRMATION',
   CONFIRMED: 'CONFIRMED',
   CANCELLED: 'CANCELLED',
-  DISPUTED: 'DISPUTED'
+  DISPUTED: 'DISPUTED',
+  RESOLVED: 'RESOLVED'
 } as const
 
 export type RentalDealStatus = (typeof RentalDealStatus)[keyof typeof RentalDealStatus]
+
+
+export const RentalDealResolution = {
+  UPHOLD_DEAL: 'UPHOLD_DEAL',
+  CANCEL_DEAL: 'CANCEL_DEAL'
+} as const
+
+export type RentalDealResolution = (typeof RentalDealResolution)[keyof typeof RentalDealResolution]
 
 
 export const CommissionStatus = {
@@ -112,3 +121,18 @@ export const CommissionStatus = {
 } as const
 
 export type CommissionStatus = (typeof CommissionStatus)[keyof typeof CommissionStatus]
+
+
+export const NotificationType = {
+  INSPECTION_REQUEST: 'INSPECTION_REQUEST',
+  INSPECTION_RESPONSE: 'INSPECTION_RESPONSE',
+  INSPECTION_RESCHEDULE: 'INSPECTION_RESCHEDULE',
+  RENTAL_DEAL: 'RENTAL_DEAL',
+  RENTAL_DEAL_STATUS: 'RENTAL_DEAL_STATUS',
+  RENTAL_DEAL_DISPUTE: 'RENTAL_DEAL_DISPUTE',
+  RENTAL_DEAL_RESOLUTION: 'RENTAL_DEAL_RESOLUTION',
+  COMMISSION_UPDATE: 'COMMISSION_UPDATE',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

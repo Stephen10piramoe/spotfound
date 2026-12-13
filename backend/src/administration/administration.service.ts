@@ -1,4 +1,4 @@
-import {
+﻿import {
   BadRequestException,
   Injectable,
   NotFoundException,
@@ -887,6 +887,7 @@ export class AdministrationService {
           },
         },
       },
+    });
 
     if (updatedCommission?.rentalDeal) {
       const recipients = [
@@ -918,7 +919,7 @@ export class AdministrationService {
       }
     }
 
-    return updatedCommission;    });
+    return updatedCommission;
   }
 
   async waiveCommission(
@@ -990,6 +991,7 @@ export class AdministrationService {
           },
         },
       },
+    });
 
     if (updatedCommission?.rentalDeal) {
       const recipients = [
@@ -1021,7 +1023,7 @@ export class AdministrationService {
       }
     }
 
-    return updatedCommission;    });
+    return updatedCommission;
   }
   async getDashboardStats() {
     const [
@@ -1496,4 +1498,5 @@ export class AdministrationService {
     };
   }
 }
+
 

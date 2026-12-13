@@ -66,7 +66,8 @@ export const ModelName = {
   RentalDeal: 'RentalDeal',
   CommissionRecord: 'CommissionRecord',
   CommissionSettings: 'CommissionSettings',
-  RentalDealHistory: 'RentalDealHistory'
+  RentalDealHistory: 'RentalDealHistory',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -286,6 +287,10 @@ export const RentalDealScalarFieldEnum = {
   confirmedAt: 'confirmedAt',
   cancellationReason: 'cancellationReason',
   disputeReason: 'disputeReason',
+  disputeResolution: 'disputeResolution',
+  disputeResolutionReason: 'disputeResolutionReason',
+  disputeResolvedAt: 'disputeResolvedAt',
+  disputeResolvedById: 'disputeResolvedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -341,6 +346,21 @@ export const RentalDealHistoryScalarFieldEnum = {
 } as const
 
 export type RentalDealHistoryScalarFieldEnum = (typeof RentalDealHistoryScalarFieldEnum)[keyof typeof RentalDealHistoryScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  link: 'link',
+  isRead: 'isRead',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -505,7 +525,9 @@ export const RentalDealOrderByRelevanceFieldEnum = {
   landlordId: 'landlordId',
   currency: 'currency',
   cancellationReason: 'cancellationReason',
-  disputeReason: 'disputeReason'
+  disputeReason: 'disputeReason',
+  disputeResolutionReason: 'disputeResolutionReason',
+  disputeResolvedById: 'disputeResolvedById'
 } as const
 
 export type RentalDealOrderByRelevanceFieldEnum = (typeof RentalDealOrderByRelevanceFieldEnum)[keyof typeof RentalDealOrderByRelevanceFieldEnum]
@@ -542,4 +564,15 @@ export const RentalDealHistoryOrderByRelevanceFieldEnum = {
 } as const
 
 export type RentalDealHistoryOrderByRelevanceFieldEnum = (typeof RentalDealHistoryOrderByRelevanceFieldEnum)[keyof typeof RentalDealHistoryOrderByRelevanceFieldEnum]
+
+
+export const NotificationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  message: 'message',
+  link: 'link'
+} as const
+
+export type NotificationOrderByRelevanceFieldEnum = (typeof NotificationOrderByRelevanceFieldEnum)[keyof typeof NotificationOrderByRelevanceFieldEnum]
 
