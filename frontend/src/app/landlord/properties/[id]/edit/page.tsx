@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -20,6 +21,18 @@ import type {
   RentalPeriod,
 } from "@/features/properties/types/property.types";
 import LocationSelector from "@/features/locations/components/LocationSelector";
+
+const PropertyLocationPicker = dynamic(
+  () => import("@/features/locations/components/PropertyLocationPicker"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-[350px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-500">
+        Loading location map...
+      </div>
+    ),
+  },
+);
 
 type EditableProperty = Property & {
   addressLine?: string | null;
@@ -67,6 +80,8 @@ export default function EditLandlordPropertyPage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [locationId, setLocationId] = useState("");
+  const [latitude, setLatitude] = useState<number | null>(null);
+  const [longitude, setLongitude] = useState<number | null>(null);
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -114,6 +129,8 @@ export default function EditLandlordPropertyPage() {
 
       setProperty(found);
       setLocationId(found.location.id);
+      setLatitude(found.latitude == null ? null : Number(found.latitude));
+      setLongitude(found.longitude == null ? null : Number(found.longitude));
       setForm({
         title: found.title ?? "",
         description: found.description ?? "",
@@ -294,6 +311,8 @@ export default function EditLandlordPropertyPage() {
       furnished: form.furnished,
       areaSqm: form.areaSqm === "" ? undefined : Number(form.areaSqm),
       addressLine: form.addressLine.trim() || undefined,
+      latitude: latitude ?? undefined,
+      longitude: longitude ?? undefined,
       availableFrom: form.availableFrom || undefined,
     };
   }
@@ -462,7 +481,7 @@ export default function EditLandlordPropertyPage() {
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <Link href="/landlord" className="text-sm text-blue-700 hover:underline">
-            ← Back to landlord dashboard
+            â† Back to landlord dashboard
           </Link>
           <h1 className="mt-3 text-2xl font-bold text-gray-900">
             Edit property

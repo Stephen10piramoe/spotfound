@@ -1,4 +1,4 @@
-export type PropertyType =
+﻿export type PropertyType =
   | "ROOM"
   | "SELF_CONTAINED"
   | "APARTMENT"
@@ -91,6 +91,9 @@ export interface Property {
   toilets: number | null;
   furnished: boolean;
   areaSqm: string | number | null;
+  addressLine?: string | null;
+  latitude?: string | number | null;
+  longitude?: string | number | null;
   availableFrom: string | null;
   publishedAt: string | null;
   createdAt: string;
@@ -305,3 +308,4 @@ export interface UpdateRentalDealStatusInput {
   status: "CANCELLED" | "DISPUTED";
   reason: string;
 }
+

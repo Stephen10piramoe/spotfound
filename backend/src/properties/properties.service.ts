@@ -1,4 +1,4 @@
-import {
+﻿import {
   Injectable,
   NotFoundException,
   ForbiddenException,
@@ -74,6 +74,8 @@ export class PropertiesService {
         furnished: dto.furnished,
         areaSqm: dto.areaSqm,
         addressLine: dto.addressLine?.trim(),
+        latitude: dto.latitude,
+        longitude: dto.longitude,
         availableFrom: dto.availableFrom
           ? new Date(dto.availableFrom)
           : undefined,
@@ -104,6 +106,9 @@ export class PropertiesService {
         toilets: true,
         furnished: true,
         areaSqm: true,
+        addressLine: true,
+        latitude: true,
+        longitude: true,
         availableFrom: true,
         publishedAt: true,
         createdAt: true,
@@ -254,6 +259,9 @@ export class PropertiesService {
           toilets: true,
           furnished: true,
           areaSqm: true,
+          addressLine: true,
+          latitude: true,
+          longitude: true,
           availableFrom: true,
           publishedAt: true,
           createdAt: true,
@@ -382,6 +390,9 @@ export class PropertiesService {
             toilets: true,
             furnished: true,
             areaSqm: true,
+            addressLine: true,
+            latitude: true,
+            longitude: true,
             availableFrom: true,
             publishedAt: true,
             createdAt: true,
@@ -509,6 +520,9 @@ export class PropertiesService {
             toilets: true,
             furnished: true,
             areaSqm: true,
+            addressLine: true,
+            latitude: true,
+            longitude: true,
             availableFrom: true,
             publishedAt: true,
             createdAt: true,
@@ -575,6 +589,9 @@ export class PropertiesService {
         toilets: true,
         furnished: true,
         areaSqm: true,
+        addressLine: true,
+        latitude: true,
+        longitude: true,
         availableFrom: true,
         publishedAt: true,
         createdAt: true,
@@ -739,6 +756,8 @@ export class PropertiesService {
         furnished,
         areaSqm,
         addressLine: addressLine?.trim(),
+        latitude,
+        longitude,
         availableFrom:
           availableFrom === undefined
             ? undefined
@@ -1972,6 +1991,8 @@ export class PropertiesService {
     });
   }
 }
+
+
 
 
 

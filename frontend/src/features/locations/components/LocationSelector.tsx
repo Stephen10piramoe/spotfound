@@ -307,7 +307,7 @@ export default function LocationSelector({
       <div className="grid gap-2">
         <label
           htmlFor="property-region"
-          className="text-sm font-medium text-gray-700"
+          className="text-sm font-semibold text-slate-700"
         >
           Region
         </label>
@@ -319,7 +319,7 @@ export default function LocationSelector({
             void handleRegionChange(event.target.value)
           }
           disabled={disabled || loadingRegions}
-          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-gray-100"
+          className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition-all duration-200 hover:border-slate-300 focus:border-teal-600 focus:ring-4 focus:ring-teal-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
         >
           <option value="">
             {loadingRegions ? "Loading regions..." : "Select region"}
@@ -337,7 +337,7 @@ export default function LocationSelector({
         <div className="grid gap-2" key={level.parentId}>
           <label
             htmlFor={`property-location-${index}`}
-            className="text-sm font-medium text-gray-700"
+            className="text-sm font-semibold text-slate-700"
           >
             {level.label}
           </label>
@@ -349,7 +349,7 @@ export default function LocationSelector({
               void handleLocationChange(index, event.target.value)
             }
             disabled={disabled || loadingHierarchy}
-            className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-gray-100"
+            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition-all duration-200 hover:border-slate-300 focus:border-teal-600 focus:ring-4 focus:ring-teal-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
           >
             <option value="">
               {`Select ${level.label.toLowerCase()}`}
@@ -365,10 +365,11 @@ export default function LocationSelector({
       ))}
 
       {error && (
-        <p className="text-sm text-red-600 sm:col-span-2" role="alert">
+        <p className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700 sm:col-span-2" role="alert">
           {error}
         </p>
       )}
     </div>
   );
 }
+

@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import {
   createProperty,
   createImageUploadSignature,
@@ -14,6 +15,18 @@ import type {
   RentalPeriod,
 } from "@/features/properties/types/property.types";
 import LocationSelector from "@/features/locations/components/LocationSelector";
+
+const PropertyLocationPicker = dynamic(
+  () => import("@/features/locations/components/PropertyLocationPicker"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-[350px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-500">
+        Loading location map...
+      </div>
+    ),
+  },
+);
 
 const propertyTypes = [
   { value: "ROOM", label: "Single room" },
@@ -62,6 +75,8 @@ function SectionHeading({
 
 export default function NewPropertyPage() {
   const [locationId, setLocationId] = useState("");
+  const [latitude, setLatitude] = useState<number | null>(null);
+  const [longitude, setLongitude] = useState<number | null>(null);
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
   const [imageError, setImageError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
@@ -273,6 +288,9 @@ export default function NewPropertyPage() {
       furnished: formData.get("furnished") === "on",
       ...(areaSqm !== undefined ? { areaSqm } : {}),
       ...(addressLine ? { addressLine } : {}),
+      ...(latitude !== null && longitude !== null
+        ? { latitude, longitude }
+        : {}),
       ...(availableFrom ? { availableFrom } : {}),
     };
 
@@ -580,7 +598,7 @@ export default function NewPropertyPage() {
               Choose property photos
             </span>
             <span className="mt-1 text-xs text-slate-500">
-              JPG, PNG, WEBP or AVIF · Maximum 10 images · 10 MB each
+              JPG, PNG, WEBP or AVIF Â· Maximum 10 images Â· 10 MB each
             </span>
 
             <input
@@ -707,3 +725,4 @@ export default function NewPropertyPage() {
     </div>
   );
 }
+
