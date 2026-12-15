@@ -91,7 +91,7 @@ export default function PropertyCard({
                 : "Save property"
             }
             aria-pressed={isFavourited}
-            className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11 border border-slate-200 bg-white/95 text-2xl shadow-xl backdrop-blur transition-all duration-300 ease-out hover:scale-110 active:scale-95 hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 focus:ring-offset-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11 border border-slate-200 bg-white/95 text-2xl shadow-lg backdrop-blur transition-all duration-300 ease-out hover:scale-110 active:scale-95 hover:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 focus:ring-offset-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             <span className={`text-xl transition-colors duration-200 sm:text-2xl ${isFavourited ? "scale-110 text-red-600" : "text-slate-500"}`}>
               {isFavourited ? "♥" : "♡"}
@@ -182,6 +182,7 @@ export default function PropertyCard({
     </article>
   );
 }
+
 
 
 

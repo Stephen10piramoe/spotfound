@@ -293,7 +293,7 @@ export default function Home() {
             Your next home starts here
           </p>
 
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight leading-tight tracking-tight sm:text-5xl lg:text-6xl">
             Find a place that feels like home.
           </h1>
 
@@ -511,6 +511,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
