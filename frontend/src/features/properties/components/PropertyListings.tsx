@@ -8,6 +8,9 @@ import { useAuth } from "@/features/authentication/context/AuthProvider";
 import {
   searchProperties,
   PropertyApiError,
+  getMyFavourites,
+  addFavourite,
+  removeFavourite,
 } from "../services/property.service";
 
 import type {
@@ -511,6 +514,7 @@ export default function PropertyListings({
     </section>
   );
 }
+
 
 
 

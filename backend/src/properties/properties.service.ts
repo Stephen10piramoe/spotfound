@@ -730,6 +730,8 @@ export class PropertiesService {
       furnished,
       areaSqm,
       addressLine,
+      latitude,
+      longitude,
       availableFrom,
     } = dto;
 
@@ -1991,6 +1993,7 @@ export class PropertiesService {
     });
   }
 }
+
 
 
 

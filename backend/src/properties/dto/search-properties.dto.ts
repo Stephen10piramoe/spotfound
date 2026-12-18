@@ -1,4 +1,4 @@
-import {
+﻿import {
   IsEnum,
   IsIn,
   IsInt,
@@ -56,6 +56,27 @@ export class SearchPropertiesDto {
   @IsOptional()
   @IsIn(['true', 'false'])
   furnished?: string;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 7 })
+  @Min(-90)
+  @Max(90)
+  latitude?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 7 })
+  @Min(-180)
+  @Max(180)
+  longitude?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(1)
+  @Max(100)
+  radiusKm?: number;
 
   @IsOptional()
   @IsIn([
