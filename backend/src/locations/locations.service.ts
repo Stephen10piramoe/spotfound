@@ -1,4 +1,4 @@
-import {
+﻿import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -9,12 +9,16 @@ import { PrismaService } from '../database/prisma.service';
 export class LocationsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findAll(type?: LocationType, parentId?: string) {
+  async findAll(type?: LocationType, parentId?: string, search?: string) {
     return this.prisma.location.findMany({
       where: {
         ...(type ? { type } : {}),
         ...(parentId ? { parentId } : {}),
+        ...(search?.trim()
+          ? { name: { contains: search.trim() } }
+          : {}),
       },
+      take: search?.trim() ? 20 : undefined,
       select: {
         id: true,
         name: true,
@@ -96,3 +100,4 @@ export class LocationsService {
     return hierarchy;
   }
 }
+

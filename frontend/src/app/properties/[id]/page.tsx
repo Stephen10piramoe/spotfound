@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -183,12 +183,18 @@ function PropertyDetailsContent() {
   async function handleInspectionRequest(
     event: React.FormEvent<HTMLFormElement>,
   ) {
+    const currentProperty = property;
+
+    if (!currentProperty) {
+      return;
+    }
+
     event.preventDefault();
 
     if (!isAuthenticated || !isTenant) {
       router.push(
         "/login?returnUrl=" +
-          encodeURIComponent(`/properties/${property.id}`),
+          encodeURIComponent(`/properties/${currentProperty.id}`),
       );
       return;
     }
@@ -209,7 +215,7 @@ function PropertyDetailsContent() {
       setInspectionError("");
       setInspectionFeedback("");
 
-      await createInspectionRequest(property.id, {
+      await createInspectionRequest(currentProperty.id, {
         preferredDateTime: selectedDate.toISOString(),
         ...(inspectionMessage.trim()
           ? { tenantMessage: inspectionMessage.trim() }
@@ -427,7 +433,7 @@ function PropertyDetailsContent() {
                     <p className="text-2xl font-bold text-gray-900">
                       {Number(property.areaSqm).toLocaleString("en-UG")}
                     </p>
-                    <p className="mt-1 text-sm text-gray-500">Area (m²)</p>
+                    <p className="mt-1 text-sm text-gray-500">Area (m2)</p>
                   </div>
                 )}
               </div>

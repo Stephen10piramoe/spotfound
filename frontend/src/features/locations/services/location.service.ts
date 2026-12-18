@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   Location,
   LocationDetails,
   LocationHierarchyItem,
@@ -10,6 +10,7 @@ const API_BASE_URL = "/api/locations";
 interface LocationQuery {
   type?: LocationType;
   parentId?: string;
+  search?: string;
 }
 
 async function handleResponse<T>(response: Response): Promise<T> {
@@ -33,6 +34,10 @@ export async function getLocations(
 
   if (query.parentId) {
     params.set("parentId", query.parentId);
+  }
+
+  if (query.search?.trim()) {
+    params.set("search", query.search.trim());
   }
 
   const queryString = params.toString();

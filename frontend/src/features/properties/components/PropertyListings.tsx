@@ -1,6 +1,11 @@
 ﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import {
+  searchLocation,
+  type GeocodingResult,
+} from "@/features/geocoding/services/geocoding.service";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/features/authentication/context/AuthProvider";
@@ -66,6 +71,11 @@ export default function PropertyListings({
   const [viewMode, setViewMode] = useState<"LIST" | "MAP">("LIST");
   const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [mapSearchText, setMapSearchText] = useState("");
+  const [geoSearch, setGeoSearch] = useState<GeocodingResult | null>(null);
+  const [radiusKm, setRadiusKm] = useState(10);
+  const [geoSearching, setGeoSearching] = useState(false);
+  const [geoError, setGeoError] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -144,6 +154,13 @@ export default function PropertyListings({
 
       const result = await searchProperties({
         ...filters,
+        ...(geoSearch
+          ? {
+              latitude: geoSearch.latitude,
+              longitude: geoSearch.longitude,
+              radiusKm,
+            }
+          : {}),
         sortBy,
         page: pagination.page,
         limit: 12,
@@ -162,7 +179,7 @@ export default function PropertyListings({
     } finally {
       setLoading(false);
     }
-  }, [filters, sortBy, pagination.page]);
+  }, [filters, sortBy, pagination.page, geoSearch, radiusKm]);
 
   useEffect(() => {
     void loadProperties();
@@ -197,6 +214,63 @@ export default function PropertyListings({
         current.totalPages,
         current.page + 1,
       ),
+    }));
+  }
+
+  async function handleMapLocationSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!isTenant) return;
+
+    try {
+      setGeoSearching(true);
+      setGeoError("");
+
+      const result = await searchLocation(mapSearchText);
+
+      setGeoSearch(result);
+      setMapSearchText(result.formattedAddress);
+      setSelectedPropertyId(null);
+      setPagination((current) => ({
+        ...current,
+        page: 1,
+      }));
+    } catch (err) {
+      setGeoError(
+        err instanceof Error
+          ? err.message
+          : "Unable to search for this location.",
+      );
+    } finally {
+      setGeoSearching(false);
+    }
+  }
+
+  function handleMapClick(latitude: number, longitude: number) {
+    if (!isTenant) return;
+
+    setGeoSearch({
+      formattedAddress: "Selected map area",
+      latitude,
+      longitude,
+    });
+    setMapSearchText("");
+    setGeoError("");
+    setSelectedPropertyId(null);
+    setPagination((current) => ({
+      ...current,
+      page: 1,
+    }));
+  }
+
+  function clearMapSearch() {
+    setGeoSearch(null);
+    setMapSearchText("");
+    setGeoError("");
+    setSelectedPropertyId(null);
+    setPagination((current) => ({
+      ...current,
+      page: 1,
     }));
   }
 
@@ -347,7 +421,7 @@ export default function PropertyListings({
             Try again
           </button>
         </div>
-      ) : properties.length === 0 ? (
+      ) : properties.length === 0 && viewMode === "LIST" ? (
         <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-sm">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-3xl">
             🏠
@@ -383,11 +457,114 @@ export default function PropertyListings({
               ))}
             </div>
           ) : (
-            <div className="relative">
+            <div className="relative space-y-3">
+              {isTenant && (
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <form
+                    onSubmit={handleMapLocationSearch}
+                    className="flex flex-col gap-3 sm:flex-row"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <label
+                        htmlFor="map-location-search"
+                        className="mb-1.5 block text-sm font-semibold text-slate-800"
+                      >
+                        Search an area
+                      </label>
+                      <input
+                        id="map-location-search"
+                        type="search"
+                        value={mapSearchText}
+                        onChange={(event) => setMapSearchText(event.target.value)}
+                        placeholder="e.g. Ntinda, Kampala"
+                        minLength={2}
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-4 focus:ring-teal-100"
+                      />
+                    </div>
+
+                    <div className="flex items-end">
+                      <button
+                        type="submit"
+                        disabled={geoSearching || mapSearchText.trim().length < 2}
+                        className="w-full rounded-xl bg-teal-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                      >
+                        {geoSearching ? "Searching..." : "Search"}
+                      </button>
+                    </div>
+                  </form>
+
+                  <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-center gap-3">
+                      <label
+                        htmlFor="map-search-radius"
+                        className="text-sm font-medium text-slate-600"
+                      >
+                        Search radius
+                      </label>
+
+                      <select
+                        id="map-search-radius"
+                        value={radiusKm}
+                        onChange={(event) => {
+                          setRadiusKm(Number(event.target.value));
+                          setPagination((current) => ({
+                            ...current,
+                            page: 1,
+                          }));
+                        }}
+                        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+                      >
+                        {[1, 5, 10, 20, 50, 100].map((radius) => (
+                          <option key={radius} value={radius}>
+                            {radius} km
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {geoSearch && (
+                      <button
+                        type="button"
+                        onClick={clearMapSearch}
+                        className="text-left text-sm font-semibold text-teal-700 transition hover:text-teal-900 sm:text-right"
+                      >
+                        Clear area search
+                      </button>
+                    )}
+                  </div>
+
+                  {geoSearch && (
+                    <p className="mt-3 text-xs text-slate-500">
+                      Searching around{" "}
+                      <span className="font-semibold text-slate-700">
+                        {geoSearch.formattedAddress}
+                      </span>
+                      {" "}within {radiusKm} km.
+                    </p>
+                  )}
+
+                  {geoError && (
+                    <p className="mt-3 text-sm font-medium text-red-600" role="alert">
+                      {geoError}
+                    </p>
+                  )}
+
+                  {geoSearch && !loading && properties.length === 0 && !error && (
+                    <p className="mt-3 text-sm text-slate-600">
+                      No rentals found within {radiusKm} km. Try a larger radius
+                      or select another area.
+                    </p>
+                  )}
+                </div>
+              )}
+
               <PropertyExploreMap
                 properties={properties}
                 selectedPropertyId={selectedPropertyId}
                 onSelectProperty={setSelectedPropertyId}
+                onMapClick={isTenant ? handleMapClick : undefined}
+                searchCenter={geoSearch}
+                radiusKm={radiusKm}
               />
 
               {selectedPropertyId && (() => {
@@ -514,6 +691,7 @@ export default function PropertyListings({
     </section>
   );
 }
+
 
 
 

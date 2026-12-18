@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/features/authentication/context/AuthProvider";
@@ -17,7 +17,7 @@ const navigation = [
   },
 ];
 
-export default function LandlordLayout({
+function LandlordLayoutContent({
   children,
 }: {
   children: React.ReactNode;
@@ -161,5 +161,25 @@ export default function LandlordLayout({
         </main>
       </div>
     </div>
+  );
+}
+
+export default function LandlordLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+          <p className="text-sm text-slate-600">
+            Loading landlord workspace...
+          </p>
+        </main>
+      }
+    >
+      <LandlordLayoutContent>{children}</LandlordLayoutContent>
+    </Suspense>
   );
 }

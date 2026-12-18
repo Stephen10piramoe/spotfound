@@ -4,11 +4,13 @@ import { useEffect } from "react";
 import Link from "next/link";
 import L from "leaflet";
 import {
+  Circle,
   MapContainer,
   Marker,
   Popup,
   TileLayer,
   useMap,
+  useMapEvents,
 } from "react-leaflet";
 
 import type { Property } from "@/features/properties/types/property.types";
@@ -17,6 +19,12 @@ interface PropertyExploreMapProps {
   properties: Property[];
   selectedPropertyId: string | null;
   onSelectProperty: (propertyId: string) => void;
+  onMapClick?: (latitude: number, longitude: number) => void;
+  searchCenter?: {
+    latitude: number;
+    longitude: number;
+  } | null;
+  radiusKm?: number;
 }
 
 const DEFAULT_CENTER: [number, number] = [0.3556, 32.7520];
@@ -68,16 +76,44 @@ function createPriceIcon(property: Property, selected: boolean) {
   });
 }
 
+function MapClickHandler({
+  onMapClick,
+}: {
+  onMapClick?: (latitude: number, longitude: number) => void;
+}) {
+  useMapEvents({
+    click(event) {
+      onMapClick?.(event.latlng.lat, event.latlng.lng);
+    },
+  });
+
+  return null;
+}
+
 function MapController({
   properties,
   selectedPropertyId,
+  searchCenter,
 }: {
   properties: Property[];
   selectedPropertyId: string | null;
+  searchCenter?: {
+    latitude: number;
+    longitude: number;
+  } | null;
 }) {
   const map = useMap();
 
   useEffect(() => {
+    if (searchCenter) {
+      map.flyTo(
+        [searchCenter.latitude, searchCenter.longitude],
+        13,
+        { duration: 0.8 },
+      );
+      return;
+    }
+
     const coordinates = properties
       .filter(hasCoordinates)
       .map(
@@ -114,7 +150,7 @@ function MapController({
         maxZoom: 15,
       });
     }
-  }, [map, properties, selectedPropertyId]);
+  }, [map, properties, selectedPropertyId, searchCenter]);
 
   return null;
 }
@@ -123,6 +159,9 @@ export default function PropertyExploreMap({
   properties,
   selectedPropertyId,
   onSelectProperty,
+  onMapClick,
+  searchCenter = null,
+  radiusKm = 10,
 }: PropertyExploreMapProps) {
   const mappedProperties = properties.filter(hasCoordinates);
 
@@ -131,6 +170,12 @@ export default function PropertyExploreMap({
       <div className="absolute left-4 top-4 z-[500] rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-slate-700 shadow">
         {mappedProperties.length} mapped properties
       </div>
+
+      {onMapClick && (
+        <div className="absolute right-4 top-4 z-[500] max-w-[190px] rounded-lg bg-white/95 px-3 py-2 text-right text-xs font-medium text-slate-600 shadow">
+          Tap anywhere on the map to search that area
+        </div>
+      )}
 
       <MapContainer
         center={DEFAULT_CENTER}
@@ -147,7 +192,37 @@ export default function PropertyExploreMap({
         <MapController
           properties={properties}
           selectedPropertyId={selectedPropertyId}
+          searchCenter={searchCenter}
         />
+
+        <MapClickHandler onMapClick={onMapClick} />
+
+        {searchCenter && (
+          <>
+            <Circle
+              center={[searchCenter.latitude, searchCenter.longitude]}
+              radius={radiusKm * 1000}
+              pathOptions={{
+                color: "#0F766E",
+                fillColor: "#0F766E",
+                fillOpacity: 0.08,
+                weight: 2,
+              }}
+            />
+            <Marker
+              position={[searchCenter.latitude, searchCenter.longitude]}
+            >
+              <Popup>
+                <p className="text-sm font-semibold text-teal-800">
+                  Selected search area
+                </p>
+                <p className="text-xs text-slate-600">
+                  Searching within {radiusKm} km
+                </p>
+              </Popup>
+            </Marker>
+          </>
+        )}
 
         {mappedProperties.map((property) => {
           const selected = property.id === selectedPropertyId;
@@ -191,7 +266,7 @@ export default function PropertyExploreMap({
         })}
       </MapContainer>
 
-      {mappedProperties.length === 0 && (
+      {mappedProperties.length === 0 && !searchCenter && (
         <div className="absolute bottom-5 left-1/2 z-[500] w-[90%] max-w-md -translate-x-1/2 rounded-xl border border-slate-200 bg-white p-4 text-center shadow-lg">
           <p className="text-sm font-semibold text-slate-800">
             No exact property locations available yet
@@ -205,5 +280,4 @@ export default function PropertyExploreMap({
     </div>
   );
 }
-
 

@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   CloudinaryUploadSignature,
   CreatePropertyInput,
   Property,
@@ -81,6 +81,19 @@ export async function searchProperties(
 
   if (filters.furnished !== undefined) {
     params.set("furnished", String(filters.furnished));
+  }
+
+  
+  if (filters.latitude !== undefined) {
+    params.set("latitude", String(filters.latitude));
+  }
+
+  if (filters.longitude !== undefined) {
+    params.set("longitude", String(filters.longitude));
+  }
+
+  if (filters.radiusKm !== undefined) {
+    params.set("radiusKm", String(filters.radiusKm));
   }
 
   if (filters.sortBy) {

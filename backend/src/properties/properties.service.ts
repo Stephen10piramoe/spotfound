@@ -243,6 +243,150 @@ export class PropertiesService {
         : {}),
     };
 
+    const hasLatitude = dto.latitude !== undefined;
+    const hasLongitude = dto.longitude !== undefined;
+
+    if (hasLatitude !== hasLongitude) {
+      throw new BadRequestException(
+        'Latitude and longitude must be provided together.',
+      );
+    }
+
+    if (hasLatitude && hasLongitude) {
+      const centerLatitude = dto.latitude!;
+      const centerLongitude = dto.longitude!;
+      const radiusKm = dto.radiusKm ?? 10;
+      const earthRadiusKm = 6371;
+
+      const latitudeDelta = (radiusKm / earthRadiusKm) * (180 / Math.PI);
+      const longitudeDelta =
+        latitudeDelta / Math.max(Math.cos(centerLatitude * Math.PI / 180), 0.000001);
+
+      const geographicWhere = {
+        ...where,
+        latitude: {
+          not: null,
+          gte: Math.max(-90, centerLatitude - latitudeDelta),
+          lte: Math.min(90, centerLatitude + latitudeDelta),
+        },
+        longitude: {
+          not: null,
+          gte: Math.max(-180, centerLongitude - longitudeDelta),
+          lte: Math.min(180, centerLongitude + longitudeDelta),
+        },
+      };
+
+      const candidates = await this.prisma.property.findMany({
+        where: geographicWhere,
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          propertyType: true,
+          rentalAmount: true,
+          currency: true,
+          rentalPeriod: true,
+          bedrooms: true,
+          bathrooms: true,
+          toilets: true,
+          furnished: true,
+          areaSqm: true,
+          addressLine: true,
+          latitude: true,
+          longitude: true,
+          availableFrom: true,
+          publishedAt: true,
+          createdAt: true,
+          location: {
+            select: {
+              id: true,
+              name: true,
+              type: true,
+              parentId: true,
+            },
+          },
+          images: {
+            where: {
+              status: PropertyImageStatus.APPROVED,
+            },
+            select: {
+              id: true,
+              imageUrl: true,
+              altText: true,
+              displayOrder: true,
+              isPrimary: true,
+            },
+            orderBy: {
+              displayOrder: 'asc',
+            },
+          },
+          amenities: {
+            select: {
+              amenity: {
+                select: {
+                  id: true,
+                  name: true,
+                  description: true,
+                },
+              },
+            },
+          },
+        },
+        orderBy:
+          dto.sortBy === 'OLDEST'
+            ? { publishedAt: 'asc' }
+            : dto.sortBy === 'PRICE_LOW_TO_HIGH'
+              ? { rentalAmount: 'asc' }
+              : dto.sortBy === 'PRICE_HIGH_TO_LOW'
+                ? { rentalAmount: 'desc' }
+                : { publishedAt: 'desc' },
+      });
+
+      const nearbyProperties = candidates
+        .map((property) => {
+          const propertyLatitude = Number(property.latitude);
+          const propertyLongitude = Number(property.longitude);
+
+          const toRadians = (degrees: number) => degrees * Math.PI / 180;
+          const latitudeDifference = toRadians(
+            propertyLatitude - centerLatitude,
+          );
+          const longitudeDifference = toRadians(
+            propertyLongitude - centerLongitude,
+          );
+
+          const haversine =
+            Math.sin(latitudeDifference / 2) ** 2 +
+            Math.cos(toRadians(centerLatitude)) *
+              Math.cos(toRadians(propertyLatitude)) *
+              Math.sin(longitudeDifference / 2) ** 2;
+
+          const distanceKm =
+            2 *
+            earthRadiusKm *
+            Math.asin(Math.sqrt(Math.min(1, haversine)));
+
+          return {
+            ...property,
+            distanceKm: Number(distanceKm.toFixed(2)),
+          };
+        })
+        .filter((property) => property.distanceKm <= radiusKm);
+
+      const total = nearbyProperties.length;
+      const paginatedProperties = nearbyProperties.slice(skip, skip + limit);
+
+      return {
+        data: paginatedProperties,
+        pagination: {
+          total,
+          page,
+          limit,
+          totalPages: Math.ceil(total / limit),
+        },
+      };
+    }
+
     const [properties, total] = await this.prisma.$transaction([
       this.prisma.property.findMany({
         where,
@@ -1993,6 +2137,7 @@ export class PropertiesService {
     });
   }
 }
+
 
 
 

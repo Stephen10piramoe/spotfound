@@ -1,4 +1,4 @@
-import {
+﻿import {
   Controller,
   Get,
   Param,
@@ -20,8 +20,9 @@ export class LocationsController {
     @Query('type', new ParseEnumPipe(LocationType, { optional: true }))
     type?: LocationType,
     @Query('parentId') parentId?: string,
+    @Query('search') search?: string,
   ) {
-    return this.locationsService.findAll(type, parentId);
+    return this.locationsService.findAll(type, parentId, search);
   }
 
   @Get(':id/hierarchy')
@@ -34,3 +35,4 @@ export class LocationsController {
     return this.locationsService.findOne(id);
   }
 }
+

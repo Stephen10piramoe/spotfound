@@ -94,6 +94,7 @@ export interface Property {
   addressLine?: string | null;
   latitude?: string | number | null;
   longitude?: string | number | null;
+  distanceKm?: number;
   availableFrom: string | null;
   publishedAt: string | null;
   createdAt: string;
@@ -118,6 +119,9 @@ export interface PropertySearchParams {
   rentalPeriod?: RentalPeriod;
   minBedrooms?: number;
   furnished?: boolean;
+  latitude?: number;
+  longitude?: number;
+  radiusKm?: number;
   sortBy?: PropertySortOption;
   page?: number;
   limit?: number;
@@ -149,6 +153,8 @@ export interface CreatePropertyInput {
   furnished?: boolean;
   areaSqm?: number;
   addressLine?: string;
+  latitude?: number | null;
+  longitude?: number | null;
   availableFrom?: string;
 }
 
@@ -308,4 +314,6 @@ export interface UpdateRentalDealStatusInput {
   status: "CANCELLED" | "DISPUTED";
   reason: string;
 }
+
+
 
